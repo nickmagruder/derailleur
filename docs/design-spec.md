@@ -11,7 +11,7 @@ for React 19 and Tailwind v4.
 
 1. **Content first.** No decoration that carries no information.
 2. **Dense, not cramped.** Show many rows at once; keep targets large enough.
-3. **One accent.** Teal marks actions and links. Data colors are separate.
+3. **One primary color.** Teal marks actions and links. Data colors are separate.
 4. **Never color alone.** Pair color with text, shape or size.
 5. **Light and dark are both designed.** Dark is not an inversion.
 6. **Fast and accessible are requirements**, not polish: WCAG 2.1 AA.
@@ -43,7 +43,7 @@ are not defined until a sidebar ships.
 
 `border` is for separators only. Anything a person must see to use a control
 takes `input` or `ring`. Both are at least 3:1 on `background`, `card` and
-`muted` in both themes; the text pairs above are at least 4.5:1.
+`muted` in both color modes; the text pairs above are at least 4.5:1.
 
 ## Data color
 
@@ -51,8 +51,8 @@ takes `input` or `ring`. Both are at least 3:1 on `background`, `card` and
 | --- | --- | --- | --- |
 | Categorical | `chart-1` to `chart-3` | `#257de0` `#f47230` `#00b894` | `#338ced` `#e76624` `#00a888` |
 | Extra categories | `chart-4`, `chart-5` | `#f2a600` `#ee7fac` | `#d28e05` `#e24d8b` |
-| Severity: minor, major, death | `severity-1` to `severity-3` | `#f08a4b` `#c4471c` `#7a1308` | `#a8462a` `#e2703f` `#ffc2a1` |
-| Severity: none or unknown | `severity-none` | `#6b7280` | `#9ca3af` |
+| Level: 1 to 3, low to high | `level-1` to `level-3` | `#f08a4b` `#c4471c` `#7a1308` | `#a8462a` `#e2703f` `#ffc2a1` |
+| Level: none or unknown | `level-none` | `#6b7280` | `#9ca3af` |
 | Sequential, low to high | `seq-1` to `seq-4` | `#6da7ec` `#3b82d6` `#1f5fae` `#0e3d7e` | `#2f6fc4` `#4f93e6` `#86b8f2` `#cce3fd` |
 
 Rules:
@@ -60,10 +60,10 @@ Rules:
 - Prefer three categories or fewer. Use `chart-4` and `chart-5` only when
   unavoidable, and label every series.
 - Label series directly. Below 3:1 in light mode: `chart-2` to `chart-5`,
-  `severity-1` and `seq-1`. Below 3:1 in dark mode: `severity-1` on `card`
+  `level-1` and `seq-1`. Below 3:1 in dark mode: `level-1` on `card`
   and `muted`, and `seq-1` on `muted`.
-- Severity marks always have a 1px `foreground` outline, grow with severity
-  and have a text legend.
+- Level marks always have a 1px `foreground` outline, grow with the level
+  and have a text legend. The app names the levels.
 - "More" is always the step farthest from the background.
 - A diverging scale is not defined yet.
 
@@ -79,7 +79,7 @@ Rules:
 | `text-xs` | 0.8125rem (13px) | 1.4 | Labels, table headers, metadata |
 | `text-base` | 0.9375rem (15px) | 1.55 | Body, tables, controls |
 | `text-lg` | 1.125rem (18px) | 1.5 | Lead paragraph |
-| `text-xl` | 1.375rem (22px) | 1.2 | Product screen title |
+| `text-xl` | 1.375rem (22px) | 1.2 | App screen title |
 | `text-2xl` | 1.75rem (28px) | 1.15 | Section title on portfolio pages |
 | `text-4xl` | 2.75rem (44px) | 1.15 | Portfolio hero, one per page |
 
@@ -153,29 +153,30 @@ above). In Next.js, give `next/font` the variables `--font-plex-sans` and
 }
 ```
 
-## Components
+## Components and blocks
 
-First set, chosen from what the three apps need:
+App header, filter bar and detail panel are blocks; the rest are components
+(see [the glossary](../GLOSSARY.md)). First set, chosen from what the three apps need:
 
-| Component | Notes |
+| Name | Notes |
 | --- | --- |
 | Button | Primary, ghost (bordered) and destructive |
 | Field, Input, Select, Textarea, Checkbox, Switch | Visible label above; errors in text |
 | Table | Real `table`, `th` with `scope`, a `caption`; scrolls sideways in its own focusable, named box |
 | Card | Border, 3px radius, no shadow |
 | Tag | Read-only filter or status chip |
-| App header | Name, links, theme toggle; wraps on narrow screens |
+| App header | Name, links, color mode toggle; wraps on narrow screens |
 | Filter bar | One row above the content it filters; wraps |
 | Detail panel | Right side on wide screens, sheet or stacked below on narrow |
-| Severity mark | Shape, size and outline, with a text name |
+| Level mark | Four ordered steps: shape, size and outline, with a text name |
 | Status message | `role="status"`, icon or mark plus words |
-| Theme toggle | Light, dark and system |
+| Color mode toggle | Light, dark and system |
 
 Charts use shadcn's chart component with the tokens above.
 
-## Two registers
+## Portfolio pages and app screens
 
-| | Portfolio pages | Product screens |
+| | Portfolio pages | App screens |
 | --- | --- | --- |
 | Width | Up to 1160px, centered | Full width |
 | Title | `text-4xl`, once | `text-xl`, or visually hidden over a map |
@@ -193,7 +194,7 @@ Charts use shadcn's chart component with the tokens above.
 
 ## Not yet verified
 
-- Severity and chart colors against real map basemaps.
+- Level and chart colors against real map basemaps.
 - Mobile layouts beyond a no-sideways-scroll check of the mockups at 375px.
 - Keyboard and screen reader use of any component.
 - Page weight and speed budgets have no numbers yet.
