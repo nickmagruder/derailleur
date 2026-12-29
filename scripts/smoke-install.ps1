@@ -25,9 +25,19 @@ function Invoke-Step([string]$What, [string]$Command, [string[]]$Arguments) {
   if ($LASTEXITCODE -ne 0) { throw "$What failed with exit code $LASTEXITCODE" }
 }
 
-function Add-Item([string[]]$Names) {
+# -Overwrite replaces files the new app already has. The theme is added without it, as the README does.
+function Add-Item([string[]]$Names, [switch]$Overwrite) {
   $addresses = $Names | ForEach-Object { "$repo/$_#$Ref" }
-  Invoke-Step "add $($Names -join ', ')" 'npx' (@('--yes', $shadcn, 'add') + $addresses + @('--yes', '--overwrite'))
+  $flags = if ($Overwrite) { @('--yes', '--overwrite') } else { @('--yes') }
+  Invoke-Step "add $($Names -join ', ')" 'npx' (@('--yes', $shadcn, 'add') + $addresses + $flags)
+}
+
+# The light-mode --primary in the app's own stylesheet.
+function Get-Primary {
+  $file = (Get-Content 'components.json' -Raw | ConvertFrom-Json).tailwind.css
+  $match = [regex]::Match((Get-Content $file -Raw), '(?m)^\s*--primary:\s*([^;]+);')
+  if (-not $match.Success) { throw "No --primary in $file" }
+  $match.Groups[1].Value.Trim()
 }
 
 New-Item -ItemType Directory -Force $WorkDir | Out-Null
@@ -41,14 +51,21 @@ try {
   $registry = Get-Content (Join-Path $root 'registry.json') -Raw | ConvertFrom-Json
   $names = @($registry.items | ForEach-Object { $_.name })
 
+  $teal = '#0a6b63'
   if ($ExistingTokens) {
-    Add-Item @('button')
+    $own = Get-Primary
+    Add-Item @('button') -Overwrite
+    $afterButton = Get-Primary
+    if ($afterButton -ne $own) {
+      throw "add button changed --primary from $own to $afterButton; the README says an app can keep its own tokens"
+    }
     Add-Item @('theme')
   }
   else {
     Add-Item @('theme')
-    Add-Item @($names | Where-Object { $_ -ne 'theme' })
   }
+  if ((Get-Primary) -ne $teal) { throw "add theme left --primary at $(Get-Primary), not $teal" }
+  if (-not $ExistingTokens) { Add-Item @($names | Where-Object { $_ -ne 'theme' }) -Overwrite }
 
   $src = if (Test-Path 'src') { 'src' } else { '.' }
   $page = if ($Template -eq 'next') { 'app/page.tsx' } else { "$src/App.tsx" }
@@ -66,6 +83,7 @@ try {
   if (-not $ExistingTokens) { $expected += @('IBM Plex Sans', 'IBM Plex Mono', '--level-1', '.duration-fast') }
   $missing = @($expected | Where-Object { $css -notmatch [regex]::Escape($_) })
   if ($missing.Count) { throw "Missing from the built CSS: $($missing -join ', ')" }
+  if ($css -notmatch "--primary:\s*$teal") { throw "The built CSS does not set --primary to $teal" }
   if ($css -match '(^|[}\s,])html[^{}]*\{[^{}]*font-family:\s*var\(--font-mono') {
     throw 'The built CSS sets <html> in the mono font'
   }

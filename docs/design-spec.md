@@ -202,4 +202,5 @@ Charts use shadcn's chart component with the tokens above.
 - Level and chart colors against real map basemaps.
 - Mobile layouts beyond a no-sideways-scroll check of the mockups at 375px.
 - Keyboard and screen reader use of any component.
+- Level marks and the switch in Windows forced colors: built for it, not checked there.
 - Page weight and speed budgets have no numbers yet.
