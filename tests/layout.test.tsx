@@ -1,3 +1,4 @@
+import { StrictMode, useState } from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { AppHeader } from "@/components/ui/app-header";
 import { ColorModeToggle } from "@/components/ui/color-mode-toggle";
@@ -125,6 +126,40 @@ it("wide panel is an aside with a close button", () => {
   expect(screen.queryByRole("dialog")).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "Close" }));
   expect(onClose).toHaveBeenCalledTimes(1);
+});
+
+function Opener() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)}>
+        Open
+      </button>
+      <DetailPanel label="Ride details" open={open} onClose={() => setOpen(false)}>
+        Lake loop
+      </DetailPanel>
+    </>
+  );
+}
+
+it.each([
+  ["wide", [WIDE]],
+  ["narrow", []],
+])("closing the %s panel returns focus to the opener", async (_, queries) => {
+  matching(...queries);
+  render(
+    <StrictMode>
+      <Opener />
+    </StrictMode>,
+  );
+  const opener = screen.getByRole("button", { name: "Open" });
+  opener.focus();
+  fireEvent.click(opener);
+  const close = screen.getByRole("button", { name: "Close" });
+  close.focus();
+  fireEvent.click(close);
+  await new Promise((resolve) => setTimeout(resolve, 10));
+  expect(document.activeElement).toBe(opener);
 });
 
 it("closed panel renders nothing", () => {

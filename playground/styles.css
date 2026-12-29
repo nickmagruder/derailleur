@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @source "../registry";
+@source "../scripts";
 
 /* Mirrors the theme item in registry.json; tests/registry.test.ts compares them. */
 @custom-variant dark (&:where(.dark, .dark *));

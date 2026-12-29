@@ -1,7 +1,7 @@
 "use client";
 
 import { Dialog } from "radix-ui";
-import { type ReactNode, useSyncExternalStore } from "react";
+import { type ReactNode, useLayoutEffect, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -32,6 +32,17 @@ function DetailPanel({
     () => window.matchMedia(WIDE).matches,
     () => true,
   );
+
+  // No trigger element is passed in, so remember what had focus and give it back.
+  useLayoutEffect(() => {
+    if (!open) return;
+    const opener = document.activeElement as HTMLElement | null;
+    return () => {
+      // Leave focus alone if the person has already moved it somewhere else.
+      if (document.activeElement === document.body) opener?.focus();
+    };
+  }, [open]);
+
   if (!open) return null;
 
   const close = (
