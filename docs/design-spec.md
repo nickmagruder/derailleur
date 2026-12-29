@@ -63,7 +63,8 @@ Rules:
   `level-1` and `seq-1`. Below 3:1 in dark mode: `level-1` on `card`
   and `muted`, and `seq-1` on `muted`.
 - Level marks always have a 1px `foreground` outline, grow with the level
-  and have a text legend. The app names the levels.
+  and have a text legend. The app always
+  passes the name; level 0 covers both none and unknown.
 - "More" is always the step farthest from the background.
 - A diverging scale is not defined yet.
 

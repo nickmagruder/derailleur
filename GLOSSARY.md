@@ -40,7 +40,7 @@ _Avoid_: accent for the teal
 
 **Level mark**:
 A mark for one of four ordered steps, shown by shape, size, color and a text
-name. Each app gives the steps its own names.
+name. The app always passes the name, and level 0 means either none or unknown.
 _Avoid_: severity mark, severity
 
 ### Pages
