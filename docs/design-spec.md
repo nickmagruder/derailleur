@@ -18,8 +18,11 @@ for React 19 and Tailwind v4.
 
 ## Color
 
-Token names follow shadcn so its components work unchanged. In shadcn,
-`accent` means the hover surface, so the brand teal is `primary`.
+Token names follow shadcn, so its components pick up these colors. In shadcn,
+`accent` means the hover surface, so the brand teal is `primary`. Stock shadcn
+components do not meet the size and focus rules below (36px controls, a
+half-opacity ring), so derailleur ships its own versions. `sidebar-*` tokens
+are not defined until a sidebar ships.
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
@@ -56,9 +59,9 @@ Rules:
 
 - Prefer three categories or fewer. Use `chart-4` and `chart-5` only when
   unavoidable, and label every series.
-- Label series directly. In light mode `chart-2`, `chart-3`, `severity-1` and
-  `seq-1` are below 3:1 against the surface, and `severity-1` in dark mode is
-  2.9:1 on `card`.
+- Label series directly. Below 3:1 in light mode: `chart-2` to `chart-5`,
+  `severity-1` and `seq-1`. Below 3:1 in dark mode: `severity-1` on `card`
+  and `muted`, and `seq-1` on `muted`.
 - Severity marks always have a 1px `foreground` outline, grow with severity
   and have a text legend.
 - "More" is always the step farthest from the background.
@@ -80,14 +83,18 @@ Rules:
 | `text-2xl` | 1.75rem (28px) | 1.15 | Section title on portfolio pages |
 | `text-4xl` | 2.75rem (44px) | 1.15 | Portfolio hero, one per page |
 
-Text inputs use 1rem below 640px, so iOS does not zoom on focus. Numbers in
+Text inputs use 1rem (`text-input`) below 640px, so iOS does not zoom on
+focus; the registry's inputs set this themselves. `text-sm` is 0.875rem, kept
+for stock components; derailleur's own use the steps above. Links in running
+text are underlined, because color alone does not set them apart. Numbers in
 columns use `tabular-nums` and align right. Mono labels are lowercase section
 markers; write the text in the case you mean rather than transforming it.
 
 ## Space, shape and motion
 
 - Spacing uses Tailwind's 4px scale. Page gutter: 32px, 16px below 640px.
-- Radius: 2px on controls, 3px on cards and popovers. No pill shapes.
+- Radius: 2px on controls, 3px on cards and popovers. No pill shapes, except
+  the switch, whose shape says what it is.
 - Borders, not shadows, separate surfaces. A shadow is allowed only on
   content floating over a map or other content.
 - Controls are at least 44px tall. A checkbox row is at least 32px. These are
@@ -100,7 +107,8 @@ markers; write the text in the case you mean rather than transforming it.
 ## Theme file
 
 The registry's theme item produces this shape (color values from the tables
-above):
+above). In Next.js, give `next/font` the variables `--font-plex-sans` and
+`--font-plex-mono`; with `@fontsource` the family names apply.
 
 ```css
 @custom-variant dark (&:where(.dark, .dark *));
@@ -126,8 +134,22 @@ above):
   --radius-md: 2px;
   --radius-lg: 3px;
   --radius-xl: 3px;
-  --font-sans: var(--font-plex-sans);
-  --font-mono: var(--font-plex-mono);
+  --font-sans: var(--font-plex-sans, "IBM Plex Sans"), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono, "IBM Plex Mono"), ui-monospace, monospace;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.875rem;
+  --text-base: 0.9375rem;
+  --text-base--line-height: 1.55;
+  --text-input: 1rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.2;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 1.15;
+  --text-4xl: 2.75rem;
+  --text-4xl--line-height: 1.15;
 }
 ```
 
@@ -139,7 +161,7 @@ First set, chosen from what the three apps need:
 | --- | --- |
 | Button | Primary, ghost (bordered) and destructive |
 | Field, Input, Select, Textarea, Checkbox, Switch | Visible label above; errors in text |
-| Table | Real `table`, `th` with `scope`, a `caption`; scrolls sideways in its own box |
+| Table | Real `table`, `th` with `scope`, a `caption`; scrolls sideways in its own focusable, named box |
 | Card | Border, 3px radius, no shadow |
 | Tag | Read-only filter or status chip |
 | App header | Name, links, theme toggle; wraps on narrow screens |

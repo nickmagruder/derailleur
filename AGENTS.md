@@ -17,7 +17,7 @@ clankers standards" in `~/.claude/clankers/registry/PROJECTS.md`.
 ## Stack
 
 - **Frontend:** React 19, TypeScript, Tailwind v4, shadcn registry
-- **Hosting/CI:** items install straight from this GitHub repo; CI not set up yet
+- **Hosting/CI:** items will install straight from this GitHub repo; CI not set up yet
 
 ## Working rules
 
