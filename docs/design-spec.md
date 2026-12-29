@@ -73,6 +73,7 @@ Rules:
 - **Sans:** IBM Plex Sans 400, 500, 600.
 - **Mono:** IBM Plex Mono 400, 500, for labels, metadata, IDs and code.
 - Self-hosted, Latin subset: `next/font` in Next.js, `@fontsource` elsewhere.
+  The mono item installs 400; an app that needs 500 adds it.
   Both families are under the SIL Open Font License.
 
 | Step | Size | Line height | Use |
@@ -84,11 +85,11 @@ Rules:
 | `text-2xl` | 1.75rem (28px) | 1.15 | Section title on portfolio pages |
 | `text-4xl` | 2.75rem (44px) | 1.15 | Portfolio hero, one per page |
 
-Text inputs use 1rem (`text-input`) below 640px, so iOS does not zoom on
-focus; the registry's inputs set this themselves. `text-sm` is 0.875rem, kept
-for stock components; derailleur's own use the steps above. Links in running
-text are underlined, because color alone does not set them apart. Numbers in
-columns use `tabular-nums` and align right. Mono labels are lowercase section
+Text inputs use 1rem below 640px (`text-[1rem] sm:text-base`), so iOS does not
+zoom on focus. There are no custom size names: `tailwind-merge` drops them.
+`text-sm` is 0.875rem, kept for stock components; derailleur's own use the
+steps above. Links in running text are underlined, because color alone does
+not set them apart. Numbers in columns use `tabular-nums` and align right. Mono labels are lowercase section
 markers; write the text in the case you mean rather than transforming it.
 
 ## Space, shape and motion
@@ -108,8 +109,9 @@ markers; write the text in the case you mean rather than transforming it.
 ## Theme file
 
 The registry's theme item produces this shape (color values from the tables
-above). In Next.js, give `next/font` the variables `--font-plex-sans` and
-`--font-plex-mono`; with `@fontsource` the family names apply.
+above). The two font items set `--font-sans` and `--font-mono`; the mono item
+targets `code, kbd, samp, pre`, not the whole page. Install `theme` by name
+first, or an app's own tokens stay.
 
 ```css
 @custom-variant dark (&:where(.dark, .dark *));
@@ -135,14 +137,11 @@ above). In Next.js, give `next/font` the variables `--font-plex-sans` and
   --radius-md: 2px;
   --radius-lg: 3px;
   --radius-xl: 3px;
-  --font-sans: var(--font-plex-sans, "IBM Plex Sans"), system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono, "IBM Plex Mono"), ui-monospace, monospace;
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.4;
   --text-sm: 0.875rem;
   --text-base: 0.9375rem;
   --text-base--line-height: 1.55;
-  --text-input: 1rem;
   --text-lg: 1.125rem;
   --text-lg--line-height: 1.5;
   --text-xl: 1.375rem;
@@ -151,6 +150,8 @@ above). In Next.js, give `next/font` the variables `--font-plex-sans` and
   --text-2xl--line-height: 1.15;
   --text-4xl: 2.75rem;
   --text-4xl--line-height: 1.15;
+  --transition-duration-fast: 120ms;
+  --transition-duration-slow: 180ms;
 }
 ```
 
@@ -169,8 +170,8 @@ App header, filter bar and detail panel are blocks; the rest are components
 | App header | Name, links, color mode toggle; wraps on narrow screens |
 | Filter bar | One row above the content it filters; wraps |
 | Detail panel | Right side on wide screens, sheet or stacked below on narrow |
-| Level mark | Four ordered steps: shape, size and outline, with a text name |
-| Status message | `role="status"`, icon or mark plus words |
+| Level mark | Four ordered steps: ring, circle, square, diamond, growing in size, with a text name |
+| Status message | `role="status"`, or `alert` for errors; icon or mark plus words |
 | Color mode toggle | Light, dark and system |
 
 Charts use shadcn's chart component with the tokens above.
