@@ -7,14 +7,17 @@ One design language for several apps, installed through a registry.
 ### Delivery
 
 **Item**:
-Anything the registry can install: a **component**, a **block**, the **theme**, a font or a helper.
+Anything the registry can install: a **component**, a **block**, the **theme**,
+a font or a helper.
 
 **Component**:
-A single control or display element, such as a button, a table or the **level mark**.
+A single control or display element, such as a button, a table or the **level
+mark**.
 _Avoid_: widget
 
 **Block**:
-A composed piece of layout made of **components**, such as the app header or the filter bar.
+A composed piece of layout made of **components**, such as the app header or the
+filter bar.
 _Avoid_: layout component
 
 **Theme**:
@@ -36,7 +39,8 @@ The quiet hover fill, named as shadcn names it.
 _Avoid_: accent for the teal
 
 **Level mark**:
-A mark for one of four ordered steps, shown by shape, size, color and a text name. Each app gives the steps its own names.
+A mark for one of four ordered steps, shown by shape, size, color and a text
+name. Each app gives the steps its own names.
 _Avoid_: severity mark, severity
 
 ### Pages

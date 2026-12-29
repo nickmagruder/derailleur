@@ -1,7 +1,8 @@
 # derailleur
 
 A design language and component registry: quiet, dense and led by type, with
-light and dark color modes. Built for React 19 and Tailwind v4, and delivered as a
+light and dark color modes. Built for React 19 and Tailwind v4, and delivered
+as a
 [shadcn registry](https://ui.shadcn.com/docs/registry).
 
 **Version:** 0.1.0
