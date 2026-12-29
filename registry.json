@@ -113,6 +113,49 @@
             "animation-duration": "0.01ms !important"
           }
         }
+      },
+      "registryDependencies": [
+        "nickmagruder/derailleur/font-plex-sans#v0.1.0",
+        "nickmagruder/derailleur/font-plex-mono#v0.1.0"
+      ]
+    },
+    {
+      "name": "font-plex-sans",
+      "type": "registry:font",
+      "title": "IBM Plex Sans",
+      "font": {
+        "family": "'IBM Plex Sans Variable', sans-serif",
+        "provider": "google",
+        "import": "IBM_Plex_Sans",
+        "variable": "--font-sans",
+        "weight": [
+          "400",
+          "500",
+          "600"
+        ],
+        "subsets": [
+          "latin"
+        ],
+        "dependency": "@fontsource-variable/ibm-plex-sans"
+      }
+    },
+    {
+      "name": "font-plex-mono",
+      "type": "registry:font",
+      "title": "IBM Plex Mono",
+      "font": {
+        "family": "'IBM Plex Mono', monospace",
+        "provider": "google",
+        "import": "IBM_Plex_Mono",
+        "variable": "--font-mono",
+        "weight": [
+          "400"
+        ],
+        "subsets": [
+          "latin"
+        ],
+        "dependency": "@fontsource/ibm-plex-mono",
+        "selector": "code, kbd, samp, pre"
       }
     }
   ]

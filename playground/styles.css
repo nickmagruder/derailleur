@@ -143,6 +143,12 @@
   }
 }
 
+/* What the two font items set in an app. */
+@theme {
+  --font-sans: 'IBM Plex Sans Variable', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
