@@ -291,6 +291,94 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Dense table that scrolls in its own focusable box.",
+      "registryDependencies": [
+        "nickmagruder/derailleur/theme#v0.1.0"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Bordered surface.",
+      "registryDependencies": [
+        "nickmagruder/derailleur/theme#v0.1.0"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tag",
+      "type": "registry:ui",
+      "title": "Tag",
+      "description": "Short mono label.",
+      "registryDependencies": [
+        "nickmagruder/derailleur/theme#v0.1.0"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/tag.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status-message",
+      "type": "registry:ui",
+      "title": "Status message",
+      "description": "Info, success and error messages.",
+      "registryDependencies": [
+        "nickmagruder/derailleur/theme#v0.1.0"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/status-message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "level",
+      "type": "registry:lib",
+      "title": "Level",
+      "description": "Turns any value into a level from 0 to 3.",
+      "files": [
+        {
+          "path": "registry/lib/level.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "level-mark",
+      "type": "registry:ui",
+      "title": "Level mark",
+      "description": "Four ordered steps by shape, size and name.",
+      "registryDependencies": [
+        "nickmagruder/derailleur/theme#v0.1.0",
+        "nickmagruder/derailleur/level#v0.1.0"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/level-mark.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
