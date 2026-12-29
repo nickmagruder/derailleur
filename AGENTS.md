@@ -17,7 +17,8 @@ clankers standards" in `~/.claude/clankers/registry/PROJECTS.md`.
 ## Stack
 
 - **Frontend:** React 19, TypeScript, Tailwind v4, shadcn registry
-- **Hosting/CI:** items will install straight from this GitHub repo; CI not set up yet
+- **Hosting/CI:** items install straight from this GitHub repo; GitHub Actions
+  runs typecheck, tests, registry validation and gitleaks
 
 ## Working rules
 
@@ -28,6 +29,11 @@ clankers standards" in `~/.claude/clankers/registry/PROJECTS.md`.
 
 - `README.md`: overview, version, changelog
 - `docs/design-spec.md`: tokens, type, spacing, motion and component rules
+- `GLOSSARY.md`: what component, block, theme and level mean here
+- `registry.json`: the item list and theme values; `registry/`: component source
+- `playground/`: local page for looking at components
+- `tests/`: component, contrast and registry tests
+- `scripts/`: fresh-app install test and release ref setter
 
 ## Memory
 

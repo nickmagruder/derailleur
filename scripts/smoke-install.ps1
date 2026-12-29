@@ -63,7 +63,7 @@ try {
   $built = if ($Template -eq 'next') { '.next' } else { 'dist' }
   $css = (Get-ChildItem $built -Recurse -Filter *.css | ForEach-Object { Get-Content $_.FullName -Raw }) -join "`n"
   $expected = @('--primary', '--background', 'min-h-11')
-  if (-not $ExistingTokens) { $expected += @('IBM Plex Sans', 'IBM Plex Mono', '--level-1', '120ms') }
+  if (-not $ExistingTokens) { $expected += @('IBM Plex Sans', 'IBM Plex Mono', '--level-1', '.duration-fast') }
   $missing = @($expected | Where-Object { $css -notmatch [regex]::Escape($_) })
   if ($missing.Count) { throw "Missing from the built CSS: $($missing -join ', ')" }
   if ($css -match '(^|[}\s,])html[^{}]*\{[^{}]*font-family:\s*var\(--font-mono') {
