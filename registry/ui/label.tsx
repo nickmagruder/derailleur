@@ -1,6 +1,6 @@
 "use client";
 
-// Adapted from shadcn/ui (MIT, https://github.com/shadcn-ui/ui).
+// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn, https://github.com/shadcn-ui/ui).
 
 import { Label as LabelPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";

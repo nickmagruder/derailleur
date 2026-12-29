@@ -1,4 +1,4 @@
-// Adapted from shadcn/ui (MIT, https://github.com/shadcn-ui/ui).
+// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn, https://github.com/shadcn-ui/ui).
 
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
@@ -68,7 +68,7 @@ function TableCell({ className, numeric, ...props }: ComponentProps<"td"> & { nu
   return (
     <td
       className={cn(
-        "px-3 py-2 align-top wrap-anywhere",
+        "px-3 py-2 align-top wrap-break-word",
         numeric && "text-right whitespace-nowrap tabular-nums",
         className,
       )}

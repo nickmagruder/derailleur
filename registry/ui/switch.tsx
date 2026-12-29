@@ -1,6 +1,6 @@
 "use client";
 
-// Adapted from shadcn/ui (MIT, https://github.com/shadcn-ui/ui).
+// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn, https://github.com/shadcn-ui/ui).
 
 import { Switch as SwitchPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
@@ -16,7 +16,7 @@ function Switch({ className, ...props }: ComponentProps<typeof SwitchPrimitive.R
       )}
       {...props}
     >
-      <SwitchPrimitive.Thumb className="block size-4.5 rounded-full bg-muted-foreground transition-transform duration-fast ease-out data-[state=checked]:translate-x-5 data-[state=checked]:bg-primary-foreground" />
+      <SwitchPrimitive.Thumb className="block size-4.5 rounded-full border border-transparent bg-muted-foreground transition-transform duration-fast ease-out data-[state=checked]:translate-x-5 data-[state=checked]:bg-primary-foreground" />
     </SwitchPrimitive.Root>
   );
 }

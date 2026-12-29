@@ -1,6 +1,6 @@
 "use client";
 
-// Adapted from shadcn/ui (MIT, https://github.com/shadcn-ui/ui).
+// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn, https://github.com/shadcn-ui/ui).
 
 import { cva, type VariantProps } from "class-variance-authority";
 import { Slot } from "radix-ui";
