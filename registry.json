@@ -1,0 +1,119 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "derailleur",
+  "homepage": "https://github.com/nickmagruder/derailleur",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "derailleur theme",
+      "description": "Colors, type scale, radius, motion and the focus outline.",
+      "cssVars": {
+        "theme": {
+          "radius-sm": "2px",
+          "radius-md": "2px",
+          "radius-lg": "3px",
+          "radius-xl": "3px",
+          "text-xs": "0.8125rem",
+          "text-xs--line-height": "1.4",
+          "text-sm": "0.875rem",
+          "text-base": "0.9375rem",
+          "text-base--line-height": "1.55",
+          "text-lg": "1.125rem",
+          "text-lg--line-height": "1.5",
+          "text-xl": "1.375rem",
+          "text-xl--line-height": "1.2",
+          "text-2xl": "1.75rem",
+          "text-2xl--line-height": "1.15",
+          "text-4xl": "2.75rem",
+          "text-4xl--line-height": "1.15",
+          "transition-duration-fast": "120ms",
+          "transition-duration-slow": "180ms"
+        },
+        "light": {
+          "background": "#f4f6f6",
+          "foreground": "#101617",
+          "card": "#ffffff",
+          "card-foreground": "#101617",
+          "popover": "#ffffff",
+          "popover-foreground": "#101617",
+          "primary": "#0a6b63",
+          "primary-foreground": "#ffffff",
+          "secondary": "#e9eeee",
+          "secondary-foreground": "#101617",
+          "muted": "#e9eeee",
+          "muted-foreground": "#4d595c",
+          "accent": "#e9eeee",
+          "accent-foreground": "#101617",
+          "destructive": "#b3261e",
+          "destructive-foreground": "#ffffff",
+          "border": "#d3dada",
+          "input": "#6f7d7f",
+          "ring": "#0a6b63",
+          "chart-1": "#257de0",
+          "chart-2": "#f47230",
+          "chart-3": "#00b894",
+          "chart-4": "#f2a600",
+          "chart-5": "#ee7fac",
+          "level-none": "#6b7280",
+          "level-1": "#f08a4b",
+          "level-2": "#c4471c",
+          "level-3": "#7a1308",
+          "seq-1": "#6da7ec",
+          "seq-2": "#3b82d6",
+          "seq-3": "#1f5fae",
+          "seq-4": "#0e3d7e",
+          "radius": "3px"
+        },
+        "dark": {
+          "background": "#0f1314",
+          "foreground": "#dfe6e6",
+          "card": "#171d1e",
+          "card-foreground": "#dfe6e6",
+          "popover": "#171d1e",
+          "popover-foreground": "#dfe6e6",
+          "primary": "#4fd1c0",
+          "primary-foreground": "#062421",
+          "secondary": "#222a2b",
+          "secondary-foreground": "#dfe6e6",
+          "muted": "#222a2b",
+          "muted-foreground": "#93a1a3",
+          "accent": "#222a2b",
+          "accent-foreground": "#dfe6e6",
+          "destructive": "#ff8a80",
+          "destructive-foreground": "#2b0a08",
+          "border": "#2a3335",
+          "input": "#687678",
+          "ring": "#4fd1c0",
+          "chart-1": "#338ced",
+          "chart-2": "#e76624",
+          "chart-3": "#00a888",
+          "chart-4": "#d28e05",
+          "chart-5": "#e24d8b",
+          "level-none": "#9ca3af",
+          "level-1": "#a8462a",
+          "level-2": "#e2703f",
+          "level-3": "#ffc2a1",
+          "seq-1": "#2f6fc4",
+          "seq-2": "#4f93e6",
+          "seq-3": "#86b8f2",
+          "seq-4": "#cce3fd"
+        }
+      },
+      "css": {
+        "@layer base": {
+          ":focus-visible": {
+            "outline": "2px solid var(--ring)",
+            "outline-offset": "2px"
+          }
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "*, *::before, *::after": {
+            "transition-duration": "0.01ms !important",
+            "animation-duration": "0.01ms !important"
+          }
+        }
+      }
+    }
+  ]
+}
