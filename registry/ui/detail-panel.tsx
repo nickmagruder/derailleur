@@ -1,7 +1,7 @@
 'use client';
 
 import { Dialog } from 'radix-ui';
-import { type ReactNode, useLayoutEffect, useSyncExternalStore } from 'react';
+import { type ReactNode, useEffect, useLayoutEffect, useRef, useSyncExternalStore } from 'react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -16,7 +16,8 @@ function subscribe(onChange: () => void) {
 
 /**
  * Beside the content from the `md` breakpoint; a modal sheet from the bottom
- * below it. Crossing the breakpoint while open remounts the children.
+ * below it, which slides in. Crossing the breakpoint while open remounts the
+ * children and keeps focus in the panel.
  * `className` applies to both layouts.
  */
 function DetailPanel({
@@ -48,10 +49,20 @@ function DetailPanel({
     };
   }, [open]);
 
+  // Widening the window removes the sheet and whatever had focus in it. This is not
+  // a layout effect: the sheet's own focus trap has to be gone first.
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const wasSheet = useRef(false);
+  useEffect(() => {
+    if (open && wide && wasSheet.current && document.activeElement === document.body)
+      closeButton.current?.focus();
+    wasSheet.current = open && !wide;
+  }, [open, wide]);
+
   if (!open) return null;
 
   const close = (
-    <Button variant="ghost" onClick={onClose}>
+    <Button ref={closeButton} variant="ghost" onClick={onClose}>
       Close
     </Button>
   );
@@ -78,12 +89,15 @@ function DetailPanel({
   return (
     <Dialog.Root open onOpenChange={(next) => !next && onClose()}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/50" />
+        <Dialog.Overlay
+          data-slot="detail-panel-overlay"
+          className="fixed inset-0 z-50 bg-black/50 transition-opacity duration-slow ease-out motion-reduce:transition-none starting:opacity-0"
+        />
         <Dialog.Content
           data-slot="detail-panel"
           aria-describedby={undefined}
           className={cn(
-            'fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] overflow-y-auto rounded-t-lg border-t border-border bg-popover p-4 wrap-anywhere text-popover-foreground',
+            'fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] overflow-y-auto rounded-t-lg border-t border-border bg-popover p-4 wrap-anywhere text-popover-foreground transition-transform duration-slow ease-out motion-reduce:transition-none starting:translate-y-full',
             className,
           )}
         >

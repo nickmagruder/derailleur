@@ -94,6 +94,23 @@ it('each level has its own shape', () => {
   expect(shapes).toEqual(['ring', 'circle', 'square', 'diamond']);
 });
 
+it('each level mark is wider than the one before', () => {
+  const { container } = render(
+    <>
+      {[0, 1, 2, 3].map((level) => (
+        <LevelMark key={level} level={level} label={`Step ${level}`} />
+      ))}
+    </>,
+  );
+  const widths = [...container.querySelectorAll('[data-shape]')].map((mark) => {
+    const [, pixels, step] = /(?:^| )size-(?:\[(\d+)px\]|(\d+))(?: |$)/.exec(mark.className) ?? [];
+    const side = pixels ? Number(pixels) : Number(step) * 4;
+    return mark.className.includes('rotate-45') ? side * Math.SQRT2 : side;
+  });
+  expect(widths).toHaveLength(4);
+  for (let level = 1; level < 4; level++) expect(widths[level]).toBeGreaterThan(widths[level - 1]);
+});
+
 it('display components have no axe violations', async () => {
   const { container } = render(
     <>

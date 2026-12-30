@@ -367,7 +367,7 @@
     },
     {
       "name": "filter-bar",
-      "type": "registry:ui",
+      "type": "registry:block",
       "title": "Filter bar",
       "description": "Wrapping row of filter fields.",
       "registryDependencies": ["nickmagruder/derailleur/theme#v0.1.1"],
