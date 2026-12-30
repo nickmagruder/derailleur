@@ -22,31 +22,61 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 
-import { Checkbox as CheckboxPrimitive } from 'radix-ui';
-import type { ComponentProps } from 'react';
+import { type ComponentProps, useImperativeHandle, useLayoutEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
 
-function Checkbox({ className, ...props }: ComponentProps<typeof CheckboxPrimitive.Root>) {
+/**
+ * A real checkbox, transparent and filling a 44px square, over the 20px box
+ * that shows its state. `className` goes on the square, all else on the input.
+ */
+function Checkbox({
+  className,
+  indeterminate = false,
+  ref,
+  ...props
+}: Omit<ComponentProps<'input'>, 'type'> & { indeterminate?: boolean }) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  useImperativeHandle(ref, () => inputRef.current as HTMLInputElement);
+
+  // HTML has no attribute for it, and a press clears it: set it on every render.
+  useLayoutEffect(() => {
+    (inputRef.current as HTMLInputElement).indeterminate = indeterminate;
+  });
+
   return (
-    <CheckboxPrimitive.Root
+    <span
       data-slot="checkbox"
       className={cn(
-        'group inline-flex size-5 shrink-0 items-center justify-center rounded-sm border border-input bg-card transition-colors duration-fast ease-out disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground',
+        'group/checkbox relative inline-flex size-11 shrink-0 items-center justify-center',
         className,
       )}
-      {...props}
     >
-      <CheckboxPrimitive.Indicator>
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 16 16"
-          className="size-4 fill-none stroke-current stroke-2"
-        >
-          <path className="group-data-[state=indeterminate]:hidden" d="M3 8.5l3.5 3.5L13 4.5" />
-          <path className="hidden group-data-[state=indeterminate]:block" d="M3 8h10" />
+      <input
+        data-slot="checkbox-input"
+        {...props}
+        ref={inputRef}
+        type="checkbox"
+        className="peer absolute inset-0 size-full opacity-0 outline-none disabled:cursor-not-allowed"
+      />
+      <span
+        data-slot="checkbox-box"
+        aria-hidden="true"
+        className="pointer-events-none inline-flex size-5 items-center justify-center rounded-sm border border-input bg-card outline-offset-2 outline-ring transition-colors duration-fast ease-out peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-indeterminate:border-primary peer-indeterminate:bg-primary peer-indeterminate:text-primary-foreground peer-focus-visible:outline-2 peer-disabled:opacity-50 peer-aria-invalid:border-destructive"
+      >
+        <svg viewBox="0 0 16 16" className="size-4 fill-none stroke-current stroke-2">
+          <path
+            data-mark="tick"
+            className="hidden group-has-checked/checkbox:block group-has-indeterminate/checkbox:hidden"
+            d="M3 8.5l3.5 3.5L13 4.5"
+          />
+          <path
+            data-mark="dash"
+            className="hidden group-has-indeterminate/checkbox:block"
+            d="M3 8h10"
+          />
         </svg>
-      </CheckboxPrimitive.Indicator>
-    </CheckboxPrimitive.Root>
+      </span>
+    </span>
   );
 }
 

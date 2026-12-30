@@ -225,8 +225,7 @@
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
-      "description": "Checkbox with an indeterminate state.",
-      "dependencies": ["radix-ui"],
+      "description": "Native checkbox with an indeterminate state and a 44px target.",
       "registryDependencies": ["nickmagruder/derailleur/theme#v0.1.1"],
       "files": [
         {

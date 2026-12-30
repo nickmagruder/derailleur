@@ -1,4 +1,6 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { createRef } from 'react';
+import { renderToString } from 'react-dom/server';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Field } from '@/components/ui/field';
@@ -113,6 +115,62 @@ it('text controls are 16px below 640px', () => {
     const classes = screen.getByLabelText(name).className.split(' ');
     expect(classes).toEqual(expect.arrayContaining(['text-[1rem]', 'sm:text-base', 'min-h-11']));
   }
+});
+
+it('Checkbox is a real checkbox in the server HTML', () => {
+  const page = document.createElement('div');
+  page.innerHTML = renderToString(<Checkbox name="done" />);
+  expect(page.querySelector<HTMLInputElement>('input[name=done]')?.type).toBe('checkbox');
+  // Nothing else to press that would need a script.
+  expect(page.querySelector('button, [role]')).toBeNull();
+});
+
+it('a form sends a ticked Checkbox and leaves out an unticked one', () => {
+  render(
+    <form aria-label="Rides">
+      <Checkbox name="done" value="yes" aria-label="Done" />
+      <Checkbox name="paid" value="yes" aria-label="Paid" defaultChecked />
+    </form>,
+  );
+  const sent = () => [...new FormData(screen.getByRole<HTMLFormElement>('form')).keys()];
+  expect(sent()).toEqual(['paid']);
+  fireEvent.click(screen.getByLabelText('Done'));
+  fireEvent.click(screen.getByLabelText('Paid'));
+  expect(sent()).toEqual(['done']);
+});
+
+it('Checkbox is mixed while indeterminate is set', () => {
+  const ref = createRef<HTMLInputElement>();
+  const { rerender } = render(<Checkbox ref={ref} indeterminate aria-label="All" />);
+  const input = screen.getByRole<HTMLInputElement>('checkbox', { name: 'All' });
+  expect(ref.current).toBe(input);
+  expect(input.indeterminate).toBe(true);
+  // The browser clears it on a press; the prop still decides at the next render.
+  fireEvent.click(input);
+  expect(input.indeterminate).toBe(false);
+  rerender(<Checkbox ref={ref} indeterminate aria-label="All" />);
+  expect(input.indeterminate).toBe(true);
+  rerender(<Checkbox ref={ref} aria-label="All" />);
+  expect(input.indeterminate).toBe(false);
+});
+
+it('Checkbox puts className on its square and other props on the input', () => {
+  const changes: boolean[] = [];
+  const { container } = render(
+    <Checkbox
+      className="ml-2"
+      aria-label="Done"
+      aria-invalid
+      checked={false}
+      onChange={(event) => changes.push(event.target.checked)}
+    />,
+  );
+  const input = screen.getByLabelText('Done');
+  expect(container.firstElementChild?.className).toContain('ml-2');
+  expect(input.className).not.toContain('ml-2');
+  expect(input.getAttribute('aria-invalid')).toBe('true');
+  fireEvent.click(input);
+  expect(changes).toEqual([true]);
 });
 
 it('controls have no axe violations', async () => {
