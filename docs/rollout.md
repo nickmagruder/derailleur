@@ -38,7 +38,8 @@ Repo: <https://github.com/nickmagruder/esri-exporter>. Facts checked
 - `frontend/` is Vite 8, React 19 and Tailwind 4.3, with TanStack Query.
   The Flask backend doesn't need to change for a restyle.
 - No shadcn yet (no `components.json`), so it needs `shadcn init` before the
-  first `shadcn add`.
+  first `shadcn add`. It also has no `@/*` path alias, which needs adding
+  before `shadcn init`.
 - The whole UI is `App.tsx`, `form.component.tsx` and two plain CSS files.
 - `styles/global.css` overrides the font stack and date input padding to keep
   control heights equal. Recheck both against the derailleur theme and remove
@@ -59,7 +60,10 @@ Repo: <https://github.com/nickmagruder/crashmap>.
   `Button` differs from stock shadcn: see the
   [README](../README.md#replacing-stock-shadcn-components).
 - Replaces the neutral theme and Geist fonts.
-- Severity dots on the map are below 3:1 contrast
+- It uses `next-themes`, and its map picks the basemap from the theme.
+  derailleur's `ColorModeToggle` exposes no mode or change callback, so this
+  is a likely gap to settle in derailleur first.
+- Most severity dots on the map are below 3:1 contrast
   ([crashmap#227](https://github.com/nickmagruder/crashmap/issues/227)). Test
   level marks and chart colors against the real basemaps there.
 

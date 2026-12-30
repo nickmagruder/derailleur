@@ -129,6 +129,10 @@ testing any other ref, which must pin itself.
 
 ## Changelog
 
+### 2026-12-29
+
+- Add the plan for restyling the three apps (`docs/rollout.md`).
+
 ### 0.1.0 - 2026-12-29
 
 - Add the design spec.
