@@ -23,7 +23,7 @@ function LevelMark({
 }) {
   const mark = marks[toLevel(level)];
   return (
-    <span data-slot="level-mark" className={cn("inline-flex min-w-0 items-center gap-2", className)}>
+    <span data-slot="level-mark" className={cn("inline-flex max-w-full min-w-0 items-center gap-2", className)}>
       <span
         {...(showLabel ? { "aria-hidden": true } : { role: "img", "aria-label": label })}
         className="inline-flex size-[17px] shrink-0 items-center justify-center"
