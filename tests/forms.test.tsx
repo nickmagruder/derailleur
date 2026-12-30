@@ -52,6 +52,14 @@ it('Field without an error is not marked invalid', () => {
   expect(input.hasAttribute('aria-describedby')).toBe(false);
 });
 
+it('an aria-disabled Button looks disabled and keeps focus', () => {
+  render(<Button aria-disabled="true">Fetch</Button>);
+  const button = screen.getByRole('button', { name: 'Fetch' });
+  button.focus();
+  expect(document.activeElement).toBe(button);
+  expect(button.className).toContain('aria-disabled:opacity-50');
+});
+
 it('Button defaults to type button and can render as a link', () => {
   render(
     <>

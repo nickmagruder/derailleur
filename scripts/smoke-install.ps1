@@ -3,9 +3,9 @@
 .SYNOPSIS
   Installs the registry from a pushed ref into a fresh app and builds it.
 .EXAMPLE
-  powershell -File scripts\smoke-install.ps1 -Ref v0.1.0 -Template vite
+  powershell -File scripts\smoke-install.ps1 -Ref <tag> -Template vite
 .EXAMPLE
-  powershell -File scripts\smoke-install.ps1 -Ref v0.1.0 -Template next -ExistingTokens
+  powershell -File scripts\smoke-install.ps1 -Ref <tag> -Template next -ExistingTokens
 #>
 param(
   [Parameter(Mandatory)][string]$Ref,
