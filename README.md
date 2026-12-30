@@ -182,6 +182,8 @@ testing any other ref, which must pin itself.
 - `DetailPanel`: the bottom sheet tells screen readers it is modal.
 - Add `npm run check:browser`: Tab order, focus rings, names and states, the
   sheet's focus trap, reduced motion and forced colors, in a real browser.
+- `Input`, `NativeSelect`, `Table`, `Textarea`: the MIT notice stays in the
+  file when `shadcn add` installs it. Copies from `v0.1.1` lack the notice.
 
 ### 0.1.2 - 2026-12-29
 
