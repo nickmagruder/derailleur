@@ -27,7 +27,8 @@ import { cn } from '@/lib/utils';
 
 /**
  * `label` names the scrolling box. The box is a Tab stop, so keyboard users can
- * scroll it, until it's measured and the whole table fits.
+ * scroll it, until it's measured and the whole table fits. It's measured again
+ * when the box or the table changes size, not when a cell overflows without that.
  */
 function Table({ className, label, ...props }: ComponentProps<'table'> & { label: string }) {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -38,7 +39,7 @@ function Table({ className, label, ...props }: ComponentProps<'table'> & { label
     if (!box || typeof ResizeObserver === 'undefined') return;
     const measure = () => {
       // Losing its Tab stop would drop the focus: wait for the blur.
-      if (box === document.activeElement) return;
+      if (box === (box.getRootNode() as Document | ShadowRoot).activeElement) return;
       setFits(
         box.clientWidth > 0 && // Nothing can be measured while it's hidden.
           box.scrollWidth <= box.clientWidth &&

@@ -125,6 +125,19 @@ describe('the Tab stop of a table', () => {
     expect(box.hasAttribute('tabindex')).toBe(false);
   });
 
+  it('stays while the box has focus inside a shadow root', () => {
+    const host = document.body.appendChild(document.createElement('div'));
+    const container = host
+      .attachShadow({ mode: 'open' })
+      .appendChild(document.createElement('div'));
+    render(table, { container });
+    const box = container.firstElementChild as HTMLElement;
+    act(() => box.focus());
+    resize(box, [600, 200], [600, 200]);
+    expect(box.getAttribute('tabindex')).toBe('0');
+    host.remove();
+  });
+
   it('watches the box and the table until it unmounts', () => {
     const { box, unmount } = renderBox();
     expect([...observed]).toEqual([box, box.firstElementChild]);

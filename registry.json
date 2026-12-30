@@ -269,7 +269,7 @@
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
-      "description": "Dense table that scrolls in its own focusable box.",
+      "description": "Dense table that scrolls in its own named box.",
       "registryDependencies": ["nickmagruder/derailleur/theme#v0.1.1"],
       "files": [
         {
