@@ -6,7 +6,7 @@ function Tag({ className, ...props }: ComponentProps<"span">) {
     <span
       data-slot="tag"
       className={cn(
-        "inline-block max-w-full rounded-sm border border-border bg-muted px-1.5 py-0.5 font-mono text-xs wrap-anywhere text-foreground",
+        "inline-block max-w-full rounded-sm border border-border bg-muted px-1.5 py-0.5 font-mono text-xs wrap-break-word text-foreground",
         className,
       )}
       {...props}

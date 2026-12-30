@@ -30,7 +30,7 @@ function LevelMark({
       >
         <span data-shape={mark.shape} className={cn("block", mark.box)} />
       </span>
-      {showLabel && <span className="wrap-anywhere">{label}</span>}
+      {showLabel && <span className="min-w-0 wrap-break-word">{label}</span>}
     </span>
   );
 }
