@@ -252,15 +252,24 @@ const STOPS = [
   'button "Open details"',
   'button "Save"',
   'button "Saving" disabled=true',
-  'region "Routes"',
 ];
+
+/** Waits for the table's box to be a Tab stop, or to stop being one. */
+const tableIsStop = ({ evaluate }: Browser, stop: boolean) =>
+  until(`the table ${stop ? 'to be' : 'not to be'} a Tab stop`, () =>
+    evaluate<boolean>(
+      `document.querySelector('[role=region]').hasAttribute('tabindex') === ${stop}`,
+    ),
+  );
 
 async function checkKeyboard(browser: Browser, url: string) {
   const { axe, describe, evaluate, open, press } = browser;
   const focus = (expression: string) => evaluate(`${expression}.focus()`);
 
   await open(url, 1000);
+  await tableIsStop(browser, false);
   assert.deepEqual(await tabStops(browser), STOPS, 'Tab order, names and states');
+  assert.equal(await describe(`document.querySelector('[role=region]')`), 'region "Routes"');
 
   await focus(`document.getElementById('done')`);
   await press(' ');
@@ -298,13 +307,30 @@ async function checkKeyboard(browser: Browser, url: string) {
   await axe('dark, with errors');
 }
 
-async function checkNarrow({ axe, describe, evaluate, open, press }: Browser, url: string) {
+async function checkNarrow(browser: Browser, url: string) {
+  const { axe, describe, evaluate, open, press } = browser;
   await open(url, 375);
-  await evaluate(`document.querySelector('[role=region]').focus()`);
+  await evaluate(`${button('Saving')}.focus()`);
+  await press('Tab');
+  assert.equal(await describe(), 'region "Routes"', 'a table that scrolls is a Tab stop');
+  // Chrome can focus any box that scrolls; other browsers need the attribute.
+  await tableIsStop(browser, true);
   await press('ArrowRight');
   await until('the table to scroll', () =>
     evaluate<boolean>(`document.querySelector('[role=region]').scrollLeft > 0`),
   );
+
+  // The same page gets wider and narrower, as when a phone turns.
+  const resize = (width: string) =>
+    evaluate(`document.querySelector('main').style.width = '${width}',
+      new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))`);
+  await resize('1000px');
+  await tableIsStop(browser, true);
+  assert.equal(await describe(), 'region "Routes"', 'a focused table keeps focus when it fits');
+  await evaluate('document.activeElement.blur()');
+  await tableIsStop(browser, false);
+  await resize('');
+  await tableIsStop(browser, true);
 
   await evaluate(`${button('Open details')}.focus()`);
   await press('Enter');
@@ -341,6 +367,7 @@ async function checkNarrow({ axe, describe, evaluate, open, press }: Browser, ur
 
 async function checkForcedColors(browser: Browser, url: string) {
   await browser.open(url, 1000);
+  await tableIsStop(browser, false);
   assert.ok(await browser.evaluate(`matchMedia('(forced-colors: active)').matches`));
   assert.deepEqual(await tabStops(browser), STOPS, 'Tab order in forced colors');
   // Fills are dropped here, so an outline has to carry each of these.
