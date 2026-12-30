@@ -4,7 +4,7 @@ A design language and component registry: quiet, dense and led by type, with
 light and dark color modes. Built for React 19 and Tailwind v4, and delivered
 as a [shadcn registry](https://ui.shadcn.com/docs/registry).
 
-**Version:** 0.1.2 (not tagged yet; install `v0.1.1`)
+**Version:** 0.1.3 (not tagged yet; install `v0.1.1`)
 
 The [design spec](docs/design-spec.md) has the colors, type, spacing and
 component rules.
@@ -143,7 +143,11 @@ remove it if nothing else uses it.
 npm ci
 npm run dev        # playground
 npm run check      # everything CI checks that runs locally
+npm run check:browser  # keyboard, names and states, forced colors
 ```
+
+`check:browser` drives an installed Edge or Chrome and isn't part of CI. Run it
+when a component's markup, focus or motion changes.
 
 The app restyles that drive derailleur are planned in [docs/rollout.md](docs/rollout.md).
 
@@ -153,6 +157,12 @@ to depend on each other; run it before tagging a release, and before smoke
 testing any other ref, which must pin itself.
 
 ## Changelog
+
+### 0.1.3 - 2026-12-29
+
+- `DetailPanel`: the bottom sheet tells screen readers it is modal.
+- Add `npm run check:browser`: Tab order, focus rings, names and states, the
+  sheet's focus trap, reduced motion and forced colors, in a real browser.
 
 ### 0.1.2 - 2026-12-29
 

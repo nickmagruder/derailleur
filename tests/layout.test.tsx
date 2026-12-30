@@ -150,6 +150,15 @@ it('narrow panel is a dialog that closes on Escape', () => {
   expect(onClose).toHaveBeenCalledTimes(1);
 });
 
+it('narrow panel says it is modal', () => {
+  render(
+    <DetailPanel label="Ride" open onClose={() => {}}>
+      Body
+    </DetailPanel>,
+  );
+  expect(screen.getByRole('dialog', { name: 'Ride' }).getAttribute('aria-modal')).toBe('true');
+});
+
 it('wide panel is an aside with a close button', () => {
   matching(WIDE);
   const onClose = vi.fn();
