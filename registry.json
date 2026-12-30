@@ -102,6 +102,12 @@
       },
       "css": {
         "@layer base": {
+          ":root": {
+            "color-scheme": "light"
+          },
+          ".dark": {
+            "color-scheme": "dark"
+          },
           ":focus-visible": {
             "outline": "2px solid var(--ring)",
             "outline-offset": "2px"
@@ -376,6 +382,75 @@
       "files": [
         {
           "path": "registry/ui/level-mark.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "color-mode-toggle",
+      "type": "registry:ui",
+      "title": "Color mode toggle",
+      "description": "Light, dark and system, with a no-flash head script.",
+      "registryDependencies": [
+        "nickmagruder/derailleur/theme#v0.1.0",
+        "nickmagruder/derailleur/button#v0.1.0"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/color-mode-toggle.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lib/color-mode.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "filter-bar",
+      "type": "registry:ui",
+      "title": "Filter bar",
+      "description": "Wrapping row of filter fields.",
+      "registryDependencies": [
+        "nickmagruder/derailleur/theme#v0.1.0"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/filter-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "app-header",
+      "type": "registry:block",
+      "title": "App header",
+      "description": "Brand, navigation and actions.",
+      "registryDependencies": [
+        "nickmagruder/derailleur/theme#v0.1.0"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/app-header.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "detail-panel",
+      "type": "registry:block",
+      "title": "Detail panel",
+      "description": "Side panel that becomes a sheet on narrow screens.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "nickmagruder/derailleur/theme#v0.1.0",
+        "nickmagruder/derailleur/button#v0.1.0"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/detail-panel.tsx",
           "type": "registry:ui"
         }
       ]

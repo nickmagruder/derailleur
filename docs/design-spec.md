@@ -41,6 +41,9 @@ are not defined until a sidebar ships.
 `card-foreground`, `popover-foreground`, `secondary-foreground` and
 `accent-foreground` equal `foreground`.
 
+The theme also sets `color-scheme`, so the browser's own menus and scrollbars
+follow the color mode.
+
 `border` is for separators only. Anything a person must see to use a control
 takes `input` or `ring`. Both are at least 3:1 on `background`, `card` and
 `muted` in both color modes; the text pairs above are at least 4.5:1.
@@ -198,4 +201,5 @@ Charts use shadcn's chart component with the tokens above.
 - Level and chart colors against real map basemaps.
 - Mobile layouts beyond a no-sideways-scroll check of the mockups at 375px.
 - Keyboard and screen reader use of any component.
+- Level marks and the switch in Windows forced colors: built for it, not checked there.
 - Page weight and speed budgets have no numbers yet.

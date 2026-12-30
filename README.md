@@ -2,15 +2,103 @@
 
 A design language and component registry: quiet, dense and led by type, with
 light and dark color modes. Built for React 19 and Tailwind v4, and delivered
-as a
-[shadcn registry](https://ui.shadcn.com/docs/registry).
+as a [shadcn registry](https://ui.shadcn.com/docs/registry).
 
 **Version:** 0.1.0
 
-## Status
+The [design spec](docs/design-spec.md) has the colors, type, spacing and
+component rules.
 
-The [design spec](docs/design-spec.md) is in draft. No components are
-published yet.
+## Install
+
+You need a React 19 and Tailwind v4 app with `components.json`
+(`npx shadcn@latest init`, with the Radix base).
+
+**1. Add the theme first, by name.** If another item pulls the theme in as a
+dependency, the CLI can keep your app's own color tokens.
+
+```bash
+npx shadcn@latest add nickmagruder/derailleur/theme#v0.1.0
+```
+
+This replaces your color, radius and type-size tokens, and installs both IBM
+Plex fonts.
+
+**2. Add what you need.** Always include the `#v0.1.0` tag.
+
+```bash
+npx shadcn@latest add nickmagruder/derailleur/button#v0.1.0
+```
+
+| Item | What it is |
+| --- | --- |
+| `button` | Primary, ghost and destructive |
+| `field`, `label` | Label, hint and error around a control |
+| `input`, `textarea`, `native-select` | Text controls |
+| `checkbox`, `switch` | Toggles; put a `label` beside each |
+| `table` | Scrolls in its own focusable box |
+| `card`, `tag`, `status-message` | Surfaces and messages |
+| `level`, `level-mark` | Four ordered steps by shape, size and name |
+| `app-header`, `filter-bar`, `detail-panel` | Layout blocks |
+| `color-mode-toggle` | Light, dark and system |
+
+### Replacing stock shadcn components
+
+The names match shadcn's, so the CLI asks before it overwrites a file you
+already have. See what would change first:
+
+```bash
+npx shadcn@latest add nickmagruder/derailleur/button#v0.1.0 --diff
+```
+
+`Button` has no `default`, `outline`, `secondary` or `link` variant and no
+`size` prop. Stock components that import it (dialogs, pagination and so on)
+need those uses changed.
+
+## Color mode
+
+Dark mode is the `.dark` class on `<html>`. Tailwind's `dark:` utilities follow
+it when your CSS has a class-based variant, which `shadcn init` writes:
+
+```css
+@custom-variant dark (&:is(.dark *));
+```
+
+`ColorModeToggle` sets the class and remembers the choice. Use it alone: if
+your app already has a theme provider (some `shadcn init` templates add one),
+remove it, or the two will undo each other.
+
+To avoid a flash of the light theme on load, set the class before the page
+paints. In Next.js:
+
+```tsx
+import { colorModeScript } from "@/lib/color-mode";
+
+<html lang="en" suppressHydrationWarning>
+  <head>
+    <script dangerouslySetInnerHTML={{ __html: colorModeScript() }} />
+  </head>
+  <body>{children}</body>
+</html>;
+```
+
+In Vite, put the same script in the `<head>` of `index.html`:
+
+```html
+<script>
+  (function () {
+    var m;
+    try {
+      m = localStorage.getItem("color-mode");
+    } catch (e) {}
+    var d =
+      m === "dark" || (m !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.classList.toggle("dark", d);
+  })();
+</script>
+```
+
+If you pass `storageKey` to the toggle, use the same key in the script.
 
 ## Fonts
 
@@ -20,16 +108,37 @@ The mono font installs at weight 400. In a Vite app, add 500 with:
 @import "@fontsource/ibm-plex-mono/500.css";
 ```
 
-In a Next.js app, add `"500"` to the mono font's `weight` in the layout.
+In a Next.js app, don't add that import. Load the fonts with `next/font`, list
+`"500"` in the mono font's `weight`, and point `--font-sans` and `--font-mono`
+at them. A font your `shadcn init` preset added stays imported;
+remove it if nothing else uses it.
+
+## Development
+
+```bash
+npm ci
+npm run dev        # playground
+npm test
+npm run typecheck
+npm run validate   # checks registry.json
+```
+
+`scripts/smoke-install.ps1` installs a pushed ref into a fresh Next.js or Vite
+app and builds it. `scripts/set-registry-ref.mjs` sets the ref that items use
+to depend on each other; run it before tagging a release, and before smoke
+testing any other ref, which must pin itself.
 
 ## Changelog
 
-### 2026-12-29
+### 0.1.0 - 2026-12-29
 
 - Add the design spec.
-- Add the registry theme and IBM Plex font items, with tests, CI and their
-  development dependencies. The version stays 0.1.0 until it is tagged.
+- Add the theme, fonts, form controls, display components, layout blocks and
+  color mode toggle.
+- Add CI and the development dependencies. The version stays 0.1.0 until it is
+  tagged.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Some components are adapted from
+[shadcn/ui](https://github.com/shadcn-ui/ui), also MIT.
