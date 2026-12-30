@@ -66,7 +66,7 @@ describe.each(["light", "dark"] as const)("%s", (mode) => {
   it.each(["background", "card", "muted"] as const)(
     "data colors below 3:1 on %s are the ones the spec lists",
     (surface) => {
-      const below = TOKENS.filter((n) => /^(chart|level-\d|seq)/.test(n)).filter(
+      const below = TOKENS.filter((n) => /^(chart|level|seq)/.test(n)).filter(
         (n) => ratio(t[n], t[surface]) < 3,
       );
       expect(below.sort()).toEqual([...BELOW_3[mode][surface]].sort());
