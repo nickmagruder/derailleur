@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import type { ReactNode } from 'react';
+import { cn } from '@/lib/utils';
 
 /** Plain anchors, so it works with any router or none. */
 function AppHeader({
@@ -17,7 +17,7 @@ function AppHeader({
     <header
       data-slot="app-header"
       className={cn(
-        "flex min-w-0 flex-wrap items-center gap-x-6 gap-y-2 border-b border-border px-4 py-2 sm:px-8",
+        'flex min-w-0 flex-wrap items-center gap-x-6 gap-y-2 border-b border-border px-4 py-2 sm:px-8',
         className,
       )}
     >
@@ -28,7 +28,7 @@ function AppHeader({
             <li key={link.href} className="min-w-0">
               <a
                 href={link.href}
-                aria-current={link.current ? "page" : undefined}
+                aria-current={link.current ? 'page' : undefined}
                 className="inline-flex min-h-11 items-center wrap-anywhere text-muted-foreground hover:text-foreground aria-[current=page]:text-primary aria-[current=page]:underline aria-[current=page]:underline-offset-4"
               >
                 {link.label}

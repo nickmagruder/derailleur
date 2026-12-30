@@ -1,18 +1,18 @@
-import { useState } from "react";
-import { AppHeader } from "@/components/ui/app-header";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
-import { ColorModeToggle } from "@/components/ui/color-mode-toggle";
-import { DetailPanel } from "@/components/ui/detail-panel";
-import { Field } from "@/components/ui/field";
-import { FilterBar } from "@/components/ui/filter-bar";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { LevelMark } from "@/components/ui/level-mark";
-import { NativeSelect } from "@/components/ui/native-select";
-import { StatusMessage } from "@/components/ui/status-message";
-import { Switch } from "@/components/ui/switch";
+import { useState } from 'react';
+import { AppHeader } from '@/components/ui/app-header';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
+import { ColorModeToggle } from '@/components/ui/color-mode-toggle';
+import { DetailPanel } from '@/components/ui/detail-panel';
+import { Field } from '@/components/ui/field';
+import { FilterBar } from '@/components/ui/filter-bar';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { LevelMark } from '@/components/ui/level-mark';
+import { NativeSelect } from '@/components/ui/native-select';
+import { StatusMessage } from '@/components/ui/status-message';
+import { Switch } from '@/components/ui/switch';
 import {
   Table,
   TableBody,
@@ -20,17 +20,17 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import { Tag } from "@/components/ui/tag";
-import { Textarea } from "@/components/ui/textarea";
+} from '@/components/ui/table';
+import { Tag } from '@/components/ui/tag';
+import { Textarea } from '@/components/ui/textarea';
 
-const long = "unbrokenunbrokenunbrokenunbrokenunbrokenunbrokenunbrokenunbrokenunbroken";
+const long = 'unbrokenunbrokenunbrokenunbrokenunbrokenunbrokenunbrokenunbrokenunbroken';
 
 export default function App() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <AppHeader brand="Smoke" links={[{ label: "Home", href: "/", current: true }]}>
+      <AppHeader brand="Smoke" links={[{ label: 'Home', href: '/', current: true }]}>
         <ColorModeToggle />
       </AppHeader>
       <main className="flex flex-col gap-4 p-4 sm:p-8">

@@ -1,13 +1,12 @@
-"use client";
+'use client';
 
-
-import { cloneElement, type ReactElement, useId } from "react";
-import { Label } from "@/components/ui/label";
+import { cloneElement, type ReactElement, useId } from 'react';
+import { Label } from '@/components/ui/label';
 
 interface ControlProps {
   id?: string;
-  "aria-describedby"?: string;
-  "aria-invalid"?: boolean | "true" | "false" | "grammar" | "spelling";
+  'aria-describedby'?: string;
+  'aria-invalid'?: boolean | 'true' | 'false' | 'grammar' | 'spelling';
 }
 
 /** A labelled text-like control. A checkbox or switch sits beside its Label instead. */
@@ -26,17 +25,17 @@ function Field({
   const id = children.props.id ?? generated;
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
-  const describedBy = [children.props["aria-describedby"], hintId, errorId]
+  const describedBy = [children.props['aria-describedby'], hintId, errorId]
     .filter(Boolean)
-    .join(" ");
+    .join(' ');
 
   return (
     <div data-slot="field" className="flex flex-col gap-1">
       <Label htmlFor={id}>{label}</Label>
       {cloneElement(children, {
         id,
-        "aria-describedby": describedBy || undefined,
-        "aria-invalid": error ? true : children.props["aria-invalid"],
+        'aria-describedby': describedBy || undefined,
+        'aria-invalid': error ? true : children.props['aria-invalid'],
       })}
       {hint && (
         <p id={hintId} className="text-xs text-muted-foreground">
