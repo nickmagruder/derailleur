@@ -167,7 +167,7 @@ App header, filter bar and detail panel are blocks; the rest are components
 | Name                                             | Notes                                                                                          |
 | ------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
 | Button                                           | Primary, ghost (bordered) and destructive; `aria-disabled`, not `disabled`, while pending      |
-| Field, Input, Select, Textarea, Checkbox, Switch | Visible label above, with "(required)" after it when the field is; errors in text              |
+| Field, Input, Select, Textarea, Checkbox, Switch | Visible label above; `Field` adds "(required)" to a required one; errors in text               |
 | Table                                            | Real `table`, `th` with `scope`, a `caption`; scrolls sideways in its own focusable, named box |
 | Card                                             | Border, 3px radius, no shadow                                                                  |
 | Tag                                              | Read-only filter or status chip                                                                |
