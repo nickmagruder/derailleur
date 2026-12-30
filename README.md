@@ -120,12 +120,18 @@ npm run dev        # playground
 npm run check      # everything CI checks that runs locally
 ```
 
+The app restyles that drive derailleur are planned in [docs/rollout.md](docs/rollout.md).
+
 `scripts/smoke-install.ps1` installs a pushed ref into a fresh Next.js or Vite
 app and builds it. `scripts/set-registry-ref.mjs` sets the ref that items use
 to depend on each other; run it before tagging a release, and before smoke
 testing any other ref, which must pin itself.
 
 ## Changelog
+
+### 2026-12-29
+
+- Add the plan for restyling the three apps (`docs/rollout.md`).
 
 ### 0.1.0 - 2026-12-29
 
