@@ -202,6 +202,8 @@ Charts use shadcn's chart component with the tokens above.
 
 - Level and chart colors against real map basemaps.
 - Mobile layouts beyond a no-sideways-scroll check of the mockups at 375px.
-- Keyboard and screen reader use of any component.
-- Level marks and the switch in Windows forced colors: built for it, not checked there.
+- Any component with a real screen reader. `npm run check:browser` checks keyboard
+  use, and the names and states the browser hands to one, but not what it says.
+- Windows contrast themes. `npm run check:browser` checks forced colors with the
+  browser's own switch, in one light palette.
 - Page weight and speed budgets have no numbers yet.

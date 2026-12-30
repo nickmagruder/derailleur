@@ -16,6 +16,7 @@
     "format:check": "prettier --check .",
     "prepare": "husky",
     "check": "npm run typecheck && npm run lint && npm run knip && npm run lint:md && npm run format:check && npm run test:coverage && npm run guards && npm run validate",
+    "check:browser": "node scripts/check-browser.ts",
     "guards": "node scripts/change-guards.ts",
     "test:coverage": "vitest run --coverage"
   },

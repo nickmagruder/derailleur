@@ -95,6 +95,7 @@ function DetailPanel({
         />
         <Dialog.Content
           data-slot="detail-panel"
+          aria-modal="true" // Radix hides the rest of the page but leaves this off.
           aria-describedby={undefined}
           className={cn(
             'fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] overflow-y-auto rounded-t-lg border-t border-border bg-popover p-4 wrap-anywhere text-popover-foreground transition-transform duration-slow ease-out motion-reduce:transition-none starting:translate-y-full',
