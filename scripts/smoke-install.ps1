@@ -101,7 +101,7 @@ try {
     }
   }
   if ($css -notmatch "--primary:\s*$teal") { throw "The built CSS does not set --primary to $teal" }
-  if ($css -match '(^|[}\s,])html[^{}]*\{[^{}]*font-family:\s*(var\(--font-mono|["'']?IBM Plex Mono)') {
+  if ($css -match '(^|[{}\s,])html[^{}]*\{[^{}]*font-family:\s*(var\(--font-mono|["'']?IBM Plex Mono)') {
     throw 'The built CSS sets <html> in the mono font'
   }
 
