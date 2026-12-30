@@ -3,6 +3,7 @@
   "ignoreExportsUsedInFile": true,
   "entry": [
     "playground/main.tsx",
+    "playground/browser-check.tsx",
     "registry/**/*.{ts,tsx}",
     "scripts/smoke-*.tsx",
     "scripts/set-registry-ref.mjs"

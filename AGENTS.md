@@ -39,7 +39,8 @@ clankers standards" in `~/.claude/clankers/registry/PROJECTS.md`.
 - `docs/rollout.md`: how derailleur and the app restyles move together
 - `GLOSSARY.md`: what component, block, theme and level mean here
 - `registry.json`: the item list and theme values; `registry/`: component source
-- `playground/`: local page for looking at components
+- `playground/`: local page for looking at components, and the page
+  `scripts/check-browser.ts` drives to check keyboard and screen reader basics
 - `tests/`: component, contrast and registry tests
 - `.github/`: CI, scanning, Dependabot, templates and review instructions
 - `scripts/change-guards.config.ts`: this repo's test guard settings; the other
