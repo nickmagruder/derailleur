@@ -36,6 +36,7 @@ clankers standards" in `~/.claude/clankers/registry/PROJECTS.md`.
 
 - `README.md`: overview, version, changelog
 - `docs/design-spec.md`: tokens, type, spacing, motion and component rules
+- `docs/rollout.md`: how derailleur and the app restyles move together
 - `GLOSSARY.md`: what component, block, theme and level mean here
 - `registry.json`: the item list and theme values; `registry/`: component source
 - `playground/`: local page for looking at components

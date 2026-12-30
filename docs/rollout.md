@@ -1,0 +1,77 @@
+# Rollout: build derailleur and restyle the three apps together
+
+Status: started 2026-12-29. derailleur `v0.1.0` is tagged; no app uses it yet.
+Tracked in [#13](https://github.com/nickmagruder/derailleur/issues/13).
+
+## The approach
+
+derailleur and the three restyles (ESRI Exporter, CrashMap, Portfolio) move
+**in unison**. No app waits for derailleur to be finished, and derailleur isn't
+designed further in the abstract. Each restyle shows what's missing or wrong,
+and the fix goes into derailleur, not into the app.
+
+For each gap a restyle finds:
+
+1. Open an issue here naming the app and what it needed.
+2. Fix it in derailleur, with a test, and update
+   [design-spec.md](design-spec.md) when a token or rule changes.
+3. Tag a release, then re-add the item in the app at the new tag.
+
+An app keeps no local fork of a derailleur item. Something only that app needs
+can stay in the app.
+
+## Order
+
+ESRI Exporter goes first, as the trial run: it has one screen, so it tests the
+install and the basic components cheaply. CrashMap exercises the data colors,
+level marks, filter bar and detail panel. The order after ESRI Exporter is not
+decided.
+
+Plan one app at a time, when its restyle starts, so the plan uses what the
+previous one taught.
+
+## ESRI Exporter ([#14](https://github.com/nickmagruder/derailleur/issues/14))
+
+Repo: <https://github.com/nickmagruder/esri-exporter>. Facts checked
+2026-12-29:
+
+- `frontend/` is Vite 8, React 19 and Tailwind 4.3, with TanStack Query.
+  The Flask backend doesn't need to change for a restyle.
+- No shadcn yet (no `components.json`), so it needs `shadcn init` before the
+  first `shadcn add`.
+- The whole UI is `App.tsx`, `form.component.tsx` and two plain CSS files.
+- `styles/global.css` overrides the font stack and date input padding to keep
+  control heights equal. Recheck both against the derailleur theme and remove
+  what it replaces.
+- `index.html` sets `data-theme="light"` and has a stale description. Dark mode
+  needs the color mode script from the [README](../README.md#color-mode).
+- The spec asks for the form in a left column, with results and log on the
+  right. Check what results and log the API can supply before planning the
+  right column. A "recent runs" table is a separate feature, not part of the
+  restyle.
+
+## CrashMap ([#15](https://github.com/nickmagruder/derailleur/issues/15))
+
+Repo: <https://github.com/nickmagruder/crashmap>.
+
+- Next.js 16, React 19, Tailwind 4, already on shadcn with its own
+  `components/ui/`. The work is replacing components, not installing shadcn.
+  `Button` differs from stock shadcn: see the
+  [README](../README.md#replacing-stock-shadcn-components).
+- Replaces the neutral theme and Geist fonts.
+- Severity dots on the map are below 3:1 contrast
+  ([crashmap#227](https://github.com/nickmagruder/crashmap/issues/227)). Test
+  level marks and chart colors against the real basemaps there.
+
+## Portfolio ([#16](https://github.com/nickmagruder/derailleur/issues/16))
+
+The spec asks for a move to Next.js with static pages, projects as a table. It
+is a framework move as well as a restyle, so plan the two as separate steps.
+
+## What's unproven
+
+- No keyboard or screen reader check of any component has been done. Do it
+  during the ESRI Exporter restyle at the latest
+  ([#17](https://github.com/nickmagruder/derailleur/issues/17)).
+- The install is tested only into fresh apps, not an existing one like these.
+- See "Not yet verified" in [design-spec.md](design-spec.md#not-yet-verified).
