@@ -50,6 +50,23 @@ can exit 0 and leave your files as they were.
 npx shadcn@latest add nickmagruder/derailleur/button#v0.1.1 -y -o
 ```
 
+### Installing into an existing app
+
+What [ESRI Exporter](https://github.com/nickmagruder/esri-exporter) (Vite)
+needed beyond the steps above:
+
+- An `@/*` path alias in `tsconfig.json` and the app tsconfig, resolved by Vite,
+  before `shadcn init`.
+- After the theme, `--primary` in your CSS is `#0a6b63`. A grey value means the
+  theme didn't apply.
+- Removing the old `@theme` block, and the icon and Geist font packages from
+  `init` once nothing imports them.
+- With Knip, `src/components/ui/*.tsx` and `src/lib/color-mode.ts` as entries.
+  With `react-refresh`, its `only-export-components` rule off for
+  `components/ui`.
+- `type="submit"` on a form's button: `Button` defaults to `type="button"`.
+- A maximum height on long `Textarea`s, which grow with their content.
+
 ### Replacing stock shadcn components
 
 The names match shadcn's, so the CLI asks before it overwrites a file you
@@ -160,6 +177,7 @@ testing any other ref, which must pin itself.
 
 ### 0.1.3 - 2026-12-29
 
+- README: what installing into an existing app needed.
 - `DetailPanel`: the bottom sheet tells screen readers it is modal.
 - Add `npm run check:browser`: Tab order, focus rings, names and states, the
   sheet's focus trap, reduced motion and forced colors, in a real browser.
