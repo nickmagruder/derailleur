@@ -295,6 +295,24 @@ const CHECKBOXES = [
   'closed 20x20 tick',
 ];
 
+/** Fails unless each box has a border that shows, and the invalid one's differs. */
+async function checkBorders({ evaluate }: Browser) {
+  const [page, ...borders] = await evaluate<string[]>(
+    `[getComputedStyle(document.body).backgroundColor,
+      ...[...document.querySelectorAll('[data-slot=checkbox-box]')].map((box) => {
+        const { borderTopStyle, borderTopWidth, borderTopColor } = getComputedStyle(box);
+        return [borderTopStyle, borderTopWidth, borderTopColor].join(' ');
+      })]`,
+  );
+  assert.equal(borders.length, CHECKBOXES.length, 'number of boxes');
+  for (const border of borders) {
+    assert.match(border, /^solid 1px /, 'border of a checkbox');
+    assert.notEqual(border, `solid 1px ${page}`, 'border of a checkbox against the page');
+  }
+  const [done, , , agree] = borders;
+  assert.notEqual(agree, done, 'border of an invalid checkbox');
+}
+
 async function checkKeyboard(browser: Browser, url: string) {
   const { axe, click, describe, evaluate, open, press } = browser;
   const focus = (expression: string) => evaluate(`${expression}.focus()`);
@@ -302,6 +320,7 @@ async function checkKeyboard(browser: Browser, url: string) {
   await open(url, 1000);
   assert.deepEqual(await tabStops(browser), STOPS, 'Tab order, names and states');
   assert.deepEqual(await checkboxes(browser), CHECKBOXES, 'boxes and marks');
+  await checkBorders(browser);
 
   await focus(`document.getElementById('done')`);
   await press(' ');

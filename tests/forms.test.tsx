@@ -145,13 +145,21 @@ it('Checkbox is mixed while indeterminate is set', () => {
   const input = screen.getByRole<HTMLInputElement>('checkbox', { name: 'All' });
   expect(ref.current).toBe(input);
   expect(input.indeterminate).toBe(true);
-  // The browser clears it on a press; the prop still decides at the next render.
+  // The browser clears it on a press, but the prop decides, even if no parent renders.
   fireEvent.click(input);
-  expect(input.indeterminate).toBe(false);
-  rerender(<Checkbox ref={ref} indeterminate aria-label="All" />);
   expect(input.indeterminate).toBe(true);
   rerender(<Checkbox ref={ref} aria-label="All" />);
   expect(input.indeterminate).toBe(false);
+});
+
+it('Checkbox attaches a callback ref once', () => {
+  const calls: (HTMLInputElement | null)[] = [];
+  const ref = (input: HTMLInputElement | null) => {
+    calls.push(input);
+  };
+  const { rerender } = render(<Checkbox ref={ref} aria-label="Done" />);
+  rerender(<Checkbox ref={ref} aria-label="Done" indeterminate />);
+  expect(calls).toEqual([screen.getByLabelText('Done')]);
 });
 
 it('Checkbox puts className on its square and other props on the input', () => {

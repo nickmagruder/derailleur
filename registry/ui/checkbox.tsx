@@ -22,7 +22,13 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 
-import { type ComponentProps, useImperativeHandle, useLayoutEffect, useRef } from 'react';
+import {
+  type ComponentProps,
+  useImperativeHandle,
+  useLayoutEffect,
+  useReducer,
+  useRef,
+} from 'react';
 import { cn } from '@/lib/utils';
 
 /**
@@ -32,13 +38,16 @@ import { cn } from '@/lib/utils';
 function Checkbox({
   className,
   indeterminate = false,
+  onChange,
   ref,
   ...props
 }: Omit<ComponentProps<'input'>, 'type'> & { indeterminate?: boolean }) {
   const inputRef = useRef<HTMLInputElement>(null);
-  useImperativeHandle(ref, () => inputRef.current as HTMLInputElement);
+  useImperativeHandle(ref, () => inputRef.current as HTMLInputElement, []);
 
-  // HTML has no attribute for it, and a press clears it: set it on every render.
+  // HTML has no attribute for it, and a press clears it: set it on every render,
+  // and render after every press.
+  const [, renderAgain] = useReducer((presses: number) => presses + 1, 0);
   useLayoutEffect(() => {
     (inputRef.current as HTMLInputElement).indeterminate = indeterminate;
   });
@@ -56,6 +65,10 @@ function Checkbox({
         {...props}
         ref={inputRef}
         type="checkbox"
+        onChange={(event) => {
+          onChange?.(event);
+          renderAgain();
+        }}
         className="peer absolute inset-0 size-full opacity-0 outline-none disabled:cursor-not-allowed"
       />
       <span
