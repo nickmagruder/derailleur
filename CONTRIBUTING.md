@@ -12,6 +12,10 @@ with [gitleaks](https://github.com/gitleaks/gitleaks), which must be installed.
 
 `npm run check` runs everything CI checks that can run locally.
 
+CI fails a change that weakens tests (`.only`, `.skip`, deleted assertions) or
+adds a suppression such as `eslint-disable`. If the change really needs it, add
+a `Test-guard: <reason>` line to a commit message.
+
 ## Code standards
 
 - TypeScript, strict. ESLint runs with no warnings allowed.

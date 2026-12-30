@@ -19,6 +19,11 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: [path('./tests/setup.ts')],
-    include: ['tests/**/*.test.{ts,tsx}'],
+    include: ['tests/**/*.test.{ts,tsx}', 'scripts/__tests__/**/*.test.ts'],
+    coverage: {
+      include: ['registry/**/*.{ts,tsx}'],
+      reporter: ['text-summary'],
+      thresholds: { statements: 99, branches: 98, functions: 97, lines: 99 },
+    },
   },
 });

@@ -133,6 +133,8 @@ testing any other ref, which must pin itself.
 - Add the theme, fonts, form controls, display components, layout blocks and
   color mode toggle.
 - Add ESLint, Prettier, knip, markdownlint and git hooks.
+- Add CodeQL, Scorecard, Dependabot, test guards, coverage thresholds, issue
+  and pull request templates and review instructions.
 - Add CI and the development dependencies. The version stays 0.1.0 until it is
   tagged.
 
