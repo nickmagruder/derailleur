@@ -1,13 +1,13 @@
 import { toLevel } from '@/lib/level';
 import { cn } from '@/lib/utils';
 
-// Shape and size carry the step, so it reads without color. Sizes: 9, 9, 12, 15px.
+// Shape and size carry the step, so it reads without color. Widths: 9, 11, 12, 16px.
 const marks = [
   {
     shape: 'ring',
     box: 'size-[9px] rounded-full border-2 border-level-none outline-1 outline-foreground',
   },
-  { shape: 'circle', box: 'size-[9px] rounded-full bg-level-1 outline-1 outline-foreground' },
+  { shape: 'circle', box: 'size-[11px] rounded-full bg-level-1 outline-1 outline-foreground' },
   { shape: 'square', box: 'size-3 bg-level-2 outline-1 outline-foreground' },
   { shape: 'diamond', box: 'size-[11px] rotate-45 bg-level-3 outline-1 outline-foreground' },
 ] as const;
