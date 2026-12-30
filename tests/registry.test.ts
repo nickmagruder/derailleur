@@ -57,6 +57,13 @@ describe('registry dependencies', () => {
   });
 });
 
+it('no file starts with a comment, because `shadcn add` drops it', () => {
+  const paths = items.flatMap((entry) => entry.files ?? []).map((file) => file.path);
+  expect(paths.length).toBeGreaterThan(0);
+  const dropped = paths.filter((path) => /^\s*\/[/*]/.test(readFileSync(path, 'utf8')));
+  expect(dropped).toEqual([]);
+});
+
 it('the layout pieces the spec calls blocks are typed as blocks', () => {
   const blocks = items.filter((entry) => entry.type === 'registry:block');
   expect(blocks.map((entry) => entry.name)).toEqual(['filter-bar', 'app-header', 'detail-panel']);
