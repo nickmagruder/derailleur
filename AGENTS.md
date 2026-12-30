@@ -18,7 +18,14 @@ clankers standards" in `~/.claude/clankers/registry/PROJECTS.md`.
 
 - **Frontend:** React 19, TypeScript, Tailwind v4, shadcn registry
 - **Hosting/CI:** items install straight from this GitHub repo; GitHub Actions
-  runs typecheck, tests, registry validation, dependency review and gitleaks
+  runs typecheck, lint, knip, markdownlint, format check, tests, registry
+  validation, dependency review and gitleaks
+
+## Commands
+
+- `npm ci` first in every new worktree, or the git hooks don't run
+- `npm run check`: every local check CI runs
+- `npm run format`: apply Prettier
 
 ## Working rules
 

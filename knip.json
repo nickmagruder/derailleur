@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignoreExportsUsedInFile": true,
+  "entry": [
+    "playground/main.tsx",
+    "registry/**/*.{ts,tsx}",
+    "scripts/smoke-*.tsx",
+    "scripts/set-registry-ref.mjs"
+  ]
+}

@@ -24,19 +24,19 @@ components do not meet the size and focus rules below (36px controls, a
 half-opacity ring), so derailleur ships its own versions. `sidebar-*` tokens
 are not defined until a sidebar ships.
 
-| Token | Light | Dark | Use |
-| --- | --- | --- | --- |
-| `background` | `#f4f6f6` | `#0f1314` | Page |
-| `foreground` | `#101617` | `#dfe6e6` | Text |
-| `card`, `popover` | `#ffffff` | `#171d1e` | Raised surfaces |
-| `primary`, `ring` | `#0a6b63` | `#4fd1c0` | Actions, links, focus |
-| `primary-foreground` | `#ffffff` | `#062421` | Text on primary |
-| `secondary`, `muted`, `accent` | `#e9eeee` | `#222a2b` | Hover and quiet fills |
-| `muted-foreground` | `#4d595c` | `#93a1a3` | Secondary text |
-| `border` | `#d3dada` | `#2a3335` | Hairline rules |
-| `input` | `#6f7d7f` | `#687678` | Control borders |
-| `destructive` | `#b3261e` | `#ff8a80` | Errors, irreversible actions |
-| `destructive-foreground` | `#ffffff` | `#2b0a08` | Text on destructive |
+| Token                          | Light     | Dark      | Use                          |
+| ------------------------------ | --------- | --------- | ---------------------------- |
+| `background`                   | `#f4f6f6` | `#0f1314` | Page                         |
+| `foreground`                   | `#101617` | `#dfe6e6` | Text                         |
+| `card`, `popover`              | `#ffffff` | `#171d1e` | Raised surfaces              |
+| `primary`, `ring`              | `#0a6b63` | `#4fd1c0` | Actions, links, focus        |
+| `primary-foreground`           | `#ffffff` | `#062421` | Text on primary              |
+| `secondary`, `muted`, `accent` | `#e9eeee` | `#222a2b` | Hover and quiet fills        |
+| `muted-foreground`             | `#4d595c` | `#93a1a3` | Secondary text               |
+| `border`                       | `#d3dada` | `#2a3335` | Hairline rules               |
+| `input`                        | `#6f7d7f` | `#687678` | Control borders              |
+| `destructive`                  | `#b3261e` | `#ff8a80` | Errors, irreversible actions |
+| `destructive-foreground`       | `#ffffff` | `#2b0a08` | Text on destructive          |
 
 `card-foreground`, `popover-foreground`, `secondary-foreground` and
 `accent-foreground` equal `foreground`.
@@ -50,13 +50,13 @@ takes `input` or `ring`. Both are at least 3:1 on `background`, `card` and
 
 ## Data color
 
-| Role | Tokens | Light | Dark |
-| --- | --- | --- | --- |
-| Categorical | `chart-1` to `chart-3` | `#257de0` `#f47230` `#00b894` | `#338ced` `#e76624` `#00a888` |
-| Extra categories | `chart-4`, `chart-5` | `#f2a600` `#ee7fac` | `#d28e05` `#e24d8b` |
-| Level: 1 to 3, low to high | `level-1` to `level-3` | `#f08a4b` `#c4471c` `#7a1308` | `#a8462a` `#e2703f` `#ffc2a1` |
-| Level: none or unknown | `level-none` | `#6b7280` | `#9ca3af` |
-| Sequential, low to high | `seq-1` to `seq-4` | `#6da7ec` `#3b82d6` `#1f5fae` `#0e3d7e` | `#2f6fc4` `#4f93e6` `#86b8f2` `#cce3fd` |
+| Role                       | Tokens                 | Light                                   | Dark                                    |
+| -------------------------- | ---------------------- | --------------------------------------- | --------------------------------------- |
+| Categorical                | `chart-1` to `chart-3` | `#257de0` `#f47230` `#00b894`           | `#338ced` `#e76624` `#00a888`           |
+| Extra categories           | `chart-4`, `chart-5`   | `#f2a600` `#ee7fac`                     | `#d28e05` `#e24d8b`                     |
+| Level: 1 to 3, low to high | `level-1` to `level-3` | `#f08a4b` `#c4471c` `#7a1308`           | `#a8462a` `#e2703f` `#ffc2a1`           |
+| Level: none or unknown     | `level-none`           | `#6b7280`                               | `#9ca3af`                               |
+| Sequential, low to high    | `seq-1` to `seq-4`     | `#6da7ec` `#3b82d6` `#1f5fae` `#0e3d7e` | `#2f6fc4` `#4f93e6` `#86b8f2` `#cce3fd` |
 
 Rules:
 
@@ -79,14 +79,14 @@ Rules:
   The mono item installs 400; an app that needs 500 adds it.
   Both families are under the SIL Open Font License.
 
-| Step | Size | Line height | Use |
-| --- | --- | --- | --- |
-| `text-xs` | 0.8125rem (13px) | 1.4 | Labels, table headers, metadata |
-| `text-base` | 0.9375rem (15px) | 1.55 | Body, tables, controls |
-| `text-lg` | 1.125rem (18px) | 1.5 | Lead paragraph |
-| `text-xl` | 1.375rem (22px) | 1.2 | App screen title |
-| `text-2xl` | 1.75rem (28px) | 1.15 | Section title on portfolio pages |
-| `text-4xl` | 2.75rem (44px) | 1.15 | Portfolio hero, one per page |
+| Step        | Size             | Line height | Use                              |
+| ----------- | ---------------- | ----------- | -------------------------------- |
+| `text-xs`   | 0.8125rem (13px) | 1.4         | Labels, table headers, metadata  |
+| `text-base` | 0.9375rem (15px) | 1.55        | Body, tables, controls           |
+| `text-lg`   | 1.125rem (18px)  | 1.5         | Lead paragraph                   |
+| `text-xl`   | 1.375rem (22px)  | 1.2         | App screen title                 |
+| `text-2xl`  | 1.75rem (28px)   | 1.15        | Section title on portfolio pages |
+| `text-4xl`  | 2.75rem (44px)   | 1.15        | Portfolio hero, one per page     |
 
 Text inputs use 1rem below 640px (`text-[1rem] sm:text-base`), so iOS does not
 zoom on focus. There are no custom size names: `tailwind-merge` drops them.
@@ -162,30 +162,30 @@ variant; `shadcn init` writes `@custom-variant dark (&:is(.dark *));`.
 App header, filter bar and detail panel are blocks; the rest are components
 (see [the glossary](../GLOSSARY.md)). First set, chosen from what the three apps need:
 
-| Name | Notes |
-| --- | --- |
-| Button | Primary, ghost (bordered) and destructive |
-| Field, Input, Select, Textarea, Checkbox, Switch | Visible label above; errors in text |
-| Table | Real `table`, `th` with `scope`, a `caption`; scrolls sideways in its own focusable, named box |
-| Card | Border, 3px radius, no shadow |
-| Tag | Read-only filter or status chip |
-| App header | Name, links, color mode toggle; wraps on narrow screens |
-| Filter bar | One row above the content it filters; wraps |
-| Detail panel | Right side on wide screens, sheet or stacked below on narrow |
-| Level mark | Four ordered steps: ring, circle, square, diamond, growing in size, with a text name |
-| Status message | `role="status"`, or `alert` for errors; icon or mark plus words |
-| Color mode toggle | Light, dark and system |
+| Name                                             | Notes                                                                                          |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| Button                                           | Primary, ghost (bordered) and destructive                                                      |
+| Field, Input, Select, Textarea, Checkbox, Switch | Visible label above; errors in text                                                            |
+| Table                                            | Real `table`, `th` with `scope`, a `caption`; scrolls sideways in its own focusable, named box |
+| Card                                             | Border, 3px radius, no shadow                                                                  |
+| Tag                                              | Read-only filter or status chip                                                                |
+| App header                                       | Name, links, color mode toggle; wraps on narrow screens                                        |
+| Filter bar                                       | One row above the content it filters; wraps                                                    |
+| Detail panel                                     | Right side on wide screens, sheet or stacked below on narrow                                   |
+| Level mark                                       | Four ordered steps: ring, circle, square, diamond, growing in size, with a text name           |
+| Status message                                   | `role="status"`, or `alert` for errors; icon or mark plus words                                |
+| Color mode toggle                                | Light, dark and system                                                                         |
 
 Charts use shadcn's chart component with the tokens above.
 
 ## Portfolio pages and app screens
 
-| | Portfolio pages | App screens |
-| --- | --- | --- |
-| Width | Up to 1160px, centered | Full width |
-| Title | `text-4xl`, once | `text-xl`, or visually hidden over a map |
-| Density | 32 to 48px between sections | 12 to 24px between regions |
-| Layout | Intro, project table, skills columns | Filter bar, main view, side panel |
+|         | Portfolio pages                      | App screens                              |
+| ------- | ------------------------------------ | ---------------------------------------- |
+| Width   | Up to 1160px, centered               | Full width                               |
+| Title   | `text-4xl`, once                     | `text-xl`, or visually hidden over a map |
+| Density | 32 to 48px between sections          | 12 to 24px between regions               |
+| Layout  | Intro, project table, skills columns | Filter bar, main view, side panel        |
 
 ## Apps
 

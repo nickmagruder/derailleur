@@ -1,7 +1,7 @@
-import { render, screen } from "@testing-library/react";
-import { Card } from "@/components/ui/card";
-import { LevelMark } from "@/components/ui/level-mark";
-import { StatusMessage } from "@/components/ui/status-message";
+import { render, screen } from '@testing-library/react';
+import { Card } from '@/components/ui/card';
+import { LevelMark } from '@/components/ui/level-mark';
+import { StatusMessage } from '@/components/ui/status-message';
 import {
   Table,
   TableBody,
@@ -10,10 +10,10 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import { Tag } from "@/components/ui/tag";
-import { toLevel } from "@/lib/level";
-import { violations } from "./axe";
+} from '@/components/ui/table';
+import { Tag } from '@/components/ui/tag';
+import { toLevel } from '@/lib/level';
+import { violations } from './axe';
 
 const table = (
   <Table label="Recent rides">
@@ -33,23 +33,23 @@ const table = (
   </Table>
 );
 
-it("table scrolls inside its own focusable, named box", () => {
+it('table scrolls inside its own focusable, named box', () => {
   render(table);
-  const box = screen.getByRole("region", { name: "Recent rides" });
-  expect(box.className).toContain("overflow-x-auto");
-  expect(box.getAttribute("tabindex")).toBe("0");
-  expect(box.firstElementChild?.tagName).toBe("TABLE");
+  const box = screen.getByRole('region', { name: 'Recent rides' });
+  expect(box.className).toContain('overflow-x-auto');
+  expect(box.getAttribute('tabindex')).toBe('0');
+  expect(box.firstElementChild?.tagName).toBe('TABLE');
 });
 
-it("table headers are column headers and numbers align right", () => {
+it('table headers are column headers and numbers align right', () => {
   render(table);
-  const header = screen.getByRole("columnheader", { name: "Miles" });
-  expect(header.getAttribute("scope")).toBe("col");
-  expect(header.className).toContain("text-right");
-  expect(screen.getByRole("cell", { name: "24" }).className).toContain("tabular-nums");
+  const header = screen.getByRole('columnheader', { name: 'Miles' });
+  expect(header.getAttribute('scope')).toBe('col');
+  expect(header.className).toContain('text-right');
+  expect(screen.getByRole('cell', { name: '24' }).className).toContain('tabular-nums');
 });
 
-it("status message is a status, and an alert for errors", () => {
+it('status message is a status, and an alert for errors', () => {
   render(
     <>
       <StatusMessage>Loading</StatusMessage>
@@ -57,30 +57,30 @@ it("status message is a status, and an alert for errors", () => {
       <StatusMessage tone="error">Could not save</StatusMessage>
     </>,
   );
-  expect(screen.getAllByRole("status")).toHaveLength(2);
-  expect(screen.getByRole("alert").textContent).toBe("Could not save");
+  expect(screen.getAllByRole('status')).toHaveLength(2);
+  expect(screen.getByRole('alert').textContent).toBe('Could not save');
 });
 
-it.each([4, -1, 1.5, "3", null, undefined, Number.NaN])("toLevel maps %j to 0", (value) => {
+it.each([4, -1, 1.5, '3', null, undefined, Number.NaN])('toLevel maps %j to 0', (value) => {
   expect(toLevel(value)).toBe(0);
 });
 
-it.each([0, 1, 2, 3])("toLevel keeps %i", (value) => {
+it.each([0, 1, 2, 3])('toLevel keeps %i', (value) => {
   expect(toLevel(value)).toBe(value);
 });
 
-it("level mark always has a name", () => {
+it('level mark always has a name', () => {
   render(<LevelMark level={2} label="Moderate" showLabel={false} />);
-  expect(screen.getByRole("img", { name: "Moderate" })).toBeTruthy();
+  expect(screen.getByRole('img', { name: 'Moderate' })).toBeTruthy();
 });
 
 it("level mark out of range keeps the app's label", () => {
   const { container } = render(<LevelMark level={9} label="Not recorded" />);
-  expect(screen.getByText("Not recorded")).toBeTruthy();
-  expect(container.querySelector("[data-shape]")?.getAttribute("data-shape")).toBe("ring");
+  expect(screen.getByText('Not recorded')).toBeTruthy();
+  expect(container.querySelector('[data-shape]')?.getAttribute('data-shape')).toBe('ring');
 });
 
-it("each level has its own shape", () => {
+it('each level has its own shape', () => {
   const { container } = render(
     <>
       {[0, 1, 2, 3].map((level) => (
@@ -88,13 +88,13 @@ it("each level has its own shape", () => {
       ))}
     </>,
   );
-  const shapes = [...container.querySelectorAll("[data-shape]")].map((mark) =>
-    mark.getAttribute("data-shape"),
+  const shapes = [...container.querySelectorAll('[data-shape]')].map((mark) =>
+    mark.getAttribute('data-shape'),
   );
-  expect(shapes).toEqual(["ring", "circle", "square", "diamond"]);
+  expect(shapes).toEqual(['ring', 'circle', 'square', 'diamond']);
 });
 
-it("display components have no axe violations", async () => {
+it('display components have no axe violations', async () => {
   const { container } = render(
     <>
       <Card>

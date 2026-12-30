@@ -134,14 +134,8 @@
         "provider": "google",
         "import": "IBM_Plex_Sans",
         "variable": "--font-sans",
-        "weight": [
-          "400",
-          "500",
-          "600"
-        ],
-        "subsets": [
-          "latin"
-        ],
+        "weight": ["400", "500", "600"],
+        "subsets": ["latin"],
         "dependency": "@fontsource-variable/ibm-plex-sans"
       }
     },
@@ -154,12 +148,8 @@
         "provider": "google",
         "import": "IBM_Plex_Mono",
         "variable": "--font-mono",
-        "weight": [
-          "400"
-        ],
-        "subsets": [
-          "latin"
-        ],
+        "weight": ["400"],
+        "subsets": ["latin"],
         "dependency": "@fontsource/ibm-plex-mono",
         "selector": "code, kbd, samp, pre"
       }
@@ -169,13 +159,8 @@
       "type": "registry:ui",
       "title": "Button",
       "description": "Primary, ghost and destructive buttons.",
-      "dependencies": [
-        "radix-ui",
-        "class-variance-authority"
-      ],
-      "registryDependencies": [
-        "nickmagruder/derailleur/theme#v0.1.0"
-      ],
+      "dependencies": ["radix-ui", "class-variance-authority"],
+      "registryDependencies": ["nickmagruder/derailleur/theme#v0.1.0"],
       "files": [
         {
           "path": "registry/ui/button.tsx",
@@ -188,9 +173,7 @@
       "type": "registry:ui",
       "title": "Input",
       "description": "Text input.",
-      "registryDependencies": [
-        "nickmagruder/derailleur/theme#v0.1.0"
-      ],
+      "registryDependencies": ["nickmagruder/derailleur/theme#v0.1.0"],
       "files": [
         {
           "path": "registry/ui/input.tsx",
@@ -203,9 +186,7 @@
       "type": "registry:ui",
       "title": "Textarea",
       "description": "Multi-line text input.",
-      "registryDependencies": [
-        "nickmagruder/derailleur/theme#v0.1.0"
-      ],
+      "registryDependencies": ["nickmagruder/derailleur/theme#v0.1.0"],
       "files": [
         {
           "path": "registry/ui/textarea.tsx",
@@ -218,9 +199,7 @@
       "type": "registry:ui",
       "title": "Native select",
       "description": "The browser's own select, styled.",
-      "registryDependencies": [
-        "nickmagruder/derailleur/theme#v0.1.0"
-      ],
+      "registryDependencies": ["nickmagruder/derailleur/theme#v0.1.0"],
       "files": [
         {
           "path": "registry/ui/native-select.tsx",
@@ -233,12 +212,8 @@
       "type": "registry:ui",
       "title": "Label",
       "description": "Form label.",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "registryDependencies": [
-        "nickmagruder/derailleur/theme#v0.1.0"
-      ],
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["nickmagruder/derailleur/theme#v0.1.0"],
       "files": [
         {
           "path": "registry/ui/label.tsx",
@@ -251,12 +226,8 @@
       "type": "registry:ui",
       "title": "Checkbox",
       "description": "Checkbox with an indeterminate state.",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "registryDependencies": [
-        "nickmagruder/derailleur/theme#v0.1.0"
-      ],
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["nickmagruder/derailleur/theme#v0.1.0"],
       "files": [
         {
           "path": "registry/ui/checkbox.tsx",
@@ -269,12 +240,8 @@
       "type": "registry:ui",
       "title": "Switch",
       "description": "On and off switch.",
-      "dependencies": [
-        "radix-ui"
-      ],
-      "registryDependencies": [
-        "nickmagruder/derailleur/theme#v0.1.0"
-      ],
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["nickmagruder/derailleur/theme#v0.1.0"],
       "files": [
         {
           "path": "registry/ui/switch.tsx",
@@ -303,9 +270,7 @@
       "type": "registry:ui",
       "title": "Table",
       "description": "Dense table that scrolls in its own focusable box.",
-      "registryDependencies": [
-        "nickmagruder/derailleur/theme#v0.1.0"
-      ],
+      "registryDependencies": ["nickmagruder/derailleur/theme#v0.1.0"],
       "files": [
         {
           "path": "registry/ui/table.tsx",
@@ -318,9 +283,7 @@
       "type": "registry:ui",
       "title": "Card",
       "description": "Bordered surface.",
-      "registryDependencies": [
-        "nickmagruder/derailleur/theme#v0.1.0"
-      ],
+      "registryDependencies": ["nickmagruder/derailleur/theme#v0.1.0"],
       "files": [
         {
           "path": "registry/ui/card.tsx",
@@ -333,9 +296,7 @@
       "type": "registry:ui",
       "title": "Tag",
       "description": "Short mono label.",
-      "registryDependencies": [
-        "nickmagruder/derailleur/theme#v0.1.0"
-      ],
+      "registryDependencies": ["nickmagruder/derailleur/theme#v0.1.0"],
       "files": [
         {
           "path": "registry/ui/tag.tsx",
@@ -348,9 +309,7 @@
       "type": "registry:ui",
       "title": "Status message",
       "description": "Info, success and error messages.",
-      "registryDependencies": [
-        "nickmagruder/derailleur/theme#v0.1.0"
-      ],
+      "registryDependencies": ["nickmagruder/derailleur/theme#v0.1.0"],
       "files": [
         {
           "path": "registry/ui/status-message.tsx",
@@ -411,9 +370,7 @@
       "type": "registry:ui",
       "title": "Filter bar",
       "description": "Wrapping row of filter fields.",
-      "registryDependencies": [
-        "nickmagruder/derailleur/theme#v0.1.0"
-      ],
+      "registryDependencies": ["nickmagruder/derailleur/theme#v0.1.0"],
       "files": [
         {
           "path": "registry/ui/filter-bar.tsx",
@@ -426,9 +383,7 @@
       "type": "registry:block",
       "title": "App header",
       "description": "Brand, navigation and actions.",
-      "registryDependencies": [
-        "nickmagruder/derailleur/theme#v0.1.0"
-      ],
+      "registryDependencies": ["nickmagruder/derailleur/theme#v0.1.0"],
       "files": [
         {
           "path": "registry/ui/app-header.tsx",
@@ -441,9 +396,7 @@
       "type": "registry:block",
       "title": "Detail panel",
       "description": "Side panel that becomes a sheet on narrow screens.",
-      "dependencies": [
-        "radix-ui"
-      ],
+      "dependencies": ["radix-ui"],
       "registryDependencies": [
         "nickmagruder/derailleur/theme#v0.1.0",
         "nickmagruder/derailleur/button#v0.1.0"

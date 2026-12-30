@@ -1,10 +1,10 @@
-import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import type { ComponentProps } from 'react';
+import { cn } from '@/lib/utils';
 
 const tones = {
-  info: { box: "border-input", path: "M8 7v4.5M8 4.5v.5" },
-  success: { box: "border-primary", path: "M4 8.5l2.8 2.8L12 5.5" },
-  error: { box: "border-destructive text-destructive", path: "M8 4v5M8 11v.5" },
+  info: { box: 'border-input', path: 'M8 7v4.5M8 4.5v.5' },
+  success: { box: 'border-primary', path: 'M4 8.5l2.8 2.8L12 5.5' },
+  error: { box: 'border-destructive text-destructive', path: 'M8 4v5M8 11v.5' },
 };
 
 /**
@@ -13,16 +13,16 @@ const tones = {
  */
 function StatusMessage({
   className,
-  tone = "info",
+  tone = 'info',
   children,
   ...props
-}: ComponentProps<"div"> & { tone?: keyof typeof tones }) {
+}: ComponentProps<'div'> & { tone?: keyof typeof tones }) {
   return (
     <div
       data-slot="status-message"
-      role={tone === "error" ? "alert" : "status"}
+      role={tone === 'error' ? 'alert' : 'status'}
       className={cn(
-        "flex items-start gap-2 rounded-lg border bg-card px-3 py-2 text-base",
+        'flex items-start gap-2 rounded-lg border bg-card px-3 py-2 text-base',
         tones[tone].box,
         className,
       )}

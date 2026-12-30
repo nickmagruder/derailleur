@@ -20,11 +20,11 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 
-import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import type { ComponentProps } from 'react';
+import { cn } from '@/lib/utils';
 
 /** `label` names the scrolling box, which keyboard users can focus to scroll. */
-function Table({ className, label, ...props }: ComponentProps<"table"> & { label: string }) {
+function Table({ className, label, ...props }: ComponentProps<'table'> & { label: string }) {
   return (
     <div
       data-slot="table-container"
@@ -35,31 +35,34 @@ function Table({ className, label, ...props }: ComponentProps<"table"> & { label
     >
       <table
         data-slot="table"
-        className={cn("w-full border-collapse text-base wrap-break-word", className)}
+        className={cn('w-full border-collapse text-base wrap-break-word', className)}
         {...props}
       />
     </div>
   );
 }
 
-function TableCaption({ className, ...props }: ComponentProps<"caption">) {
+function TableCaption({ className, ...props }: ComponentProps<'caption'>) {
   return (
-    <caption className={cn("py-2 text-left text-xs text-muted-foreground", className)} {...props} />
+    <caption className={cn('py-2 text-left text-xs text-muted-foreground', className)} {...props} />
   );
 }
 
-function TableHeader(props: ComponentProps<"thead">) {
+function TableHeader(props: ComponentProps<'thead'>) {
   return <thead {...props} />;
 }
 
-function TableBody(props: ComponentProps<"tbody">) {
+function TableBody(props: ComponentProps<'tbody'>) {
   return <tbody {...props} />;
 }
 
-function TableRow({ className, ...props }: ComponentProps<"tr">) {
+function TableRow({ className, ...props }: ComponentProps<'tr'>) {
   return (
     <tr
-      className={cn("border-b border-border transition-colors duration-fast hover:bg-accent", className)}
+      className={cn(
+        'border-b border-border transition-colors duration-fast hover:bg-accent',
+        className,
+      )}
       {...props}
     />
   );
@@ -68,15 +71,15 @@ function TableRow({ className, ...props }: ComponentProps<"tr">) {
 function TableHead({
   className,
   numeric,
-  scope = "col",
+  scope = 'col',
   ...props
-}: ComponentProps<"th"> & { numeric?: boolean }) {
+}: ComponentProps<'th'> & { numeric?: boolean }) {
   return (
     <th
       scope={scope}
       className={cn(
-        "px-3 py-2 text-left align-bottom text-xs font-medium text-muted-foreground",
-        numeric && "text-right",
+        'px-3 py-2 text-left align-bottom text-xs font-medium text-muted-foreground',
+        numeric && 'text-right',
         className,
       )}
       {...props}
@@ -84,12 +87,12 @@ function TableHead({
   );
 }
 
-function TableCell({ className, numeric, ...props }: ComponentProps<"td"> & { numeric?: boolean }) {
+function TableCell({ className, numeric, ...props }: ComponentProps<'td'> & { numeric?: boolean }) {
   return (
     <td
       className={cn(
-        "px-3 py-2 align-top wrap-break-word",
-        numeric && "text-right whitespace-nowrap tabular-nums",
+        'px-3 py-2 align-top wrap-break-word',
+        numeric && 'text-right whitespace-nowrap tabular-nums',
         className,
       )}
       {...props}

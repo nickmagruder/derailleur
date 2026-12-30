@@ -30,17 +30,17 @@ Plex fonts.
 npx shadcn@latest add nickmagruder/derailleur/button#v0.1.0
 ```
 
-| Item | What it is |
-| --- | --- |
-| `button` | Primary, ghost and destructive |
-| `field`, `label` | Label, hint and error around a control |
-| `input`, `textarea`, `native-select` | Text controls |
-| `checkbox`, `switch` | Toggles; put a `label` beside each |
-| `table` | Scrolls in its own focusable box |
-| `card`, `tag`, `status-message` | Surfaces and messages |
-| `level`, `level-mark` | Four ordered steps by shape, size and name |
-| `app-header`, `filter-bar`, `detail-panel` | Layout blocks |
-| `color-mode-toggle` | Light, dark and system |
+| Item                                       | What it is                                 |
+| ------------------------------------------ | ------------------------------------------ |
+| `button`                                   | Primary, ghost and destructive             |
+| `field`, `label`                           | Label, hint and error around a control     |
+| `input`, `textarea`, `native-select`       | Text controls                              |
+| `checkbox`, `switch`                       | Toggles; put a `label` beside each         |
+| `table`                                    | Scrolls in its own focusable box           |
+| `card`, `tag`, `status-message`            | Surfaces and messages                      |
+| `level`, `level-mark`                      | Four ordered steps by shape, size and name |
+| `app-header`, `filter-bar`, `detail-panel` | Layout blocks                              |
+| `color-mode-toggle`                        | Light, dark and system                     |
 
 ### Replacing stock shadcn components
 
@@ -72,7 +72,7 @@ To avoid a flash of the light theme on load, set the class before the page
 paints. In Next.js:
 
 ```tsx
-import { colorModeScript } from "@/lib/color-mode";
+import { colorModeScript } from '@/lib/color-mode';
 
 <html lang="en" suppressHydrationWarning>
   <head>
@@ -89,11 +89,10 @@ In Vite, put the same script in the `<head>` of `index.html`:
   (function () {
     var m;
     try {
-      m = localStorage.getItem("color-mode");
+      m = localStorage.getItem('color-mode');
     } catch (e) {}
-    var d =
-      m === "dark" || (m !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
-    document.documentElement.classList.toggle("dark", d);
+    var d = m === 'dark' || (m !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.classList.toggle('dark', d);
   })();
 </script>
 ```
@@ -105,7 +104,7 @@ If you pass `storageKey` to the toggle, use the same key in the script.
 The mono font installs at weight 400. In a Vite app, add 500 with:
 
 ```css
-@import "@fontsource/ibm-plex-mono/500.css";
+@import '@fontsource/ibm-plex-mono/500.css';
 ```
 
 In a Next.js app, don't add that import. Load the fonts with `next/font`, list
@@ -118,9 +117,7 @@ remove it if nothing else uses it.
 ```bash
 npm ci
 npm run dev        # playground
-npm test
-npm run typecheck
-npm run validate   # checks registry.json
+npm run check      # everything CI checks that runs locally
 ```
 
 `scripts/smoke-install.ps1` installs a pushed ref into a fresh Next.js or Vite
@@ -135,6 +132,7 @@ testing any other ref, which must pin itself.
 - Add the design spec.
 - Add the theme, fonts, form controls, display components, layout blocks and
   color mode toggle.
+- Add ESLint, Prettier, knip, markdownlint and git hooks.
 - Add CI and the development dependencies. The version stays 0.1.0 until it is
   tagged.
 

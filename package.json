@@ -8,14 +8,21 @@
     "build": "vite build --config vite.config.ts playground",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "validate": "shadcn registry validate"
+    "validate": "shadcn registry validate",
+    "lint": "eslint . --max-warnings 0",
+    "knip": "knip",
+    "lint:md": "markdownlint-cli2 \"**/*.md\" \"#node_modules\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky",
+    "check": "npm run typecheck && npm run lint && npm run knip && npm run lint:md && npm run format:check && npm test && npm run validate"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "@fontsource-variable/ibm-plex-sans": "^6.0.1",
     "@fontsource/ibm-plex-mono": "^6.0.1",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/react": "^16.3.3",
-    "@testing-library/user-event": "^14.6.15",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
@@ -23,15 +30,41 @@
     "axe-core": "^4.14.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "husky": "^9.1.7",
+    "jiti": "^2.7.0",
     "jsdom": "^29.1.1",
+    "knip": "^6.59.0",
+    "lint-staged": "^17.7.1",
+    "markdownlint-cli2": "^0.25.0",
+    "prettier": "^3.10.3",
     "radix-ui": "^1.10.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "shadcn": "^4.24.1",
     "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.3.5",
-    "typescript": "^7.1.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.79.0",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix --max-warnings 0",
+      "prettier --write"
+    ],
+    "*.{json,jsonc,yml,yaml,css,html}": "prettier --write",
+    "*.md": [
+      "prettier --write",
+      "markdownlint-cli2"
+    ]
   }
 }

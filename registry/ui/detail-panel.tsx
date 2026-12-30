@@ -1,17 +1,17 @@
-"use client";
+'use client';
 
-import { Dialog } from "radix-ui";
-import { type ReactNode, useLayoutEffect, useSyncExternalStore } from "react";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Dialog } from 'radix-ui';
+import { type ReactNode, useLayoutEffect, useSyncExternalStore } from 'react';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 // The same value as Tailwind's `md`, so the script and the classes agree at any font size.
-const WIDE = "(min-width: 48rem)";
+const WIDE = '(min-width: 48rem)';
 
 function subscribe(onChange: () => void) {
   const query = window.matchMedia(WIDE);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
 }
 
 /**
@@ -62,7 +62,7 @@ function DetailPanel({
         data-slot="detail-panel"
         aria-label={label}
         className={cn(
-          "hidden min-w-0 rounded-lg border border-border bg-card p-4 wrap-anywhere md:block",
+          'hidden min-w-0 rounded-lg border border-border bg-card p-4 wrap-anywhere md:block',
           className,
         )}
       >
@@ -83,7 +83,7 @@ function DetailPanel({
           data-slot="detail-panel"
           aria-describedby={undefined}
           className={cn(
-            "fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] overflow-y-auto rounded-t-lg border-t border-border bg-popover p-4 wrap-anywhere text-popover-foreground",
+            'fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] overflow-y-auto rounded-t-lg border-t border-border bg-popover p-4 wrap-anywhere text-popover-foreground',
             className,
           )}
         >

@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 // Adapted from shadcn/ui (https://github.com/shadcn-ui/ui), MIT License:
 //
@@ -22,15 +22,15 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 
-import { Label as LabelPrimitive } from "radix-ui";
-import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import { Label as LabelPrimitive } from 'radix-ui';
+import type { ComponentProps } from 'react';
+import { cn } from '@/lib/utils';
 
 function Label({ className, ...props }: ComponentProps<typeof LabelPrimitive.Root>) {
   return (
     <LabelPrimitive.Root
       data-slot="label"
-      className={cn("text-xs font-medium text-foreground", className)}
+      className={cn('text-xs font-medium text-foreground', className)}
       {...props}
     />
   );
