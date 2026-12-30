@@ -30,6 +30,7 @@ clankers standards" in `~/.claude/clankers/registry/PROJECTS.md`.
 - `registry.json`: the item list and theme values
 - `README.md`: overview, version, changelog
 - `docs/design-spec.md`: tokens, type, spacing, motion and component rules
+- `GLOSSARY.md`: the terms the spec and components use
 
 ## Memory
 
