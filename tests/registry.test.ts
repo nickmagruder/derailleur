@@ -3,6 +3,7 @@ import registry from '../registry.json';
 
 interface Item {
   name: string;
+  type: string;
   font?: Record<string, unknown>;
   cssVars?: Record<string, Record<string, string>>;
   registryDependencies?: string[];
@@ -54,6 +55,11 @@ describe('registry dependencies', () => {
     const refs = new Set(dependencies.map((dependency) => SAME_REPO.exec(dependency)?.[2]));
     expect(refs.size).toBe(1);
   });
+});
+
+it('the layout pieces the spec calls blocks are typed as blocks', () => {
+  const blocks = items.filter((entry) => entry.type === 'registry:block');
+  expect(blocks.map((entry) => entry.name)).toEqual(['filter-bar', 'app-header', 'detail-panel']);
 });
 
 describe('playground', () => {
