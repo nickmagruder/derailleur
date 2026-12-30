@@ -18,8 +18,8 @@ clankers standards" in `~/.claude/clankers/registry/PROJECTS.md`.
 
 - **Frontend:** React 19, TypeScript, Tailwind v4, shadcn registry
 - **Hosting/CI:** items install straight from this GitHub repo; GitHub Actions
-  runs typecheck, lint, knip, markdownlint, format check, tests, registry
-  validation, dependency review and gitleaks
+  runs typecheck, lint, knip, markdownlint, format check, test guards, tests
+  with coverage thresholds, registry validation, dependency review and gitleaks
 
 ## Commands
 
