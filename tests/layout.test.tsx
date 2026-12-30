@@ -43,6 +43,11 @@ it('header renders links inside a nav and marks the current one', () => {
   expect(screen.getByRole('link', { name: 'About' }).hasAttribute('aria-current')).toBe(false);
 });
 
+it('AppHeader without links has no Main navigation', () => {
+  render(<AppHeader brand="ESRI Exporter" />);
+  expect(screen.queryByRole('navigation')).toBeNull();
+});
+
 it('toggle follows the system when nothing is stored', () => {
   matching(DARK);
   render(<ColorModeToggle />);

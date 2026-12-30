@@ -4,7 +4,7 @@ A design language and component registry: quiet, dense and led by type, with
 light and dark color modes. Built for React 19 and Tailwind v4, and delivered
 as a [shadcn registry](https://ui.shadcn.com/docs/registry).
 
-**Version:** 0.1.0
+**Version:** 0.1.1
 
 The [design spec](docs/design-spec.md) has the colors, type, spacing and
 component rules.
@@ -18,16 +18,16 @@ You need a React 19 and Tailwind v4 app with `components.json`
 dependency, the CLI can keep your app's own color tokens.
 
 ```bash
-npx shadcn@latest add nickmagruder/derailleur/theme#v0.1.0
+npx shadcn@latest add nickmagruder/derailleur/theme#v0.1.1
 ```
 
 This replaces your color, radius and type-size tokens, and installs both IBM
 Plex fonts.
 
-**2. Add what you need.** Always include the `#v0.1.0` tag.
+**2. Add what you need.** Always include the `#v0.1.1` tag.
 
 ```bash
-npx shadcn@latest add nickmagruder/derailleur/button#v0.1.0
+npx shadcn@latest add nickmagruder/derailleur/button#v0.1.1
 ```
 
 | Item                                       | What it is                                 |
@@ -42,18 +42,43 @@ npx shadcn@latest add nickmagruder/derailleur/button#v0.1.0
 | `app-header`, `filter-bar`, `detail-panel` | Layout blocks                              |
 | `color-mode-toggle`                        | Light, dark and system                     |
 
+**In a script or an agent's shell**, where nobody can answer the prompts, pass
+`-y`. To add an item again after it changed, pass `-y -o`. Without them the CLI
+can exit 0 and leave your files as they were.
+
+```bash
+npx shadcn@latest add nickmagruder/derailleur/button#v0.1.1 -y -o
+```
+
 ### Replacing stock shadcn components
 
 The names match shadcn's, so the CLI asks before it overwrites a file you
 already have. See what would change first:
 
 ```bash
-npx shadcn@latest add nickmagruder/derailleur/button#v0.1.0 --diff
+npx shadcn@latest add nickmagruder/derailleur/button#v0.1.1 --diff
 ```
 
 `Button` has no `default`, `outline`, `secondary` or `link` variant and no
 `size` prop. Stock components that import it (dialogs, pagination and so on)
 need those uses changed.
+
+### Pending buttons
+
+While an action runs, set `aria-disabled` on its button and ignore presses.
+Don't use `disabled`: it drops keyboard focus. The button dims either way, but
+`aria-disabled` doesn't stop clicks or a form's submit, so the handler must:
+
+```tsx
+<Button
+  aria-disabled={pending}
+  onClick={() => {
+    if (!pending) void save();
+  }}
+>
+  {pending ? 'Saving…' : 'Save'}
+</Button>
+```
 
 ## Color mode
 
@@ -128,6 +153,12 @@ to depend on each other; run it before tagging a release, and before smoke
 testing any other ref, which must pin itself.
 
 ## Changelog
+
+### 0.1.1 - 2026-12-29
+
+- `AppHeader`: `links` is optional, and without links there is no `<nav>`.
+- `Button`: `aria-disabled="true"` looks disabled and keeps keyboard focus.
+- Say how to mark a pending button, and when `add` needs `-y` or `-y -o`.
 
 ### 2026-12-29
 

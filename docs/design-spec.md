@@ -164,12 +164,12 @@ App header, filter bar and detail panel are blocks; the rest are components
 
 | Name                                             | Notes                                                                                          |
 | ------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| Button                                           | Primary, ghost (bordered) and destructive                                                      |
+| Button                                           | Primary, ghost (bordered) and destructive; `aria-disabled`, not `disabled`, while pending      |
 | Field, Input, Select, Textarea, Checkbox, Switch | Visible label above; errors in text                                                            |
 | Table                                            | Real `table`, `th` with `scope`, a `caption`; scrolls sideways in its own focusable, named box |
 | Card                                             | Border, 3px radius, no shadow                                                                  |
 | Tag                                              | Read-only filter or status chip                                                                |
-| App header                                       | Name, links, color mode toggle; wraps on narrow screens                                        |
+| App header                                       | Name, optional links, color mode toggle; wraps on narrow screens                               |
 | Filter bar                                       | One row above the content it filters; wraps                                                    |
 | Detail panel                                     | Right side on wide screens, sheet or stacked below on narrow                                   |
 | Level mark                                       | Four ordered steps: ring, circle, square, diamond, growing in size, with a text name           |
