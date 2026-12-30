@@ -52,6 +52,34 @@ it('Field without an error is not marked invalid', () => {
   expect(input.hasAttribute('aria-describedby')).toBe(false);
 });
 
+it('Field shows "(required)" for a required control without changing its name', () => {
+  render(
+    <Field label="Name">
+      <Input required />
+    </Field>,
+  );
+  // An exact name: the word is for the eye, and the control announces its own state.
+  const input = screen.getByRole<HTMLInputElement>('textbox', { name: 'Name' });
+  expect(input.required).toBe(true);
+  const word = screen.getByText('(required)');
+  expect(word.getAttribute('aria-hidden')).toBe('true');
+  expect(word.closest('label')?.textContent).toBe('Name (required)');
+});
+
+it('Field shows no "(required)" for an optional control', () => {
+  render(
+    <>
+      <Field label="Name">
+        <Input />
+      </Field>
+      <Field label="Notes">
+        <Textarea required={false} />
+      </Field>
+    </>,
+  );
+  expect(screen.queryByText('(required)')).toBeNull();
+});
+
 it('an aria-disabled Button looks disabled and keeps focus', () => {
   render(<Button aria-disabled="true">Fetch</Button>);
   const button = screen.getByRole('button', { name: 'Fetch' });

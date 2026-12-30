@@ -7,6 +7,7 @@ interface ControlProps {
   id?: string;
   'aria-describedby'?: string;
   'aria-invalid'?: boolean | 'true' | 'false' | 'grammar' | 'spelling';
+  required?: boolean;
 }
 
 /** A labelled text-like control. A checkbox or switch sits beside its Label instead. */
@@ -31,7 +32,11 @@ function Field({
 
   return (
     <div data-slot="field" className="flex flex-col gap-1">
-      <Label htmlFor={id}>{label}</Label>
+      <Label htmlFor={id}>
+        {label}
+        {/* Hidden from screen readers: the control already announces that it's required. */}
+        {children.props.required && <span aria-hidden="true"> (required)</span>}
+      </Label>
       {cloneElement(children, {
         id,
         'aria-describedby': describedBy || undefined,

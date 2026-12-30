@@ -4,7 +4,7 @@ A design language and component registry: quiet, dense and led by type, with
 light and dark color modes. Built for React 19 and Tailwind v4, and delivered
 as a [shadcn registry](https://ui.shadcn.com/docs/registry).
 
-**Version:** 0.1.4 (not tagged yet; install `v0.1.1`)
+**Version:** 0.1.5 (not tagged yet; install `v0.1.1`)
 
 The [design spec](docs/design-spec.md) has the colors, type, spacing and
 component rules.
@@ -175,6 +175,12 @@ to depend on each other; run it before tagging a release, and before smoke
 testing any other ref, which must pin itself.
 
 ## Changelog
+
+### 0.1.5 - 2026-12-30
+
+- `field` shows "(required)" after the label when its control has the
+  `required` prop. Screen readers don't hear it twice: the word is hidden from
+  them, and the control announces its own state.
 
 ### 0.1.4 - 2026-12-30
 
