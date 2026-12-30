@@ -91,8 +91,13 @@ try {
   if ($missing.Count) { throw "Missing from the built CSS: $($missing -join ', ')" }
   if (-not $ExistingTokens) {
     # An @font-face rule alone names a family, so look for the token that applies it.
-    foreach ($font in @{ sans = 'IBM Plex Sans'; mono = 'IBM Plex Mono' }.GetEnumerator()) {
-      if ($css -notmatch "--font-$($font.Key):\s*[`"']?$($font.Value)") { throw "--font-$($font.Key) is not $($font.Value)" }
+    # Vite inlines the theme's font tokens, so each build names the applied family in its own place.
+    $applied = @{
+      'IBM Plex Sans' = '(--font-sans|--default-font-family):'
+      'IBM Plex Mono' = '(--font-mono:|--default-mono-font-family:|\.font-mono\{font-family:)'
+    }
+    foreach ($font in $applied.GetEnumerator()) {
+      if ($css -notmatch "$($font.Value)\s*[`"']?$($font.Key)") { throw "The built CSS does not apply $($font.Key)" }
     }
   }
   if ($css -notmatch "--primary:\s*$teal") { throw "The built CSS does not set --primary to $teal" }
