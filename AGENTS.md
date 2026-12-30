@@ -40,6 +40,9 @@ clankers standards" in `~/.claude/clankers/registry/PROJECTS.md`.
 - `registry.json`: the item list and theme values; `registry/`: component source
 - `playground/`: local page for looking at components
 - `tests/`: component, contrast and registry tests
+- `.github/`: CI, scanning, Dependabot, templates and review instructions
+- `scripts/change-guards.config.ts`: this repo's test guard settings; the other
+  `change-guards` files are copies from clankers `templates/change-guards/`
 - `scripts/`: fresh-app install test and release ref setter
 
 ## Memory

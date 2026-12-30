@@ -27,7 +27,12 @@ jobs:
       - run: npm run knip
       - run: npm run lint:md
       - run: npm run format:check
-      - run: npm test
+      - name: Change guards (weakened tests, suppressions, PR size)
+        run: npm run guards
+        env:
+          GUARDS_BASE: ${{ github.base_ref || github.event.repository.default_branch }}
+      - name: Test (with coverage thresholds)
+        run: npm run test:coverage
       - run: npm run validate
       - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
         env:
