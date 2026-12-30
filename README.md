@@ -61,7 +61,7 @@ Dark mode is the `.dark` class on `<html>`. Tailwind's `dark:` utilities follow
 it when your CSS has a class-based variant, which `shadcn init` writes:
 
 ```css
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:is(.dark *));
 ```
 
 `ColorModeToggle` sets the class and remembers the choice. Use it alone: if
@@ -102,14 +102,15 @@ If you pass `storageKey` to the toggle, use the same key in the script.
 
 ## Fonts
 
-The mono font installs at weight 400. For 500, add:
+The mono font installs at weight 400. In a Vite app, add 500 with:
 
 ```css
 @import "@fontsource/ibm-plex-mono/500.css";
 ```
 
-In Next.js you can use `next/font` instead and point `--font-sans` and
-`--font-mono` at it. A font your `shadcn init` preset added stays imported;
+In a Next.js app, don't add that import. Load the fonts with `next/font`, list
+`"500"` in the mono font's `weight`, and point `--font-sans` and `--font-mono`
+at them. A font your `shadcn init` preset added stays imported;
 remove it if nothing else uses it.
 
 ## Development
@@ -124,7 +125,8 @@ npm run validate   # checks registry.json
 
 `scripts/smoke-install.ps1` installs a pushed ref into a fresh Next.js or Vite
 app and builds it. `scripts/set-registry-ref.mjs` sets the ref that items use
-to depend on each other; run it before tagging a release.
+to depend on each other; run it before tagging a release, and before smoke
+testing any other ref, which must pin itself.
 
 ## Changelog
 

@@ -50,6 +50,12 @@ try {
   $root = Join-Path $PSScriptRoot '..'
   $registry = Get-Content (Join-Path $root 'registry.json') -Raw | ConvertFrom-Json
   $names = @($registry.items | ForEach-Object { $_.name })
+  # -Ref picks the items named here; their dependencies install from the ref registry.json pins.
+  $pins = @($registry.items.registryDependencies | Where-Object { $_ -like "$repo/*" } |
+      ForEach-Object { ($_ -split '#', 2)[1] } | Sort-Object -Unique)
+  if ($pins.Count -ne 1 -or $pins[0] -cne $Ref) {
+    throw "registry.json pins dependencies to '$($pins -join ', ')', not '$Ref'. Run scripts/set-registry-ref.mjs $Ref, then push."
+  }
 
   $teal = '#0a6b63'
   if ($ExistingTokens) {
@@ -80,11 +86,17 @@ try {
   $built = if ($Template -eq 'next') { '.next' } else { 'dist' }
   $css = (Get-ChildItem $built -Recurse -Filter *.css | ForEach-Object { Get-Content $_.FullName -Raw }) -join "`n"
   $expected = @('--primary', '--background', 'min-h-11')
-  if (-not $ExistingTokens) { $expected += @('IBM Plex Sans', 'IBM Plex Mono', '--level-1', '.duration-fast') }
+  if (-not $ExistingTokens) { $expected += @('--level-1', '.duration-fast') }
   $missing = @($expected | Where-Object { $css -notmatch [regex]::Escape($_) })
   if ($missing.Count) { throw "Missing from the built CSS: $($missing -join ', ')" }
+  if (-not $ExistingTokens) {
+    # An @font-face rule alone names a family, so look for the token that applies it.
+    foreach ($font in @{ sans = 'IBM Plex Sans'; mono = 'IBM Plex Mono' }.GetEnumerator()) {
+      if ($css -notmatch "--font-$($font.Key):\s*[`"']?$($font.Value)") { throw "--font-$($font.Key) is not $($font.Value)" }
+    }
+  }
   if ($css -notmatch "--primary:\s*$teal") { throw "The built CSS does not set --primary to $teal" }
-  if ($css -match '(^|[}\s,])html[^{}]*\{[^{}]*font-family:\s*var\(--font-mono') {
+  if ($css -match '(^|[}\s,])html[^{}]*\{[^{}]*font-family:\s*(var\(--font-mono|["'']?IBM Plex Mono)') {
     throw 'The built CSS sets <html> in the mono font'
   }
 

@@ -20,7 +20,7 @@ function matching(...queries: string[]) {
 }
 
 const DARK = "(prefers-color-scheme: dark)";
-const WIDE = "(min-width: 768px)";
+const WIDE = "(min-width: 48rem)";
 const isDark = () => document.documentElement.classList.contains("dark");
 
 afterEach(() => {

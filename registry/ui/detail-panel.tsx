@@ -5,7 +5,8 @@ import { type ReactNode, useLayoutEffect, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const WIDE = "(min-width: 768px)";
+// The same value as Tailwind's `md`, so the script and the classes agree at any font size.
+const WIDE = "(min-width: 48rem)";
 
 function subscribe(onChange: () => void) {
   const query = window.matchMedia(WIDE);
@@ -13,7 +14,11 @@ function subscribe(onChange: () => void) {
   return () => query.removeEventListener("change", onChange);
 }
 
-/** Beside the content from 768px; a modal sheet from the bottom below that. */
+/**
+ * Beside the content from the `md` breakpoint; a modal sheet from the bottom
+ * below it. Crossing the breakpoint while open remounts the children.
+ * `className` applies to both layouts.
+ */
 function DetailPanel({
   label,
   open,
