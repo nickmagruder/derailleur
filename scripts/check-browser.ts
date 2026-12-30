@@ -9,6 +9,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import type { Readable, Writable } from 'node:stream';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { createServer } from 'vite';
 
@@ -61,12 +62,13 @@ async function openBrowser(path: string, flags: string[] = []) {
       '--disable-background-networking',
       '--disable-component-update',
       '--disable-sync',
-      '--remote-debugging-port=0',
+      '--remote-debugging-pipe',
       `--user-data-dir=${profile}`,
       ...flags,
       'about:blank',
     ],
-    { stdio: 'ignore' },
+    // The browser reads commands from the fourth stream and answers on the fifth.
+    { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] },
   );
   const exited = new Promise((resolve) => child.once('exit', resolve));
 
@@ -89,36 +91,50 @@ async function openBrowser(path: string, flags: string[] = []) {
   };
 
   try {
-    const port = await until(
-      'the browser',
-      () => readFileSync(join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0],
-    );
-    const target = await until('a tab', async () => {
-      const response = await fetch(`http://127.0.0.1:${port}/json`);
-      const targets = (await response.json()) as { type: string; webSocketDebuggerUrl: string }[];
-      return targets.find(({ type }) => type === 'page');
-    });
-    const socket = new WebSocket(target.webSocketDebuggerUrl);
-    await new Promise((resolve, reject) => {
-      socket.onopen = resolve;
-      socket.onerror = reject;
-    });
+    const commands = child.stdio[3] as Writable;
+    const replies = child.stdio[4] as Readable;
+    commands.on('error', () => {}); // The browser closes its end when it quits.
 
     let lastId = 0;
+    let sessionId = '';
     const waiting = new Map<number, (message: Reply) => void>();
-    socket.onmessage = ({ data }) => {
-      const message = JSON.parse(String(data)) as Reply;
-      waiting.get(message.id)?.(message);
-      waiting.delete(message.id);
-    };
+    let partial = '';
+    replies.setEncoding('utf8').on('data', (chunk: string) => {
+      const messages = (partial + chunk).split('\0');
+      partial = messages.pop() ?? '';
+      for (const text of messages) {
+        const message = JSON.parse(text) as Reply;
+        waiting.get(message.id)?.(message);
+        waiting.delete(message.id);
+      }
+    });
+    // Without this, a crashed browser would leave the check waiting forever.
+    replies.on('close', () => {
+      for (const [id, answer] of waiting) answer({ id, error: 'the browser closed' });
+      waiting.clear();
+    });
     const send = <T>(method: string, params: object = {}) =>
       new Promise<T>((resolve, reject) => {
+        if (replies.destroyed) return reject(new Error(`${method}: the browser closed`));
         const id = ++lastId;
         waiting.set(id, ({ result, error }) =>
           error ? reject(new Error(`${method}: ${JSON.stringify(error)}`)) : resolve(result as T),
         );
-        socket.send(JSON.stringify({ id, method, params }));
+        commands.write(
+          `${JSON.stringify({ id, method, params, sessionId: sessionId || undefined })}\0`,
+        );
       });
+
+    const tab = await until('a tab', async () => {
+      const { targetInfos } = await send<{ targetInfos: { type: string; targetId: string }[] }>(
+        'Target.getTargets',
+      );
+      return targetInfos.find(({ type }) => type === 'page');
+    });
+    ({ sessionId } = await send<{ sessionId: string }>('Target.attachToTarget', {
+      targetId: tab.targetId,
+      flatten: true,
+    }));
 
     // The reply may never come: the browser can close the connection first.
     quit = () => void send('Browser.close').catch(() => child.kill());
@@ -272,7 +288,11 @@ async function checkKeyboard(browser: Browser, url: string) {
   await press('Enter');
   assert.equal(await describe(), 'button "Open details"', 'closing the side panel');
 
+  await evaluate('localStorage.clear()'); // The mode picked above would win over the system's.
   await open(url, 1000, { 'prefers-color-scheme': 'dark' });
+  await until('dark mode', () =>
+    evaluate<boolean>(`document.documentElement.classList.contains('dark')`),
+  );
   await focus(button('Save'));
   await press('Enter');
   await axe('dark, with errors');
