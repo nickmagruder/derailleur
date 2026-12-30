@@ -59,7 +59,8 @@ needed beyond the steps above:
   before `shadcn init`.
 - After the theme, `--primary` in your CSS is `#0a6b63`. A grey value means the
   theme didn't apply.
-- Removing the old `@theme` block, and the icon and Geist font packages from
+- Removing the app's old `--font-sans` override in `@theme` (keep
+  `@theme inline`), and the icon and Geist font packages from
   `init` once nothing imports them.
 - With Knip, `src/components/ui/*.tsx` and `src/lib/color-mode.ts` as entries.
   With `react-refresh`, its `only-export-components` rule off for

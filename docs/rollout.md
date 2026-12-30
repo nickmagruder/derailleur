@@ -1,6 +1,6 @@
 # Rollout: build derailleur and restyle the three apps together
 
-Status: started 2026-12-29. derailleur `v0.1.0` is tagged; no app uses it yet.
+Status: started 2026-12-29. derailleur `v0.1.1` is tagged; ESRI Exporter uses it.
 Tracked in [#13](https://github.com/nickmagruder/derailleur/issues/13).
 
 ## The approach
@@ -74,8 +74,8 @@ is a framework move as well as a restyle, so plan the two as separate steps.
 
 ## What's unproven
 
-- No keyboard or screen reader check of any component has been done. Do it
-  during the ESRI Exporter restyle at the latest
+- No component has been checked with a real screen reader. Do it during the
+  ESRI Exporter restyle at the latest
   ([#17](https://github.com/nickmagruder/derailleur/issues/17)).
 - The install into an existing app is tried only on ESRI Exporter. See the
   [README](../README.md#installing-into-an-existing-app).
