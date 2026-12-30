@@ -44,7 +44,7 @@ function Field({
         </p>
       )}
       {error && (
-        <p id={errorId} className="text-xs text-destructive">
+        <p id={errorId} role="alert" className="text-xs text-destructive">
           {error}
         </p>
       )}

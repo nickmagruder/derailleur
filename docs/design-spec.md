@@ -114,11 +114,10 @@ markers; write the text in the case you mean rather than transforming it.
 The registry's theme item produces this shape (color values from the tables
 above). The two font items set `--font-sans` and `--font-mono`; the mono item
 targets `code, kbd, samp, pre`, not the whole page. Install `theme` by name
-first, or an app's own tokens stay.
+first, or an app's own tokens stay. The app supplies the class-based `dark`
+variant; `shadcn init` writes `@custom-variant dark (&:is(.dark *));`.
 
 ```css
-@custom-variant dark (&:where(.dark, .dark *));
-
 :root {
   --background: #f4f6f6;
   --primary: #0a6b63;

@@ -7,7 +7,10 @@ const tones = {
   error: { box: "border-destructive text-destructive", path: "M8 4v5M8 11v.5" },
 };
 
-/** A polite status, or an alert when `tone` is "error". */
+/**
+ * A polite status, or an alert when `tone` is "error". Screen readers may miss a
+ * status that mounts with its text: keep it mounted and change its children.
+ */
 function StatusMessage({
   className,
   tone = "info",

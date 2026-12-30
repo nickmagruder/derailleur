@@ -133,6 +133,8 @@ to depend on each other; run it before tagging a release.
 - Add the design spec.
 - Add the theme, fonts, form controls, display components, layout blocks and
   color mode toggle.
+- Add CI and the development dependencies. The version stays 0.1.0 until it is
+  tagged.
 
 ## License
 
