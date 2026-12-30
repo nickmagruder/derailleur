@@ -1,3 +1,6 @@
+import type { ComponentProps } from 'react';
+import { cn } from '@/lib/utils';
+
 // Adapted from shadcn/ui (https://github.com/shadcn-ui/ui), MIT License:
 //
 // Copyright (c) 2023 shadcn
@@ -19,9 +22,6 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-
-import type { ComponentProps } from 'react';
-import { cn } from '@/lib/utils';
 
 /** `label` names the scrolling box, which keyboard users can focus to scroll. */
 function Table({ className, label, ...props }: ComponentProps<'table'> & { label: string }) {
