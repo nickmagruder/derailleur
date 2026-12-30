@@ -108,6 +108,8 @@ markers; write the text in the case you mean rather than transforming it.
 - Motion explains a change and nothing else: 120ms for hover and press,
   180ms for popovers and sheets, `ease-out`. With
   `prefers-reduced-motion: reduce`, durations drop to near zero.
+- A sheet slides up as its overlay fades in, and closes at once. With reduced
+  motion it appears in place.
 
 ## Theme file
 
@@ -171,7 +173,7 @@ App header, filter bar and detail panel are blocks; the rest are components
 | Tag                                              | Read-only filter or status chip                                                                |
 | App header                                       | Name, optional links, color mode toggle; wraps on narrow screens                               |
 | Filter bar                                       | One row above the content it filters; wraps                                                    |
-| Detail panel                                     | Right side on wide screens, sheet or stacked below on narrow                                   |
+| Detail panel                                     | Right side on wide screens, sheet on narrow; keeps focus when the window crosses between them  |
 | Level mark                                       | Four ordered steps: ring, circle, square, diamond, growing in size, with a text name           |
 | Status message                                   | `role="status"`, or `alert` for errors; icon or mark plus words                                |
 | Color mode toggle                                | Light, dark and system                                                                         |

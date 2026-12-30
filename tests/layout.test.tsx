@@ -1,5 +1,5 @@
 import { StrictMode, useState } from 'react';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { AppHeader } from '@/components/ui/app-header';
 import { ColorModeToggle } from '@/components/ui/color-mode-toggle';
 import { DetailPanel } from '@/components/ui/detail-panel';
@@ -17,6 +17,29 @@ function matching(...queries: string[]) {
       addEventListener() {},
       removeEventListener() {},
     }) as unknown as MediaQueryList;
+}
+
+/** A window that can be resized across the breakpoint while a test runs. */
+function resizable(startsWide: boolean) {
+  let wide = startsWide;
+  const listeners = new Set<() => void>();
+  window.matchMedia = (query: string) =>
+    ({
+      get matches() {
+        return query === WIDE && wide;
+      },
+      media: query,
+      addEventListener: (_: string, listener: () => void) => listeners.add(listener),
+      removeEventListener: (_: string, listener: () => void) => listeners.delete(listener),
+    }) as unknown as MediaQueryList;
+  return async (next: boolean) => {
+    wide = next;
+    await act(async () => {
+      listeners.forEach((listener) => listener());
+      // Radix gives focus back in a timeout.
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    });
+  };
 }
 
 const DARK = '(prefers-color-scheme: dark)';
@@ -173,6 +196,61 @@ it.each([
   fireEvent.click(close);
   await new Promise((resolve) => setTimeout(resolve, 10));
   expect(document.activeElement).toBe(opener);
+});
+
+it.each([
+  ['sheet becomes the side panel', false],
+  ['side panel becomes the sheet', true],
+])('focus stays in the panel when the %s', async (_, startsWide) => {
+  const resize = resizable(startsWide);
+  render(
+    <StrictMode>
+      <Opener />
+    </StrictMode>,
+  );
+  const opener = screen.getByRole('button', { name: 'Open' });
+  opener.focus();
+  fireEvent.click(opener);
+  screen.getByRole('button', { name: 'Close' }).focus();
+
+  await resize(!startsWide);
+  const close = screen.getByRole('button', { name: 'Close' });
+  expect(document.activeElement).toBe(close);
+
+  fireEvent.click(close);
+  await act(() => new Promise((resolve) => setTimeout(resolve, 10)));
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Open' }));
+});
+
+it('opening the side panel leaves focus on the opener', () => {
+  matching(WIDE);
+  render(
+    <StrictMode>
+      <Opener />
+    </StrictMode>,
+  );
+  const opener = screen.getByRole('button', { name: 'Open' });
+  opener.focus();
+  fireEvent.click(opener);
+  expect(document.activeElement).toBe(opener);
+});
+
+it('the sheet slides in and its overlay fades in, at the slow duration', () => {
+  render(
+    <DetailPanel label="Ride details" open onClose={() => {}}>
+      Lake loop
+    </DetailPanel>,
+  );
+  const sheet = screen.getByRole('dialog');
+  expect(sheet.className.split(' ')).toEqual(
+    expect.arrayContaining(['duration-slow', 'ease-out', 'starting:translate-y-full']),
+  );
+  const overlay = document.querySelector('[data-slot="detail-panel-overlay"]');
+  expect(overlay?.className.split(' ')).toEqual(
+    expect.arrayContaining(['duration-slow', 'ease-out', 'starting:opacity-0']),
+  );
+  for (const element of [sheet, overlay])
+    expect(element?.className).toContain('motion-reduce:transition-none');
 });
 
 it('closed panel renders nothing', () => {
