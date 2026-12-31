@@ -36,7 +36,7 @@ npx shadcn@latest add nickmagruder/derailleur/button#v0.1.1
 | `field`, `label`                           | Label, hint and error around a control     |
 | `input`, `textarea`, `native-select`       | Text controls                              |
 | `checkbox`, `switch`                       | Toggles; put a `label` beside each         |
-| `table`                                    | Scrolls in its own focusable box           |
+| `table`                                    | Scrolls in its own named box               |
 | `card`, `tag`, `status-message`            | Surfaces and messages                      |
 | `level`, `level-mark`                      | Four ordered steps by shape, size and name |
 | `app-header`, `filter-bar`, `detail-panel` | Layout blocks                              |
@@ -184,6 +184,12 @@ testing any other ref, which must pin itself.
   Radix's `onCheckedChange`, and `indeterminate` instead of
   `checked="indeterminate"`. `className` goes on the square and every other
   prop on the input. The item no longer needs `radix-ui`.
+
+### 0.1.6 - 2026-12-30
+
+- `table`'s box is a Tab stop only when there is something to scroll. It starts
+  as one in the server's HTML and stops being one once the whole table is
+  measured to fit. The item is now a client component.
 
 ### 0.1.5 - 2026-12-30
 
