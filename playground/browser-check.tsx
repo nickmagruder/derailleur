@@ -65,8 +65,14 @@ function App() {
         <div className="flex flex-wrap items-center gap-3">
           <Checkbox id="done" />
           <Label htmlFor="done">Done</Label>
-          <Checkbox id="some" checked="indeterminate" />
+          <Checkbox id="some" indeterminate />
           <Label htmlFor="some">Some</Label>
+          <Checkbox id="paid" defaultChecked />
+          <Label htmlFor="paid">Paid</Label>
+          <Checkbox id="agree" aria-invalid />
+          <Label htmlFor="agree">Agree</Label>
+          <Checkbox id="closed" disabled defaultChecked />
+          <Label htmlFor="closed">Closed</Label>
           <Switch id="live" />
           <Label htmlFor="live">Live</Label>
           <Switch id="alerts" defaultChecked />

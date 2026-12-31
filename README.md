@@ -4,7 +4,7 @@ A design language and component registry: quiet, dense and led by type, with
 light and dark color modes. Built for React 19 and Tailwind v4, and delivered
 as a [shadcn registry](https://ui.shadcn.com/docs/registry).
 
-**Version:** 0.1.6 (not tagged yet; install `v0.1.1`)
+**Version:** 0.1.7 (not tagged yet; install `v0.1.1`)
 
 The [design spec](docs/design-spec.md) has the colors, type, spacing and
 component rules.
@@ -175,6 +175,15 @@ to depend on each other; run it before tagging a release, and before smoke
 testing any other ref, which must pin itself.
 
 ## Changelog
+
+### 0.1.7 - 2026-12-30
+
+- `checkbox` is now a real `<input type="checkbox">`, so it works before
+  scripts load. Its 20px box sits in a 44px square, all of which takes a press.
+- **Breaking:** it takes the standard `checked` and `onChange` instead of
+  Radix's `onCheckedChange`, and `indeterminate` instead of
+  `checked="indeterminate"`. `className` goes on the square and every other
+  prop on the input. The item no longer needs `radix-ui`.
 
 ### 0.1.6 - 2026-12-30
 

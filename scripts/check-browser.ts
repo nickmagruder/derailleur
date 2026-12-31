@@ -165,6 +165,14 @@ async function openBrowser(path: string, flags: string[] = []) {
       await sleep(50);
     };
 
+    /** Presses the mouse at a point in the window. */
+    const click = async (x: number, y: number) => {
+      const event = { x, y, button: 'left', clickCount: 1 };
+      await send('Input.dispatchMouseEvent', { ...event, type: 'mousePressed' });
+      await send('Input.dispatchMouseEvent', { ...event, type: 'mouseReleased' });
+      await sleep(50);
+    };
+
     /** What a screen reader is told about an element, such as `switch "Live" checked=true`. */
     const describe = async (expression = 'document.activeElement') => {
       const { result } = await send<{ result: { objectId: string } }>('Runtime.evaluate', {
@@ -209,7 +217,7 @@ async function openBrowser(path: string, flags: string[] = []) {
       assert.deepEqual(violations, [], `axe, ${state}`);
     };
 
-    return { axe, close, describe, evaluate, open, press };
+    return { axe, click, close, describe, evaluate, open, press };
   } catch (error) {
     await close();
     throw error;
@@ -221,6 +229,10 @@ type Browser = Awaited<ReturnType<typeof openBrowser>>;
 const button = (text: string) =>
   `[...document.querySelectorAll('button')].find((el) => el.textContent === '${text}')`;
 
+/** The box a checkbox draws; the input over it is transparent, so its own styles don't show. */
+const checkboxBox = (input: string) =>
+  `${input}.parentElement.querySelector('[data-slot=checkbox-box]')`;
+
 /** Tabs through the page, failing on a control without a visible 2px ring. */
 async function tabStops({ describe, evaluate, press }: Browser) {
   const stops: string[] = [];
@@ -230,7 +242,10 @@ async function tabStops({ describe, evaluate, press }: Browser) {
     const stop = await describe();
     const ring = await evaluate<string>(
       `(({ outlineStyle, outlineWidth, outlineOffset }) =>
-        [outlineStyle, outlineWidth, outlineOffset].join(' '))(getComputedStyle(document.activeElement))`,
+        [outlineStyle, outlineWidth, outlineOffset].join(' '))(getComputedStyle(
+          document.activeElement.type === 'checkbox'
+            ? ${checkboxBox('document.activeElement')}
+            : document.activeElement))`,
     );
     assert.equal(ring, 'solid 2px 2px', `focus ring on ${stop}`);
     stops.push(stop);
@@ -247,12 +262,55 @@ const STOPS = [
   'textbox "Notes"',
   'checkbox "Done" checked=false',
   'checkbox "Some" checked=mixed',
+  'checkbox "Paid" checked=true',
+  'checkbox "Agree" checked=false',
   'switch "Live" checked=false',
   'switch "Alerts" checked=true',
   'button "Open details"',
   'button "Save"',
   'button "Saving" disabled=true',
 ];
+
+/** Every checkbox, with the size of its box and the mark that shows in it. */
+const checkboxes = ({ evaluate }: Browser) =>
+  evaluate<string[]>(
+    `[...document.querySelectorAll('input[type=checkbox]')].map((input) => {
+      const box = ${checkboxBox('input')};
+      const marks = [...box.querySelectorAll('path')]
+        .filter((path) => {
+          const { display, stroke } = getComputedStyle(path);
+          return display !== 'none' && stroke !== getComputedStyle(box).backgroundColor;
+        })
+        .map((path) => path.dataset.mark);
+      return [input.id, box.offsetWidth + 'x' + box.offsetHeight, ...marks].join(' ');
+    })`,
+  );
+
+const CHECKBOXES = [
+  'done 20x20',
+  'some 20x20 dash',
+  'paid 20x20 tick',
+  'agree 20x20',
+  'closed 20x20 tick',
+];
+
+/** Fails unless each box has a border that shows, and the invalid one's differs. */
+async function checkBorders({ evaluate }: Browser) {
+  const [page, ...borders] = await evaluate<string[]>(
+    `[getComputedStyle(document.body).backgroundColor,
+      ...[...document.querySelectorAll('[data-slot=checkbox-box]')].map((box) => {
+        const { borderTopStyle, borderTopWidth, borderTopColor } = getComputedStyle(box);
+        return [borderTopStyle, borderTopWidth, borderTopColor].join(' ');
+      })]`,
+  );
+  assert.equal(borders.length, CHECKBOXES.length, 'number of boxes');
+  for (const border of borders) {
+    assert.match(border, /^solid 1px /, 'border of a checkbox');
+    assert.notEqual(border, `solid 1px ${page}`, 'border of a checkbox against the page');
+  }
+  const [done, , , agree] = borders;
+  assert.notEqual(agree, done, 'border of an invalid checkbox');
+}
 
 /** Waits for the table's box to be a Tab stop, or to stop being one. */
 const tableIsStop = ({ evaluate }: Browser, stop: boolean) =>
@@ -263,17 +321,28 @@ const tableIsStop = ({ evaluate }: Browser, stop: boolean) =>
   );
 
 async function checkKeyboard(browser: Browser, url: string) {
-  const { axe, describe, evaluate, open, press } = browser;
+  const { axe, click, describe, evaluate, open, press } = browser;
   const focus = (expression: string) => evaluate(`${expression}.focus()`);
 
   await open(url, 1000);
   await tableIsStop(browser, false);
   assert.deepEqual(await tabStops(browser), STOPS, 'Tab order, names and states');
+  assert.deepEqual(await checkboxes(browser), CHECKBOXES, 'boxes and marks');
+  await checkBorders(browser);
   assert.equal(await describe(`document.querySelector('[role=region]')`), 'region "Routes"');
 
   await focus(`document.getElementById('done')`);
   await press(' ');
   assert.equal(await describe(), 'checkbox "Done" checked=true');
+  // Two opposite corners: the whole 44px square takes the press, not just the box in it.
+  const square = await evaluate<{ x: number; y: number; width: number; height: number }>(
+    `document.getElementById('done').parentElement.getBoundingClientRect().toJSON()`,
+  );
+  assert.deepEqual([square.width, square.height], [44, 44], 'size of the checkbox square');
+  await click(square.x + 2, square.y + 2);
+  assert.equal(await describe(), 'checkbox "Done" checked=false', 'a press at the top left');
+  await click(square.x + 42, square.y + 42);
+  assert.equal(await describe(), 'checkbox "Done" checked=true', 'a press at the bottom right');
   await focus(`document.getElementById('live')`);
   await press(' ');
   assert.equal(await describe(), 'switch "Live" checked=true');
@@ -370,9 +439,10 @@ async function checkForcedColors(browser: Browser, url: string) {
   await tableIsStop(browser, false);
   assert.ok(await browser.evaluate(`matchMedia('(forced-colors: active)').matches`));
   assert.deepEqual(await tabStops(browser), STOPS, 'Tab order in forced colors');
+  assert.deepEqual(await checkboxes(browser), CHECKBOXES, 'boxes and marks in forced colors');
   // Fills are dropped here, so an outline has to carry each of these.
   const lost = await browser.evaluate<string[]>(
-    `[...document.querySelectorAll('[data-shape], [role=switch], [role=switch] > span, [role=checkbox]')]
+    `[...document.querySelectorAll('[data-shape], [role=switch], [role=switch] > span, [data-slot=checkbox-box]')]
       .filter((el) => {
         const style = getComputedStyle(el);
         const behind = getComputedStyle(document.body).backgroundColor;

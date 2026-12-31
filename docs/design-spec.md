@@ -102,8 +102,8 @@ markers; write the text in the case you mean rather than transforming it.
   the switch, whose shape says what it is.
 - Borders, not shadows, separate surfaces. A shadow is allowed only on
   content floating over a map or other content.
-- Controls are at least 44px tall. A checkbox row is at least 32px. These are
-  house rules, stricter than WCAG 2.1 AA requires.
+- Controls are at least 44px tall. A checkbox's 20px box sits in a 44px square
+  that takes the press. These are house rules, stricter than WCAG 2.1 AA requires.
 - Focus: a 2px `ring` outline, offset 2px, on every interactive element.
 - Motion explains a change and nothing else: 120ms for hover and press,
   180ms for popovers and sheets, `ease-out`. With
