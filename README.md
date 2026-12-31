@@ -4,7 +4,7 @@ A design language and component registry: quiet, dense and led by type, with
 light and dark color modes. Built for React 19 and Tailwind v4, and delivered
 as a [shadcn registry](https://ui.shadcn.com/docs/registry).
 
-**Version:** 0.1.7 (not tagged yet; install `v0.1.1`)
+**Version:** 0.1.8
 
 The [design spec](docs/design-spec.md) has the colors, type, spacing and
 component rules.
@@ -18,16 +18,16 @@ You need a React 19 and Tailwind v4 app with `components.json`
 dependency, the CLI can keep your app's own color tokens.
 
 ```bash
-npx shadcn@latest add nickmagruder/derailleur/theme#v0.1.1
+npx shadcn@latest add nickmagruder/derailleur/theme#v0.1.8
 ```
 
 This replaces your color, radius and type-size tokens, and installs both IBM
 Plex fonts.
 
-**2. Add what you need.** Always include the `#v0.1.1` tag.
+**2. Add what you need.** Always include the `#v0.1.8` tag.
 
 ```bash
-npx shadcn@latest add nickmagruder/derailleur/button#v0.1.1
+npx shadcn@latest add nickmagruder/derailleur/button#v0.1.8
 ```
 
 | Item                                       | What it is                                 |
@@ -47,7 +47,7 @@ npx shadcn@latest add nickmagruder/derailleur/button#v0.1.1
 can exit 0 and leave your files as they were.
 
 ```bash
-npx shadcn@latest add nickmagruder/derailleur/button#v0.1.1 -y -o
+npx shadcn@latest add nickmagruder/derailleur/button#v0.1.8 -y -o
 ```
 
 ### Installing into an existing app
@@ -74,7 +74,7 @@ The names match shadcn's, so the CLI asks before it overwrites a file you
 already have. See what would change first:
 
 ```bash
-npx shadcn@latest add nickmagruder/derailleur/button#v0.1.1 --diff
+npx shadcn@latest add nickmagruder/derailleur/button#v0.1.8 --diff
 ```
 
 `Button` has no `default`, `outline`, `secondary` or `link` variant and no
@@ -175,6 +175,13 @@ to depend on each other; run it before tagging a release, and before smoke
 testing any other ref, which must pin itself.
 
 ## Changelog
+
+### 0.1.8 - 2026-12-31
+
+- Release everything since `v0.1.1` as `v0.1.8`: the install commands and the
+  same-repo dependencies in `registry.json` point at it. Versions 0.1.2 to 0.1.7
+  were not tagged. Upgrading a `checkbox` from `v0.1.1` needs the changes under
+  0.1.7.
 
 ### 0.1.7 - 2026-12-30
 
