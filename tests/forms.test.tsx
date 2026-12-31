@@ -162,6 +162,13 @@ it('Checkbox attaches a callback ref once', () => {
   expect(calls).toEqual([screen.getByLabelText('Done')]);
 });
 
+it('Checkbox keeps the warning for checked without onChange', () => {
+  const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+  render(<Checkbox checked aria-label="Done" />);
+  expect(error).toHaveBeenCalledWith(expect.stringContaining('without an `onChange` handler'));
+  error.mockRestore();
+});
+
 it('Checkbox puts className on its square and other props on the input', () => {
   const changes: boolean[] = [];
   const { container } = render(

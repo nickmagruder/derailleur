@@ -23,6 +23,7 @@
 // SOFTWARE.
 
 import {
+  type ChangeEvent,
   type ComponentProps,
   useImperativeHandle,
   useLayoutEffect,
@@ -52,6 +53,11 @@ function Checkbox({
     (inputRef.current as HTMLInputElement).indeterminate = indeterminate;
   });
 
+  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    onChange?.(event);
+    renderAgain();
+  };
+
   return (
     <span
       data-slot="checkbox"
@@ -65,10 +71,7 @@ function Checkbox({
         {...props}
         ref={inputRef}
         type="checkbox"
-        onChange={(event) => {
-          onChange?.(event);
-          renderAgain();
-        }}
+        onChange={onChange || indeterminate ? handleChange : undefined}
         className="peer absolute inset-0 size-full opacity-0 outline-none disabled:cursor-not-allowed"
       />
       <span
