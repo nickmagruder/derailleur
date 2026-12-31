@@ -1,6 +1,7 @@
 # Rollout: build derailleur and restyle the three apps together
 
-Status: started 2026-12-29. derailleur `v0.1.1` is tagged; ESRI Exporter uses it.
+Status: started 2026-12-29. derailleur `v0.1.8` is the current release.
+ESRI Exporter is still on `v0.1.1`.
 Tracked in [#13](https://github.com/nickmagruder/derailleur/issues/13).
 
 ## The approach
