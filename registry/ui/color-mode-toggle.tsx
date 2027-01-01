@@ -26,43 +26,56 @@ function store(storageKey: string, mode: Mode) {
   }
 }
 
-/** Cycles light, dark and system, and sets `.dark` on <html>. */
+type ColorModeToggleProps = { className?: string } & (
+  | { storageKey?: string; mode?: undefined; onModeChange?: undefined }
+  | { mode: Mode | null; onModeChange(mode: Mode): void; storageKey?: undefined }
+);
+
+/**
+ * Cycles light, dark and system, and sets `.dark` on <html>. With `mode` and
+ * `onModeChange`, the app owns the choice and the toggle only shows it and asks
+ * for the next one. A `null` mode means "not known yet".
+ */
 function ColorModeToggle({
   storageKey = 'color-mode',
   className,
-}: {
-  storageKey?: string;
-  className?: string;
-}) {
-  // null until the stored choice is read, so the head script's class is not undone.
-  const [mode, setMode] = useState<Mode | null>(null);
+  mode,
+  onModeChange,
+}: ColorModeToggleProps) {
+  const controlled = mode !== undefined;
+  const [stored, setStored] = useState<Mode | null>(null);
 
-  // Storage only exists in the browser, so reading it during render would break hydration.
-  // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => setMode(read(storageKey)), [storageKey]);
+  // Storage only exists in the browser, so read it after mount. Reading it
+  // during render would not match the server's HTML.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (!controlled) setStored(read(storageKey));
+  }, [controlled, storageKey]);
 
   useEffect(() => {
-    if (!mode) return;
+    if (controlled || !stored) return;
     const system = window.matchMedia('(prefers-color-scheme: dark)');
     const apply = () =>
       document.documentElement.classList.toggle(
         'dark',
-        mode === 'dark' || (mode === 'system' && system.matches),
+        stored === 'dark' || (stored === 'system' && system.matches),
       );
     apply();
     system.addEventListener('change', apply);
     return () => system.removeEventListener('change', apply);
-  }, [mode]);
+  }, [controlled, stored]);
 
-  const current = mode ?? 'system';
+  const current = (controlled ? mode : stored) ?? 'system';
+
   return (
     <Button
       variant="ghost"
       className={className}
       aria-label={`Color mode: ${names[current]}`}
       onClick={() => {
+        if (onModeChange) return onModeChange(next[current]);
         store(storageKey, next[current]);
-        setMode(next[current]);
+        setStored(next[current]);
       }}
     >
       {names[current]}

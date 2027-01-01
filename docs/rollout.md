@@ -61,9 +61,10 @@ Repo: <https://github.com/nickmagruder/crashmap>.
   `Button` differs from stock shadcn: see the
   [README](../README.md#replacing-stock-shadcn-components).
 - Replaces the neutral theme and Geist fonts.
-- It uses `next-themes`, and its map picks the basemap from the theme.
-  derailleur's `ColorModeToggle` exposes no mode or change callback, so this
-  is a likely gap to settle in derailleur first.
+- It uses `next-themes`, and its map picks the basemap from the theme. Give
+  `ColorModeToggle` the `mode` and `onModeChange` from `next-themes`, as the
+  [README](../README.md#color-mode) shows; this needs the release after
+  `v0.1.8`.
 - Most severity dots on the map are below 3:1 contrast
   ([crashmap#227](https://github.com/nickmagruder/crashmap/issues/227)). Test
   level marks and chart colors against the real basemaps there.

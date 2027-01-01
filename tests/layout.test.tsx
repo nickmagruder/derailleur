@@ -287,3 +287,31 @@ it('blocks have no axe violations', async () => {
   );
   expect(await violations(container)).toEqual([]);
 });
+
+it.each([
+  ['system', 'light'],
+  ['light', 'dark'],
+  ['dark', 'system'],
+] as const)('controlled: click asks for the next mode after %s', (mode, asked) => {
+  const onModeChange = vi.fn();
+  render(<ColorModeToggle mode={mode} onModeChange={onModeChange} />);
+  fireEvent.click(screen.getByRole('button'));
+  expect(onModeChange.mock.calls).toEqual([[asked]]);
+});
+
+it('controlled: leaves storage and the page alone', () => {
+  matching(DARK);
+  render(<ColorModeToggle mode="system" onModeChange={() => {}} />);
+  expect(isDark()).toBe(false);
+  fireEvent.click(screen.getByRole('button'));
+  expect(localStorage.length).toBe(0);
+  expect(isDark()).toBe(false);
+});
+
+it('controlled: shows the mode it is given', () => {
+  const onModeChange = () => {};
+  const { rerender } = render(<ColorModeToggle mode={null} onModeChange={onModeChange} />);
+  expect(screen.getByRole('button', { name: 'Color mode: System' })).toBeTruthy();
+  rerender(<ColorModeToggle mode="dark" onModeChange={onModeChange} />);
+  expect(screen.getByRole('button', { name: 'Color mode: Dark' })).toBeTruthy();
+});

@@ -4,7 +4,7 @@ A design language and component registry: quiet, dense and led by type, with
 light and dark color modes. Built for React 19 and Tailwind v4, and delivered
 as a [shadcn registry](https://ui.shadcn.com/docs/registry).
 
-**Version:** 0.1.8
+**Version:** 0.2.0
 
 The [design spec](docs/design-spec.md) has the colors, type, spacing and
 component rules.
@@ -41,6 +41,7 @@ npx shadcn@latest add nickmagruder/derailleur/button#v0.1.8
 | `level`, `level-mark`                      | Four ordered steps by shape, size and name |
 | `app-header`, `filter-bar`, `detail-panel` | Layout blocks                              |
 | `color-mode-toggle`                        | Light, dark and system                     |
+| `color-mode-script`                        | Sets the color mode before the page paints |
 
 **In a script or an agent's shell**, where nobody can answer the prompts, pass
 `-y`. To add an item again after it changed, pass `-y -o`. Without them the CLI
@@ -107,11 +108,43 @@ it when your CSS has a class-based variant, which `shadcn init` writes:
 @custom-variant dark (&:is(.dark *));
 ```
 
-`ColorModeToggle` sets the class and remembers the choice. Use it alone: if
-your app already has a theme provider (some `shadcn init` templates add one),
-remove it, or the two will undo each other.
+`ColorModeToggle` sets the class and remembers the choice. If your app already
+has a theme provider (some `shadcn init` templates add one), pass it `mode` and
+`onModeChange`: the toggle then shows your choice and asks for the next one, and
+leaves storage and the page to the provider. Without those props it would undo
+the provider's work.
 
-To avoid a flash of the light theme on load, set the class before the page
+With [next-themes](https://github.com/pacocoursey/next-themes), inside a
+`<ThemeProvider attribute="class">`:
+
+```tsx
+'use client';
+
+import { useTheme } from 'next-themes';
+import { useSyncExternalStore } from 'react';
+import { ColorModeToggle } from '@/components/ui/color-mode-toggle';
+
+const never = () => () => {};
+
+export function ThemeToggle() {
+  const { theme, setTheme } = useTheme();
+  // The server doesn't know the theme, so the first render must not either.
+  const mounted = useSyncExternalStore(
+    never,
+    () => true,
+    () => false,
+  );
+  const mode = mounted ? ((theme ?? 'system') as 'light' | 'dark' | 'system') : null;
+
+  return <ColorModeToggle mode={mode} onModeChange={setTheme} />;
+}
+```
+
+`mode`, `onModeChange` and the `color-mode-script` item come with the release
+after `v0.1.8`. At `v0.1.8` the toggle installs `lib/color-mode.ts` itself.
+
+Without a theme provider, also add `color-mode-script`, which the toggle no
+longer installs. To avoid a flash of the light theme on load, set the class before the page
 paints. In Next.js:
 
 ```tsx
@@ -175,6 +208,13 @@ to depend on each other; run it before tagging a release, and before smoke
 testing any other ref, which must pin itself.
 
 ## Changelog
+
+### 0.2.0 - 2026-12-31
+
+- `ColorModeToggle` takes `mode` and `onModeChange`, so an app's theme provider
+  can own the choice.
+- `lib/color-mode.ts` is its own item, `color-mode-script`. Apps without a theme
+  provider now install it too; an app that already has the file keeps it.
 
 ### 0.1.8 - 2026-12-31
 
