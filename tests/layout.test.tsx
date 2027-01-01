@@ -115,7 +115,10 @@ it('shows the chosen mode until two seconds after the last click', () => {
   vi.useFakeTimers();
   render(<ColorModeToggle />);
   const button = screen.getByRole('button');
-  const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms));
+  const wait = (ms: number) =>
+    act(() => {
+      vi.advanceTimersByTime(ms);
+    });
 
   fireEvent.click(button);
   expect([button.textContent, icons(button)]).toEqual(['Dark', ['moon']]);
