@@ -16,7 +16,7 @@ function subscribe(onChange: () => void) {
 
 /**
  * Beside the content from the `md` breakpoint; a modal sheet from the bottom
- * below it, which slides in. Crossing the breakpoint while open remounts the
+ * below it, which slides in and closes on a press on its overlay. Crossing the breakpoint while open remounts the
  * children and keeps focus in the panel.
  * `className` applies to both layouts.
  */
@@ -59,6 +59,8 @@ function DetailPanel({
     wasSheet.current = open && !wide;
   }, [open, wide]);
 
+  const overlay = useRef<HTMLDivElement>(null);
+
   if (!open) return null;
 
   const close = (
@@ -90,6 +92,7 @@ function DetailPanel({
     <Dialog.Root open onOpenChange={(next) => !next && onClose()}>
       <Dialog.Portal>
         <Dialog.Overlay
+          ref={overlay}
           data-slot="detail-panel-overlay"
           className="fixed inset-0 z-50 bg-black/50 transition-opacity duration-slow ease-out motion-reduce:transition-none starting:opacity-0"
         />
@@ -97,6 +100,10 @@ function DetailPanel({
           data-slot="detail-panel"
           aria-modal="true" // Radix hides the rest of the page but leaves this off.
           aria-describedby={undefined}
+          // A toast is outside the sheet too, and touching it must not close the sheet.
+          onInteractOutside={(event) => {
+            if (event.target !== overlay.current) event.preventDefault();
+          }}
           className={cn(
             'fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] overflow-y-auto rounded-t-lg border-t border-border bg-popover p-4 wrap-anywhere text-popover-foreground transition-transform duration-slow ease-out motion-reduce:transition-none starting:translate-y-full',
             className,

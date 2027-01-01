@@ -1,6 +1,7 @@
 # Rollout: build derailleur and restyle the three apps together
 
-Status: started 2026-12-29. derailleur `v0.1.0` is tagged; no app uses it yet.
+Status: started 2026-12-29. derailleur `v0.1.8` is the current release.
+ESRI Exporter is still on `v0.1.1`.
 Tracked in [#13](https://github.com/nickmagruder/derailleur/issues/13).
 
 ## The approach
@@ -48,8 +49,8 @@ Repo: <https://github.com/nickmagruder/esri-exporter>. Facts checked
   needs the color mode script from the [README](../README.md#color-mode).
 - The spec asks for the form in a left column, with results and log on the
   right. Check what results and log the API can supply before planning the
-  right column. A "recent runs" table is a separate feature, not part of the
-  restyle.
+  right column. The log of this visit's exports, kept in memory, is part of the
+  restyle; a saved "recent runs" table is a separate feature and isn't.
 
 ## CrashMap ([#15](https://github.com/nickmagruder/derailleur/issues/15))
 
@@ -60,9 +61,10 @@ Repo: <https://github.com/nickmagruder/crashmap>.
   `Button` differs from stock shadcn: see the
   [README](../README.md#replacing-stock-shadcn-components).
 - Replaces the neutral theme and Geist fonts.
-- It uses `next-themes`, and its map picks the basemap from the theme.
-  derailleur's `ColorModeToggle` exposes no mode or change callback, so this
-  is a likely gap to settle in derailleur first.
+- It uses `next-themes`, and its map picks the basemap from the theme. Give
+  `ColorModeToggle` the `mode` and `onModeChange` from `next-themes`, as the
+  [README](../README.md#color-mode) shows; this needs the release after
+  `v0.1.8`.
 - Most severity dots on the map are below 3:1 contrast
   ([crashmap#227](https://github.com/nickmagruder/crashmap/issues/227)). Test
   level marks and chart colors against the real basemaps there.
@@ -74,8 +76,9 @@ is a framework move as well as a restyle, so plan the two as separate steps.
 
 ## What's unproven
 
-- No keyboard or screen reader check of any component has been done. Do it
-  during the ESRI Exporter restyle at the latest
+- No component has been checked with a real screen reader. Do it during the
+  ESRI Exporter restyle at the latest
   ([#17](https://github.com/nickmagruder/derailleur/issues/17)).
-- The install is tested only into fresh apps, not an existing one like these.
+- The install into an existing app is tried only on ESRI Exporter. See the
+  [README](../README.md#installing-into-an-existing-app).
 - See "Not yet verified" in [design-spec.md](design-spec.md#not-yet-verified).

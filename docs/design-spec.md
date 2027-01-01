@@ -102,14 +102,16 @@ markers; write the text in the case you mean rather than transforming it.
   the switch, whose shape says what it is.
 - Borders, not shadows, separate surfaces. A shadow is allowed only on
   content floating over a map or other content.
-- Controls are at least 44px tall. A checkbox row is at least 32px. These are
-  house rules, stricter than WCAG 2.1 AA requires.
+- Controls are at least 44px tall. A checkbox's 20px box sits in a 44px square
+  that takes the press. These are house rules, stricter than WCAG 2.1 AA requires.
 - Focus: a 2px `ring` outline, offset 2px, on every interactive element.
 - Motion explains a change and nothing else: 120ms for hover and press,
   180ms for popovers and sheets, `ease-out`. With
   `prefers-reduced-motion: reduce`, durations drop to near zero.
 - A sheet slides up as its overlay fades in, and closes at once. With reduced
   motion it appears in place.
+- From outside, only a press on its overlay closes a sheet. A press on anything
+  else, such as a toast, leaves it open.
 
 ## Theme file
 
@@ -167,8 +169,8 @@ App header, filter bar and detail panel are blocks; the rest are components
 | Name                                             | Notes                                                                                          |
 | ------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
 | Button                                           | Primary, ghost (bordered) and destructive; `aria-disabled`, not `disabled`, while pending      |
-| Field, Input, Select, Textarea, Checkbox, Switch | Visible label above; errors in text                                                            |
-| Table                                            | Real `table`, `th` with `scope`, a `caption`; scrolls sideways in its own focusable, named box |
+| Field, Input, Select, Textarea, Checkbox, Switch | Visible label above; `Field` adds "(required)" to a required one; errors in text               |
+| Table                                            | Real `table`, `th` with `scope`, a `caption`; its own named box scrolls and is then a Tab stop |
 | Card                                             | Border, 3px radius, no shadow                                                                  |
 | Tag                                              | Read-only filter or status chip                                                                |
 | App header                                       | Name, optional links, color mode toggle; wraps on narrow screens                               |
@@ -176,7 +178,15 @@ App header, filter bar and detail panel are blocks; the rest are components
 | Detail panel                                     | Right side on wide screens, sheet on narrow; keeps focus when the window crosses between them  |
 | Level mark                                       | Four ordered steps: ring, circle, square, diamond, growing in size, with a text name           |
 | Status message                                   | `role="status"`, or `alert` for errors; icon or mark plus words                                |
-| Color mode toggle                                | Light, dark and system                                                                         |
+| Color mode toggle                                | One 44px icon button; keeps the choice, or takes it from the app's theme provider              |
+
+The color mode toggle at rest shows a sun or a moon to match the page, picked by
+CSS from the `.dark` class. Each click shows the new mode's icon (sun, moon or
+monitor) with its name in small text below, which takes no clicks and doesn't
+move the header; two seconds after the last click the button rests again. The
+order is system, the opposite of the system's look, the same as it, system, so
+the first click always changes the page. Its accessible name and hover text give
+the chosen mode.
 
 Charts use shadcn's chart component with the tokens above.
 

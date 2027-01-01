@@ -165,6 +165,14 @@ async function openBrowser(path: string, flags: string[] = []) {
       await sleep(50);
     };
 
+    /** Presses the mouse at a point in the window. */
+    const click = async (x: number, y: number) => {
+      const event = { x, y, button: 'left', clickCount: 1 };
+      await send('Input.dispatchMouseEvent', { ...event, type: 'mousePressed' });
+      await send('Input.dispatchMouseEvent', { ...event, type: 'mouseReleased' });
+      await sleep(50);
+    };
+
     /** What a screen reader is told about an element, such as `switch "Live" checked=true`. */
     const describe = async (expression = 'document.activeElement') => {
       const { result } = await send<{ result: { objectId: string } }>('Runtime.evaluate', {
@@ -209,7 +217,7 @@ async function openBrowser(path: string, flags: string[] = []) {
       assert.deepEqual(violations, [], `axe, ${state}`);
     };
 
-    return { axe, close, describe, evaluate, open, press };
+    return { axe, click, close, describe, evaluate, open, press };
   } catch (error) {
     await close();
     throw error;
@@ -221,6 +229,57 @@ type Browser = Awaited<ReturnType<typeof openBrowser>>;
 const button = (text: string) =>
   `[...document.querySelectorAll('button')].find((el) => el.textContent === '${text}')`;
 
+/** The box a checkbox draws; the input over it is transparent, so its own styles don't show. */
+const checkboxBox = (input: string) =>
+  `${input}.parentElement.querySelector('[data-slot=checkbox-box]')`;
+
+/** The toggle's icons that show, such as `sun`. */
+const shownIcons = ({ evaluate }: Browser) =>
+  evaluate<string[]>(
+    `[...document.querySelectorAll('header button [data-icon]')]
+      .filter((icon) => getComputedStyle(icon).display !== 'none')
+      .map((icon) => icon.dataset.icon)`,
+  );
+
+const isDark = ({ evaluate }: Browser) =>
+  evaluate<boolean>(`document.documentElement.classList.contains('dark')`);
+
+/** Only the icon matching the page shows at rest, whatever put `.dark` there. */
+async function checkRestingIcon(browser: Browser) {
+  const toggleDark = () => browser.evaluate(`document.documentElement.classList.toggle('dark')`);
+  assert.deepEqual(await shownIcons(browser), ['sun'], 'icon without .dark');
+  await toggleDark();
+  assert.deepEqual(await shownIcons(browser), ['moon'], 'icon with .dark');
+  await toggleDark();
+}
+
+/** The word under the toggle neither moves the header nor leaves a narrow window. */
+async function checkModeWord(browser: Browser, url: string) {
+  const { axe, describe, evaluate, open, press } = browser;
+  await evaluate('localStorage.clear()');
+  await open(url, 320, { 'prefers-color-scheme': 'light' });
+  const height = () => evaluate<number>(`document.querySelector('header').offsetHeight`);
+  const before = await height();
+  await evaluate(`document.querySelector('header button').focus()`);
+  // Dark, light, system: each word in turn.
+  for (const mode of ['Dark', 'Light', 'System']) {
+    await press('Enter');
+    assert.equal(await describe(), `button "Color mode: ${mode}"`);
+    const word = await evaluate<{ text: string; left: number; right: number }>(
+      `(({ textContent }, { left, right }) => ({ text: textContent, left, right }))(
+        document.querySelector('header button span'),
+        document.querySelector('header button span').getBoundingClientRect())`,
+    );
+    assert.equal(word.text, mode);
+    const clicks = `getComputedStyle(document.querySelector('header button span')).pointerEvents`;
+    assert.equal(await evaluate(clicks), 'none', `"${mode}" takes no clicks`);
+    assert.ok(word.left >= 0 && word.right <= 320, `"${mode}" is inside a 320px window`);
+    assert.equal(await height(), before, `header height with "${mode}" showing`);
+    await axe(`mode word ${mode}`);
+  }
+  await until('the word to go', async () => (await shownIcons(browser)).join() === 'sun');
+}
+
 /** Tabs through the page, failing on a control without a visible 2px ring. */
 async function tabStops({ describe, evaluate, press }: Browser) {
   const stops: string[] = [];
@@ -230,7 +289,10 @@ async function tabStops({ describe, evaluate, press }: Browser) {
     const stop = await describe();
     const ring = await evaluate<string>(
       `(({ outlineStyle, outlineWidth, outlineOffset }) =>
-        [outlineStyle, outlineWidth, outlineOffset].join(' '))(getComputedStyle(document.activeElement))`,
+        [outlineStyle, outlineWidth, outlineOffset].join(' '))(getComputedStyle(
+          document.activeElement.type === 'checkbox'
+            ? ${checkboxBox('document.activeElement')}
+            : document.activeElement))`,
     );
     assert.equal(ring, 'solid 2px 2px', `focus ring on ${stop}`);
     stops.push(stop);
@@ -247,33 +309,103 @@ const STOPS = [
   'textbox "Notes"',
   'checkbox "Done" checked=false',
   'checkbox "Some" checked=mixed',
+  'checkbox "Paid" checked=true',
+  'checkbox "Agree" checked=false',
   'switch "Live" checked=false',
   'switch "Alerts" checked=true',
   'button "Open details"',
   'button "Save"',
   'button "Saving" disabled=true',
-  'region "Routes"',
 ];
 
+/** Every checkbox, with the size of its box and the mark that shows in it. */
+const checkboxes = ({ evaluate }: Browser) =>
+  evaluate<string[]>(
+    `[...document.querySelectorAll('input[type=checkbox]')].map((input) => {
+      const box = ${checkboxBox('input')};
+      const marks = [...box.querySelectorAll('path')]
+        .filter((path) => {
+          const { display, stroke } = getComputedStyle(path);
+          return display !== 'none' && stroke !== getComputedStyle(box).backgroundColor;
+        })
+        .map((path) => path.dataset.mark);
+      return [input.id, box.offsetWidth + 'x' + box.offsetHeight, ...marks].join(' ');
+    })`,
+  );
+
+const CHECKBOXES = [
+  'done 20x20',
+  'some 20x20 dash',
+  'paid 20x20 tick',
+  'agree 20x20',
+  'closed 20x20 tick',
+];
+
+/** Fails unless each box has a border that shows, and the invalid one's differs. */
+async function checkBorders({ evaluate }: Browser) {
+  const [page, ...borders] = await evaluate<string[]>(
+    `[getComputedStyle(document.body).backgroundColor,
+      ...[...document.querySelectorAll('[data-slot=checkbox-box]')].map((box) => {
+        const { borderTopStyle, borderTopWidth, borderTopColor } = getComputedStyle(box);
+        return [borderTopStyle, borderTopWidth, borderTopColor].join(' ');
+      })]`,
+  );
+  assert.equal(borders.length, CHECKBOXES.length, 'number of boxes');
+  for (const border of borders) {
+    assert.match(border, /^solid 1px /, 'border of a checkbox');
+    assert.notEqual(border, `solid 1px ${page}`, 'border of a checkbox against the page');
+  }
+  const [done, , , agree] = borders;
+  assert.notEqual(agree, done, 'border of an invalid checkbox');
+}
+
+/** Waits for the table's box to be a Tab stop, or to stop being one. */
+const tableIsStop = ({ evaluate }: Browser, stop: boolean) =>
+  until(`the table ${stop ? 'to be' : 'not to be'} a Tab stop`, () =>
+    evaluate<boolean>(
+      `document.querySelector('[role=region]').hasAttribute('tabindex') === ${stop}`,
+    ),
+  );
+
 async function checkKeyboard(browser: Browser, url: string) {
-  const { axe, describe, evaluate, open, press } = browser;
+  const { axe, click, describe, evaluate, open, press } = browser;
   const focus = (expression: string) => evaluate(`${expression}.focus()`);
 
-  await open(url, 1000);
+  // The system's look decides the toggle's order, so it can't be left to the machine's.
+  await open(url, 1000, { 'prefers-color-scheme': 'light' });
+  await tableIsStop(browser, false);
   assert.deepEqual(await tabStops(browser), STOPS, 'Tab order, names and states');
+  assert.deepEqual(await checkboxes(browser), CHECKBOXES, 'boxes and marks');
+  await checkBorders(browser);
+  assert.equal(await describe(`document.querySelector('[role=region]')`), 'region "Routes"');
 
   await focus(`document.getElementById('done')`);
   await press(' ');
   assert.equal(await describe(), 'checkbox "Done" checked=true');
+  // Two opposite corners: the whole 44px square takes the press, not just the box in it.
+  const square = await evaluate<{ x: number; y: number; width: number; height: number }>(
+    `document.getElementById('done').parentElement.getBoundingClientRect().toJSON()`,
+  );
+  assert.deepEqual([square.width, square.height], [44, 44], 'size of the checkbox square');
+  await click(square.x + 2, square.y + 2);
+  assert.equal(await describe(), 'checkbox "Done" checked=false', 'a press at the top left');
+  await click(square.x + 42, square.y + 42);
+  assert.equal(await describe(), 'checkbox "Done" checked=true', 'a press at the bottom right');
   await focus(`document.getElementById('live')`);
   await press(' ');
   assert.equal(await describe(), 'switch "Live" checked=true');
+  await checkRestingIcon(browser);
   await focus(`document.querySelector('header button')`);
   await press('Enter');
+  assert.equal(await describe(), 'button "Color mode: Dark"');
+  assert.deepEqual([await isDark(browser), await shownIcons(browser)], [true, ['moon']]);
+  await press('Enter');
   assert.equal(await describe(), 'button "Color mode: Light"');
+  assert.deepEqual([await isDark(browser), await shownIcons(browser)], [false, ['sun']]);
 
   await focus(button('Save'));
   await press('Enter');
+  assert.equal(await isDark(browser), false);
   assert.equal(
     await describe(`document.querySelector('[required]')`),
     'textbox "Name" (First and last Enter a name) required=true',
@@ -298,13 +430,30 @@ async function checkKeyboard(browser: Browser, url: string) {
   await axe('dark, with errors');
 }
 
-async function checkNarrow({ axe, describe, evaluate, open, press }: Browser, url: string) {
+async function checkNarrow(browser: Browser, url: string) {
+  const { axe, describe, evaluate, open, press } = browser;
   await open(url, 375);
-  await evaluate(`document.querySelector('[role=region]').focus()`);
+  await evaluate(`${button('Saving')}.focus()`);
+  await press('Tab');
+  assert.equal(await describe(), 'region "Routes"', 'a table that scrolls is a Tab stop');
+  // Chrome can focus any box that scrolls; other browsers need the attribute.
+  await tableIsStop(browser, true);
   await press('ArrowRight');
   await until('the table to scroll', () =>
     evaluate<boolean>(`document.querySelector('[role=region]').scrollLeft > 0`),
   );
+
+  // The same page gets wider and narrower, as when a phone turns.
+  const resize = (width: string) =>
+    evaluate(`document.querySelector('main').style.width = '${width}',
+      new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))`);
+  await resize('1000px');
+  await tableIsStop(browser, true);
+  assert.equal(await describe(), 'region "Routes"', 'a focused table keeps focus when it fits');
+  await evaluate('document.activeElement.blur()');
+  await tableIsStop(browser, false);
+  await resize('');
+  await tableIsStop(browser, true);
 
   await evaluate(`${button('Open details')}.focus()`);
   await press('Enter');
@@ -341,11 +490,13 @@ async function checkNarrow({ axe, describe, evaluate, open, press }: Browser, ur
 
 async function checkForcedColors(browser: Browser, url: string) {
   await browser.open(url, 1000);
+  await tableIsStop(browser, false);
   assert.ok(await browser.evaluate(`matchMedia('(forced-colors: active)').matches`));
   assert.deepEqual(await tabStops(browser), STOPS, 'Tab order in forced colors');
+  assert.deepEqual(await checkboxes(browser), CHECKBOXES, 'boxes and marks in forced colors');
   // Fills are dropped here, so an outline has to carry each of these.
   const lost = await browser.evaluate<string[]>(
-    `[...document.querySelectorAll('[data-shape], [role=switch], [role=switch] > span, [role=checkbox]')]
+    `[...document.querySelectorAll('[data-shape], [role=switch], [role=switch] > span, [data-slot=checkbox-box]')]
       .filter((el) => {
         const style = getComputedStyle(el);
         const behind = getComputedStyle(document.body).backgroundColor;
@@ -359,6 +510,12 @@ async function checkForcedColors(browser: Browser, url: string) {
       .map((el) => el.outerHTML)`,
   );
   assert.deepEqual(lost, [], 'outlines in forced colors');
+  const icon = await browser.evaluate<boolean>(
+    `[...document.querySelectorAll('header button svg')]
+      .filter((svg) => getComputedStyle(svg).display !== 'none')
+      .every((svg) => getComputedStyle(svg).stroke !== getComputedStyle(document.body).backgroundColor)`,
+  );
+  assert.ok(icon, 'the toggle icon shows in forced colors');
 }
 
 const server = await createServer({
@@ -372,7 +529,7 @@ try {
   const url = `${server.resolvedUrls?.local[0]}browser-check.html`;
   // One browser at a time: forced colors can only be turned on at launch.
   for (const [flags, checks] of [
-    [[], [checkKeyboard, checkNarrow]],
+    [[], [checkKeyboard, checkNarrow, checkModeWord]],
     [['--force-high-contrast'], [checkForcedColors]],
   ] as const) {
     const browser = await openBrowser(browserPath, [...flags]);

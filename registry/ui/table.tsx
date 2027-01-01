@@ -1,3 +1,8 @@
+'use client';
+
+import { type ComponentProps, useEffect, useRef, useState } from 'react';
+import { cn } from '@/lib/utils';
+
 // Adapted from shadcn/ui (https://github.com/shadcn-ui/ui), MIT License:
 //
 // Copyright (c) 2023 shadcn
@@ -20,17 +25,43 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 
-import type { ComponentProps } from 'react';
-import { cn } from '@/lib/utils';
-
-/** `label` names the scrolling box, which keyboard users can focus to scroll. */
+/**
+ * `label` names the scrolling box. The box is a Tab stop, so keyboard users can
+ * scroll it, until it's measured and the whole table fits. It's measured again
+ * when the box or the table changes size, not when a cell overflows without that.
+ */
 function Table({ className, label, ...props }: ComponentProps<'table'> & { label: string }) {
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [fits, setFits] = useState(false);
+
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!box || typeof ResizeObserver === 'undefined') return;
+    const measure = () => {
+      // Losing its Tab stop would drop the focus: wait for the blur.
+      if (box === (box.getRootNode() as Document | ShadowRoot).activeElement) return;
+      setFits(
+        box.clientWidth > 0 && // Nothing can be measured while it's hidden.
+          box.scrollWidth <= box.clientWidth &&
+          box.scrollHeight <= box.clientHeight,
+      );
+    };
+    const observer = new ResizeObserver(measure);
+    for (const element of [box, ...box.children]) observer.observe(element);
+    box.addEventListener('blur', measure);
+    return () => {
+      observer.disconnect();
+      box.removeEventListener('blur', measure);
+    };
+  }, []);
+
   return (
     <div
+      ref={boxRef}
       data-slot="table-container"
       role="region"
       aria-label={label}
-      tabIndex={0}
+      tabIndex={fits ? undefined : 0}
       className="relative w-full overflow-x-auto"
     >
       <table

@@ -1,4 +1,5 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
+import { renderToString } from 'react-dom/server';
 import { Card } from '@/components/ui/card';
 import { LevelMark } from '@/components/ui/level-mark';
 import { StatusMessage } from '@/components/ui/status-message';
@@ -39,6 +40,118 @@ it('table scrolls inside its own focusable, named box', () => {
   expect(box.className).toContain('overflow-x-auto');
   expect(box.getAttribute('tabindex')).toBe('0');
   expect(box.firstElementChild?.tagName).toBe('TABLE');
+});
+
+it('table is a Tab stop in the server HTML', () => {
+  const html = renderToString(table);
+  expect(html).toMatch(/<div[^>]* role="region"[^>]* tabindex="0"/i);
+});
+
+describe('the Tab stop of a table', () => {
+  const observed = new Set<Element>();
+  let onResize: () => void = () => {};
+
+  beforeEach(() => {
+    observed.clear();
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(callback: () => void) {
+          onResize = callback;
+        }
+        observe(element: Element) {
+          observed.add(element);
+        }
+        disconnect() {
+          observed.clear();
+        }
+      },
+    );
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  /** jsdom has no layout, so give the box a size and its content another. */
+  function resize(
+    box: HTMLElement,
+    [width, height]: number[],
+    [contentWidth, contentHeight]: number[],
+  ) {
+    const sizes = {
+      clientWidth: width,
+      clientHeight: height,
+      scrollWidth: contentWidth,
+      scrollHeight: contentHeight,
+    };
+    for (const [name, value] of Object.entries(sizes)) {
+      Object.defineProperty(box, name, { configurable: true, value });
+    }
+    act(onResize);
+  }
+
+  function renderBox() {
+    const view = render(table);
+    return { ...view, box: screen.getByRole('region', { name: 'Recent rides' }) };
+  }
+
+  it('goes when the table fits and returns when it does not', () => {
+    const { box } = renderBox();
+    expect(box.getAttribute('tabindex')).toBe('0');
+    resize(box, [600, 200], [600, 200]);
+    expect(box.hasAttribute('tabindex')).toBe(false);
+    expect(screen.getByRole('region', { name: 'Recent rides' })).toBe(box);
+    resize(box, [300, 200], [480, 200]);
+    expect(box.getAttribute('tabindex')).toBe('0');
+  });
+
+  it('stays when the table only scrolls down', () => {
+    const { box } = renderBox();
+    resize(box, [600, 200], [600, 900]);
+    expect(box.getAttribute('tabindex')).toBe('0');
+  });
+
+  it('stays while the box is hidden', () => {
+    const { box } = renderBox();
+    resize(box, [0, 0], [0, 0]);
+    expect(box.getAttribute('tabindex')).toBe('0');
+  });
+
+  it('stays while the box has focus, and is decided again on blur', () => {
+    const { box } = renderBox();
+    act(() => box.focus());
+    resize(box, [600, 200], [600, 200]);
+    expect(box.getAttribute('tabindex')).toBe('0');
+    expect(document.activeElement).toBe(box);
+    act(() => box.blur());
+    expect(box.hasAttribute('tabindex')).toBe(false);
+  });
+
+  it('stays while the box has focus inside a shadow root', () => {
+    const host = document.body.appendChild(document.createElement('div'));
+    const container = host
+      .attachShadow({ mode: 'open' })
+      .appendChild(document.createElement('div'));
+    render(table, { container });
+    const box = container.firstElementChild as HTMLElement;
+    act(() => box.focus());
+    resize(box, [600, 200], [600, 200]);
+    expect(box.getAttribute('tabindex')).toBe('0');
+    host.remove();
+  });
+
+  it('watches the box and the table until it unmounts', () => {
+    const { box, unmount } = renderBox();
+    expect([...observed]).toEqual([box, box.firstElementChild]);
+    unmount();
+    expect(observed.size).toBe(0);
+  });
+
+  it('stays without ResizeObserver', () => {
+    vi.stubGlobal('ResizeObserver', undefined);
+    const { box } = renderBox();
+    act(() => box.focus());
+    act(() => box.blur());
+    expect(box.getAttribute('tabindex')).toBe('0');
+  });
 });
 
 it('table headers are column headers and numbers align right', () => {
