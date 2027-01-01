@@ -110,6 +110,8 @@ markers; write the text in the case you mean rather than transforming it.
   `prefers-reduced-motion: reduce`, durations drop to near zero.
 - A sheet slides up as its overlay fades in, and closes at once. With reduced
   motion it appears in place.
+- From outside, only a press on its overlay closes a sheet. A press on anything
+  else, such as a toast, leaves it open.
 
 ## Theme file
 
