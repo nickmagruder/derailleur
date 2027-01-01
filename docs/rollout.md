@@ -1,6 +1,6 @@
 # Rollout: build derailleur and restyle the three apps together
 
-Status: started 2026-12-29. derailleur `v0.1.8` is the current release.
+Status: started 2026-12-29. derailleur `v0.3.0` is the current release.
 ESRI Exporter is still on `v0.1.1`.
 Tracked in [#13](https://github.com/nickmagruder/derailleur/issues/13).
 
@@ -63,8 +63,8 @@ Repo: <https://github.com/nickmagruder/crashmap>.
 - Replaces the neutral theme and Geist fonts.
 - It uses `next-themes`, and its map picks the basemap from the theme. Give
   `ColorModeToggle` the `mode` and `onModeChange` from `next-themes`, as the
-  [README](../README.md#color-mode) shows; this needs the release after
-  `v0.1.8`.
+  [README](../README.md#color-mode) shows; this needs `v0.3.0`
+  or later.
 - Most severity dots on the map are below 3:1 contrast
   ([crashmap#227](https://github.com/nickmagruder/crashmap/issues/227)). Test
   level marks and chart colors against the real basemaps there.

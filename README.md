@@ -18,37 +18,37 @@ You need a React 19 and Tailwind v4 app with `components.json`
 dependency, the CLI can keep your app's own color tokens.
 
 ```bash
-npx shadcn@latest add nickmagruder/derailleur/theme#v0.1.8
+npx shadcn@latest add nickmagruder/derailleur/theme#v0.3.0
 ```
 
 This replaces your color, radius and type-size tokens, and installs both IBM
 Plex fonts.
 
-**2. Add what you need.** Always include the `#v0.1.8` tag.
+**2. Add what you need.** Always include the `#v0.3.0` tag.
 
 ```bash
-npx shadcn@latest add nickmagruder/derailleur/button#v0.1.8
+npx shadcn@latest add nickmagruder/derailleur/button#v0.3.0
 ```
 
-| Item                                       | What it is                                   |
-| ------------------------------------------ | -------------------------------------------- |
-| `button`                                   | Primary, ghost and destructive               |
-| `field`, `label`                           | Label, hint and error around a control       |
-| `input`, `textarea`, `native-select`       | Text controls                                |
-| `checkbox`, `switch`                       | Toggles; put a `label` beside each           |
-| `table`                                    | Scrolls in its own named box                 |
-| `card`, `tag`, `status-message`            | Surfaces and messages                        |
-| `level`, `level-mark`                      | Four ordered steps by shape, size and name   |
-| `app-header`, `filter-bar`, `detail-panel` | Layout blocks                                |
-| `color-mode-toggle`                        | Light, dark and system (icon after `v0.1.8`) |
-| `color-mode-script`                        | No-flash head script (after `v0.1.8`)        |
+| Item                                       | What it is                                 |
+| ------------------------------------------ | ------------------------------------------ |
+| `button`                                   | Primary, ghost and destructive             |
+| `field`, `label`                           | Label, hint and error around a control     |
+| `input`, `textarea`, `native-select`       | Text controls                              |
+| `checkbox`, `switch`                       | Toggles; put a `label` beside each         |
+| `table`                                    | Scrolls in its own named box               |
+| `card`, `tag`, `status-message`            | Surfaces and messages                      |
+| `level`, `level-mark`                      | Four ordered steps by shape, size and name |
+| `app-header`, `filter-bar`, `detail-panel` | Layout blocks                              |
+| `color-mode-toggle`                        | Light, dark and system, as one icon button |
+| `color-mode-script`                        | No-flash head script                       |
 
 **In a script or an agent's shell**, where nobody can answer the prompts, pass
 `-y`. To add an item again after it changed, pass `-y -o`. Without them the CLI
 can exit 0 and leave your files as they were.
 
 ```bash
-npx shadcn@latest add nickmagruder/derailleur/button#v0.1.8 -y -o
+npx shadcn@latest add nickmagruder/derailleur/button#v0.3.0 -y -o
 ```
 
 ### Installing into an existing app
@@ -75,7 +75,7 @@ The names match shadcn's, so the CLI asks before it overwrites a file you
 already have. See what would change first:
 
 ```bash
-npx shadcn@latest add nickmagruder/derailleur/button#v0.1.8 --diff
+npx shadcn@latest add nickmagruder/derailleur/button#v0.3.0 --diff
 ```
 
 `Button` has no `default`, `outline`, `secondary` or `link` variant and no
@@ -101,7 +101,7 @@ Don't use `disabled`: it drops keyboard focus. The button dims either way, but
 
 ### Toasts over an open sheet
 
-Below 768px `DetailPanel` is a sheet, and from the release after `v0.1.8` only a
+Below 768px `DetailPanel` is a sheet, and from `v0.3.0` only a
 press on its overlay closes it from outside, so touching a toast leaves it open.
 Your toasts also need `pointer-events: auto`. An open sheet turns pointer events
 off for the rest of the page, and without it the press goes through the toast,
@@ -123,8 +123,8 @@ has a theme provider (some `shadcn init` templates add one), pass it `mode` and
 leaves storage and the page to the provider. Without those props it would undo
 the provider's work.
 
-`mode`, `onModeChange` and the `color-mode-script` item come with the release
-after `v0.1.8`. At `v0.1.8` the toggle installs `lib/color-mode.ts` itself.
+`mode`, `onModeChange` and the `color-mode-script` item come with `v0.3.0`. At
+`v0.1.8` the toggle installs `lib/color-mode.ts` itself.
 
 With [next-themes](https://github.com/pacocoursey/next-themes), inside a
 `<ThemeProvider attribute="class">`:
@@ -220,6 +220,9 @@ testing any other ref, which must pin itself.
 
 ### 0.3.0 - 2026-12-31
 
+- Release everything since `v0.1.8` as `v0.3.0`: the install commands and the
+  same-repo dependencies in `registry.json` point at it. Versions 0.2.0 and
+  0.2.1 were not tagged.
 - `ColorModeToggle` is one 44px icon button. It shows a sun or moon to match the
   page, and for two seconds after a click, the chosen mode and its name. From
   system, the first click picks the look opposite to the system's.
