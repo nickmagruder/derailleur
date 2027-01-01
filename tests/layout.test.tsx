@@ -120,10 +120,8 @@ it('shows the chosen mode until two seconds after the last click', () => {
   fireEvent.click(button);
   expect([button.textContent, icons(button)]).toEqual(['Dark', ['moon']]);
   expect(button.querySelector('span')?.getAttribute('aria-hidden')).toBe('true');
-  expect([button.getAttribute('aria-label'), button.title]).toEqual([
-    'Color mode: Dark',
-    'Color mode: Dark',
-  ]);
+  // The accessible name comes from the hover text.
+  expect(screen.getByRole('button', { name: 'Color mode: Dark' }).title).toBe('Color mode: Dark');
   wait(1500);
   fireEvent.click(button);
   wait(1500);

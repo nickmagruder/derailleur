@@ -113,14 +113,12 @@ function ColorModeToggle({
 
   const current = (controlled ? given : mode) ?? 'system';
 
-  const label = `Color mode: ${names[current]}`;
-
   return (
     <Button
       variant="ghost"
       className={cn('relative size-11 px-0 [&_svg]:size-5', className)}
-      aria-label={label}
-      title={label}
+      // The name and the hover text. With aria-label too, some browsers give it twice.
+      title={`Color mode: ${names[current]}`}
       onClick={() => {
         const chosen = after(current);
         setClicks((count) => count + 1);

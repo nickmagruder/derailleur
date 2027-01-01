@@ -176,7 +176,15 @@ App header, filter bar and detail panel are blocks; the rest are components
 | Detail panel                                     | Right side on wide screens, sheet on narrow; keeps focus when the window crosses between them  |
 | Level mark                                       | Four ordered steps: ring, circle, square, diamond, growing in size, with a text name           |
 | Status message                                   | `role="status"`, or `alert` for errors; icon or mark plus words                                |
-| Color mode toggle                                | Light, dark and system; keeps the choice, or takes it from the app's theme provider            |
+| Color mode toggle                                | One 44px icon button; keeps the choice, or takes it from the app's theme provider              |
+
+The color mode toggle at rest shows a sun or a moon to match the page, picked by
+CSS from the `.dark` class. Each click shows the new mode's icon (sun, moon or
+monitor) with its name in small text below, which takes no clicks and doesn't
+move the header; two seconds after the last click the button rests again. The
+order is system, the opposite of the system's look, the same as it, system, so
+the first click always changes the page. Its accessible name and hover text give
+the chosen mode.
 
 Charts use shadcn's chart component with the tokens above.
 

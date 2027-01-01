@@ -233,6 +233,51 @@ const button = (text: string) =>
 const checkboxBox = (input: string) =>
   `${input}.parentElement.querySelector('[data-slot=checkbox-box]')`;
 
+/** The toggle's icons that show, such as `sun`. */
+const shownIcons = ({ evaluate }: Browser) =>
+  evaluate<string[]>(
+    `[...document.querySelectorAll('header button [data-icon]')]
+      .filter((icon) => getComputedStyle(icon).display !== 'none')
+      .map((icon) => icon.dataset.icon)`,
+  );
+
+const isDark = ({ evaluate }: Browser) =>
+  evaluate<boolean>(`document.documentElement.classList.contains('dark')`);
+
+/** Only the icon matching the page shows at rest, whatever put `.dark` there. */
+async function checkRestingIcon(browser: Browser) {
+  const toggleDark = () => browser.evaluate(`document.documentElement.classList.toggle('dark')`);
+  assert.deepEqual(await shownIcons(browser), ['sun'], 'icon without .dark');
+  await toggleDark();
+  assert.deepEqual(await shownIcons(browser), ['moon'], 'icon with .dark');
+  await toggleDark();
+}
+
+/** The word under the toggle neither moves the header nor leaves a narrow window. */
+async function checkModeWord(browser: Browser, url: string) {
+  const { axe, describe, evaluate, open, press } = browser;
+  await evaluate('localStorage.clear()');
+  await open(url, 320, { 'prefers-color-scheme': 'light' });
+  const height = () => evaluate<number>(`document.querySelector('header').offsetHeight`);
+  const before = await height();
+  await evaluate(`document.querySelector('header button').focus()`);
+  // Dark, light, system: each word in turn.
+  for (const mode of ['Dark', 'Light', 'System']) {
+    await press('Enter');
+    assert.equal(await describe(), `button "Color mode: ${mode}"`);
+    const word = await evaluate<{ text: string; left: number; right: number }>(
+      `(({ textContent }, { left, right }) => ({ text: textContent, left, right }))(
+        document.querySelector('header button span'),
+        document.querySelector('header button span').getBoundingClientRect())`,
+    );
+    assert.equal(word.text, mode);
+    assert.ok(word.left >= 0 && word.right <= 320, `"${mode}" is inside a 320px window`);
+    assert.equal(await height(), before, `header height with "${mode}" showing`);
+    await axe(`mode word ${mode}`);
+  }
+  await until('the word to go', async () => (await shownIcons(browser)).join() === 'sun');
+}
+
 /** Tabs through the page, failing on a control without a visible 2px ring. */
 async function tabStops({ describe, evaluate, press }: Browser) {
   const stops: string[] = [];
@@ -324,7 +369,8 @@ async function checkKeyboard(browser: Browser, url: string) {
   const { axe, click, describe, evaluate, open, press } = browser;
   const focus = (expression: string) => evaluate(`${expression}.focus()`);
 
-  await open(url, 1000);
+  // The system's look decides the toggle's order, so it can't be left to the machine's.
+  await open(url, 1000, { 'prefers-color-scheme': 'light' });
   await tableIsStop(browser, false);
   assert.deepEqual(await tabStops(browser), STOPS, 'Tab order, names and states');
   assert.deepEqual(await checkboxes(browser), CHECKBOXES, 'boxes and marks');
@@ -346,12 +392,18 @@ async function checkKeyboard(browser: Browser, url: string) {
   await focus(`document.getElementById('live')`);
   await press(' ');
   assert.equal(await describe(), 'switch "Live" checked=true');
+  await checkRestingIcon(browser);
   await focus(`document.querySelector('header button')`);
   await press('Enter');
+  assert.equal(await describe(), 'button "Color mode: Dark"');
+  assert.deepEqual([await isDark(browser), await shownIcons(browser)], [true, ['moon']]);
+  await press('Enter');
   assert.equal(await describe(), 'button "Color mode: Light"');
+  assert.deepEqual([await isDark(browser), await shownIcons(browser)], [false, ['sun']]);
 
   await focus(button('Save'));
   await press('Enter');
+  assert.equal(await isDark(browser), false);
   assert.equal(
     await describe(`document.querySelector('[required]')`),
     'textbox "Name" (First and last Enter a name) required=true',
@@ -469,7 +521,7 @@ try {
   const url = `${server.resolvedUrls?.local[0]}browser-check.html`;
   // One browser at a time: forced colors can only be turned on at launch.
   for (const [flags, checks] of [
-    [[], [checkKeyboard, checkNarrow]],
+    [[], [checkKeyboard, checkNarrow, checkModeWord]],
     [['--force-high-contrast'], [checkForcedColors]],
   ] as const) {
     const browser = await openBrowser(browserPath, [...flags]);
