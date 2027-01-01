@@ -4,7 +4,7 @@ A design language and component registry: quiet, dense and led by type, with
 light and dark color modes. Built for React 19 and Tailwind v4, and delivered
 as a [shadcn registry](https://ui.shadcn.com/docs/registry).
 
-**Version:** 0.2.0
+**Version:** 0.2.1
 
 The [design spec](docs/design-spec.md) has the colors, type, spacing and
 component rules.
@@ -98,6 +98,15 @@ Don't use `disabled`: it drops keyboard focus. The button dims either way, but
   {pending ? 'Saving…' : 'Save'}
 </Button>
 ```
+
+### Toasts over an open sheet
+
+Below 768px `DetailPanel` is a sheet, and from the release after `v0.1.8` only a
+press on its overlay closes it from outside, so touching a toast leaves it open.
+Your toasts also need `pointer-events: auto`. An open sheet turns pointer events
+off for the rest of the page, and without it the press goes through the toast,
+and on the overlay that closes the sheet. Keyboard focus stays in the sheet, so
+anything a toast offers must also be available another way.
 
 ## Color mode
 
@@ -208,6 +217,11 @@ to depend on each other; run it before tagging a release, and before smoke
 testing any other ref, which must pin itself.
 
 ## Changelog
+
+### 0.2.1 - 2026-12-31
+
+- `DetailPanel`: touching a toast no longer closes the sheet. Only a press on
+  its overlay does.
 
 ### 0.2.0 - 2026-12-31
 
