@@ -345,10 +345,17 @@
       ]
     },
     {
+      "name": "color-mode-script",
+      "type": "registry:lib",
+      "title": "Color mode script",
+      "description": "Sets the stored color mode before the page paints.",
+      "files": [{ "path": "registry/lib/color-mode.ts", "type": "registry:lib" }]
+    },
+    {
       "name": "color-mode-toggle",
       "type": "registry:ui",
       "title": "Color mode toggle",
-      "description": "Light, dark and system, with a no-flash head script.",
+      "description": "Light, dark and system.",
       "registryDependencies": [
         "nickmagruder/derailleur/theme#v0.1.8",
         "nickmagruder/derailleur/button#v0.1.8"
@@ -357,10 +364,6 @@
         {
           "path": "registry/ui/color-mode-toggle.tsx",
           "type": "registry:ui"
-        },
-        {
-          "path": "registry/lib/color-mode.ts",
-          "type": "registry:lib"
         }
       ]
     },
