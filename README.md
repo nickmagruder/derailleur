@@ -30,18 +30,18 @@ Plex fonts.
 npx shadcn@latest add nickmagruder/derailleur/button#v0.1.8
 ```
 
-| Item                                       | What it is                                 |
-| ------------------------------------------ | ------------------------------------------ |
-| `button`                                   | Primary, ghost and destructive             |
-| `field`, `label`                           | Label, hint and error around a control     |
-| `input`, `textarea`, `native-select`       | Text controls                              |
-| `checkbox`, `switch`                       | Toggles; put a `label` beside each         |
-| `table`                                    | Scrolls in its own named box               |
-| `card`, `tag`, `status-message`            | Surfaces and messages                      |
-| `level`, `level-mark`                      | Four ordered steps by shape, size and name |
-| `app-header`, `filter-bar`, `detail-panel` | Layout blocks                              |
-| `color-mode-toggle`                        | Light, dark and system, as one icon button |
-| `color-mode-script`                        | No-flash head script (after `v0.1.8`)      |
+| Item                                       | What it is                                   |
+| ------------------------------------------ | -------------------------------------------- |
+| `button`                                   | Primary, ghost and destructive               |
+| `field`, `label`                           | Label, hint and error around a control       |
+| `input`, `textarea`, `native-select`       | Text controls                                |
+| `checkbox`, `switch`                       | Toggles; put a `label` beside each           |
+| `table`                                    | Scrolls in its own named box                 |
+| `card`, `tag`, `status-message`            | Surfaces and messages                        |
+| `level`, `level-mark`                      | Four ordered steps by shape, size and name   |
+| `app-header`, `filter-bar`, `detail-panel` | Layout blocks                                |
+| `color-mode-toggle`                        | Light, dark and system (icon after `v0.1.8`) |
+| `color-mode-script`                        | No-flash head script (after `v0.1.8`)        |
 
 **In a script or an agent's shell**, where nobody can answer the prompts, pass
 `-y`. To add an item again after it changed, pass `-y -o`. Without them the CLI
@@ -98,6 +98,15 @@ Don't use `disabled`: it drops keyboard focus. The button dims either way, but
   {pending ? 'Saving…' : 'Save'}
 </Button>
 ```
+
+### Toasts over an open sheet
+
+Below 768px `DetailPanel` is a sheet, and from the release after `v0.1.8` only a
+press on its overlay closes it from outside, so touching a toast leaves it open.
+Your toasts also need `pointer-events: auto`. An open sheet turns pointer events
+off for the rest of the page, and without it the press goes through the toast,
+and on the overlay that closes the sheet. Keyboard focus stays in the sheet, so
+anything a toast offers must also be available another way.
 
 ## Color mode
 
@@ -214,6 +223,11 @@ testing any other ref, which must pin itself.
 - `ColorModeToggle` is one 44px icon button. It shows a sun or moon to match the
   page, and for two seconds after a click, the chosen mode and its name. From
   system, the first click picks the look opposite to the system's.
+
+### 0.2.1 - 2026-12-31
+
+- `DetailPanel`: touching a toast no longer closes the sheet. Only a press on
+  its overlay does.
 
 ### 0.2.0 - 2026-12-31
 

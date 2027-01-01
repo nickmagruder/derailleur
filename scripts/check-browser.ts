@@ -271,6 +271,8 @@ async function checkModeWord(browser: Browser, url: string) {
         document.querySelector('header button span').getBoundingClientRect())`,
     );
     assert.equal(word.text, mode);
+    const clicks = `getComputedStyle(document.querySelector('header button span')).pointerEvents`;
+    assert.equal(await evaluate(clicks), 'none', `"${mode}" takes no clicks`);
     assert.ok(word.left >= 0 && word.right <= 320, `"${mode}" is inside a 320px window`);
     assert.equal(await height(), before, `header height with "${mode}" showing`);
     await axe(`mode word ${mode}`);
@@ -508,6 +510,12 @@ async function checkForcedColors(browser: Browser, url: string) {
       .map((el) => el.outerHTML)`,
   );
   assert.deepEqual(lost, [], 'outlines in forced colors');
+  const icon = await browser.evaluate<boolean>(
+    `[...document.querySelectorAll('header button svg')]
+      .filter((svg) => getComputedStyle(svg).display !== 'none')
+      .every((svg) => getComputedStyle(svg).stroke !== getComputedStyle(document.body).backgroundColor)`,
+  );
+  assert.ok(icon, 'the toggle icon shows in forced colors');
 }
 
 const server = await createServer({

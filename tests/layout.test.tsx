@@ -128,6 +128,8 @@ it('shows the chosen mode until two seconds after the last click', () => {
   wait(1500);
   fireEvent.click(button);
   wait(1500);
+  // 3000ms: past the first click's two seconds.
+  expect(button.textContent).toBe('Light');
   fireEvent.click(button);
   expect([button.textContent, icons(button)]).toEqual(['System', ['monitor']]);
   wait(1999);
@@ -336,6 +338,30 @@ it('blocks have no axe violations', async () => {
     </>,
   );
   expect(await violations(container)).toEqual([]);
+});
+
+it('the sheet closes on a press on its overlay, not on a toast', async () => {
+  // Radix starts listening a tick after the sheet opens, and acts on the click.
+  const tick = () => act(() => new Promise((resolve) => setTimeout(resolve, 10)));
+  const press = async (element: Element) => {
+    fireEvent.pointerDown(element);
+    fireEvent.click(element);
+    await tick();
+  };
+  const toast = document.body.appendChild(document.createElement('button'));
+  const onClose = vi.fn();
+  render(
+    <DetailPanel label="Ride details" open onClose={onClose}>
+      Lake loop
+    </DetailPanel>,
+  );
+  await tick();
+
+  await press(toast);
+  expect(onClose).not.toHaveBeenCalled();
+  await press(document.querySelector('[data-slot="detail-panel-overlay"]')!);
+  expect(onClose).toHaveBeenCalledTimes(1);
+  toast.remove();
 });
 
 it.each([
