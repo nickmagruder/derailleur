@@ -4,7 +4,7 @@ A design language and component registry: quiet, dense and led by type, with
 light and dark color modes. Built for React 19 and Tailwind v4, and delivered
 as a [shadcn registry](https://ui.shadcn.com/docs/registry).
 
-**Version:** 0.2.1
+**Version:** 0.3.0
 
 The [design spec](docs/design-spec.md) has the colors, type, spacing and
 component rules.
@@ -30,18 +30,18 @@ Plex fonts.
 npx shadcn@latest add nickmagruder/derailleur/button#v0.1.8
 ```
 
-| Item                                       | What it is                                 |
-| ------------------------------------------ | ------------------------------------------ |
-| `button`                                   | Primary, ghost and destructive             |
-| `field`, `label`                           | Label, hint and error around a control     |
-| `input`, `textarea`, `native-select`       | Text controls                              |
-| `checkbox`, `switch`                       | Toggles; put a `label` beside each         |
-| `table`                                    | Scrolls in its own named box               |
-| `card`, `tag`, `status-message`            | Surfaces and messages                      |
-| `level`, `level-mark`                      | Four ordered steps by shape, size and name |
-| `app-header`, `filter-bar`, `detail-panel` | Layout blocks                              |
-| `color-mode-toggle`                        | Light, dark and system                     |
-| `color-mode-script`                        | No-flash head script (after `v0.1.8`)      |
+| Item                                       | What it is                                   |
+| ------------------------------------------ | -------------------------------------------- |
+| `button`                                   | Primary, ghost and destructive               |
+| `field`, `label`                           | Label, hint and error around a control       |
+| `input`, `textarea`, `native-select`       | Text controls                                |
+| `checkbox`, `switch`                       | Toggles; put a `label` beside each           |
+| `table`                                    | Scrolls in its own named box                 |
+| `card`, `tag`, `status-message`            | Surfaces and messages                        |
+| `level`, `level-mark`                      | Four ordered steps by shape, size and name   |
+| `app-header`, `filter-bar`, `detail-panel` | Layout blocks                                |
+| `color-mode-toggle`                        | Light, dark and system (icon after `v0.1.8`) |
+| `color-mode-script`                        | No-flash head script (after `v0.1.8`)        |
 
 **In a script or an agent's shell**, where nobody can answer the prompts, pass
 `-y`. To add an item again after it changed, pass `-y -o`. Without them the CLI
@@ -217,6 +217,12 @@ to depend on each other; run it before tagging a release, and before smoke
 testing any other ref, which must pin itself.
 
 ## Changelog
+
+### 0.3.0 - 2026-12-31
+
+- `ColorModeToggle` is one 44px icon button. It shows a sun or moon to match the
+  page, and for two seconds after a click, the chosen mode and its name. From
+  system, the first click picks the look opposite to the system's.
 
 ### 0.2.1 - 2026-12-31
 

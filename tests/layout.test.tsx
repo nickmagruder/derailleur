@@ -1,5 +1,6 @@
 import { StrictMode, useState } from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
+import { renderToString } from 'react-dom/server';
 import { AppHeader } from '@/components/ui/app-header';
 import { ColorModeToggle } from '@/components/ui/color-mode-toggle';
 import { DetailPanel } from '@/components/ui/detail-panel';
@@ -49,6 +50,7 @@ const isDark = () => document.documentElement.classList.contains('dark');
 afterEach(() => {
   window.matchMedia = realMatchMedia;
   vi.restoreAllMocks();
+  vi.useRealTimers();
   localStorage.clear();
   document.documentElement.classList.remove('dark');
 });
@@ -78,23 +80,74 @@ it('toggle follows the system when nothing is stored', () => {
   expect(screen.getByRole('button', { name: 'Color mode: System' })).toBeTruthy();
 });
 
-it('toggle cycles light, dark, system and remembers the choice', () => {
-  render(<ColorModeToggle storageKey="mode" />);
+const icons = (root: ParentNode) =>
+  [...root.querySelectorAll('[data-icon]')].map((icon) => icon.getAttribute('data-icon'));
+
+it.each([
+  ['light', [], ['Dark', 'Light', 'System'], [true, false, false]],
+  ['dark', [DARK], ['Light', 'Dark', 'System'], [false, true, true]],
+] as const)(
+  'toggle cycle under a %s system starts by changing the page',
+  (_, queries, words, dark) => {
+    matching(...queries);
+    render(<ColorModeToggle storageKey="mode" />);
+    const button = screen.getByRole('button');
+    const seen = words.map(() => {
+      fireEvent.click(button);
+      return [button.textContent, isDark(), localStorage.getItem('mode')];
+    });
+    expect(seen).toEqual(
+      words.map((word, i) => [word, dark[i], word === 'System' ? null : word.toLowerCase()]),
+    );
+  },
+);
+
+it('both resting icons are in the server HTML, for CSS to pick between', () => {
+  const page = document.createElement('div');
+  page.innerHTML = renderToString(<ColorModeToggle />);
+  expect(icons(page)).toEqual(['sun', 'moon']);
+  expect(page.querySelector('[data-icon=sun]')?.getAttribute('class')).toContain('dark:hidden');
+  expect(page.querySelector('[data-icon=moon]')?.getAttribute('class')).toContain('dark:block');
+  expect(page.textContent).toBe('');
+});
+
+it('shows the chosen mode until two seconds after the last click', () => {
+  vi.useFakeTimers();
+  render(<ColorModeToggle />);
   const button = screen.getByRole('button');
+  const wait = (ms: number) =>
+    act(() => {
+      vi.advanceTimersByTime(ms);
+    });
+
   fireEvent.click(button);
-  expect([button.textContent, isDark(), localStorage.getItem('mode')]).toEqual([
-    'Light',
-    false,
-    'light',
-  ]);
+  expect([button.textContent, icons(button)]).toEqual(['Dark', ['moon']]);
+  expect(button.querySelector('span')?.getAttribute('aria-hidden')).toBe('true');
+  // The accessible name comes from the hover text.
+  expect(screen.getByRole('button', { name: 'Color mode: Dark' }).title).toBe('Color mode: Dark');
+  wait(1500);
   fireEvent.click(button);
-  expect([button.textContent, isDark(), localStorage.getItem('mode')]).toEqual([
-    'Dark',
-    true,
-    'dark',
-  ]);
+  wait(1500);
+  // 3000ms: past the first click's two seconds.
+  expect(button.textContent).toBe('Light');
   fireEvent.click(button);
-  expect([button.textContent, localStorage.getItem('mode')]).toEqual(['System', null]);
+  expect([button.textContent, icons(button)]).toEqual(['System', ['monitor']]);
+  wait(1999);
+  expect(button.textContent).toBe('System');
+  wait(1);
+  expect([button.textContent, icons(button)]).toEqual(['', ['sun', 'moon']]);
+});
+
+it('toggle clears its timer on unmount', () => {
+  vi.useFakeTimers();
+  const { unmount } = render(<ColorModeToggle />);
+  const cleared = vi.spyOn(globalThis, 'clearTimeout');
+  const started = vi.spyOn(globalThis, 'setTimeout');
+  fireEvent.click(screen.getByRole('button'));
+  const timer = started.mock.results[started.mock.calls.findIndex(([, ms]) => ms === 2000)];
+  expect(cleared).not.toHaveBeenCalledWith(timer.value);
+  unmount();
+  expect(cleared).toHaveBeenCalledWith(timer.value);
 });
 
 it('toggle survives blocked storage', () => {
@@ -106,7 +159,6 @@ it('toggle survives blocked storage', () => {
   vi.spyOn(Storage.prototype, 'removeItem').mockImplementation(blocked);
   render(<ColorModeToggle />);
   const button = screen.getByRole('button');
-  fireEvent.click(button);
   fireEvent.click(button);
   expect(isDark()).toBe(true);
 });
@@ -313,10 +365,14 @@ it('the sheet closes on a press on its overlay, not on a toast', async () => {
 });
 
 it.each([
-  ['system', 'light'],
-  ['light', 'dark'],
-  ['dark', 'system'],
-] as const)('controlled: click asks for the next mode after %s', (mode, asked) => {
+  ['light', 'system', 'dark'],
+  ['light', 'dark', 'light'],
+  ['light', 'light', 'system'],
+  ['dark', 'system', 'light'],
+  ['dark', 'light', 'dark'],
+  ['dark', 'dark', 'system'],
+] as const)('controlled, %s system: a click after %s asks for %s', (look, mode, asked) => {
+  matching(...(look === 'dark' ? [DARK] : []));
   const onModeChange = vi.fn();
   render(<ColorModeToggle mode={mode} onModeChange={onModeChange} />);
   fireEvent.click(screen.getByRole('button'));
