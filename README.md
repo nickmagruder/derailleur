@@ -41,7 +41,7 @@ npx shadcn@latest add nickmagruder/derailleur/button#v0.1.8
 | `level`, `level-mark`                      | Four ordered steps by shape, size and name |
 | `app-header`, `filter-bar`, `detail-panel` | Layout blocks                              |
 | `color-mode-toggle`                        | Light, dark and system                     |
-| `color-mode-script`                        | Sets the color mode before the page paints |
+| `color-mode-script`                        | No-flash head script (after `v0.1.8`)      |
 
 **In a script or an agent's shell**, where nobody can answer the prompts, pass
 `-y`. To add an item again after it changed, pass `-y -o`. Without them the CLI
@@ -114,6 +114,9 @@ has a theme provider (some `shadcn init` templates add one), pass it `mode` and
 leaves storage and the page to the provider. Without those props it would undo
 the provider's work.
 
+`mode`, `onModeChange` and the `color-mode-script` item come with the release
+after `v0.1.8`. At `v0.1.8` the toggle installs `lib/color-mode.ts` itself.
+
 With [next-themes](https://github.com/pacocoursey/next-themes), inside a
 `<ThemeProvider attribute="class">`:
 
@@ -139,9 +142,6 @@ export function ThemeToggle() {
   return <ColorModeToggle mode={mode} onModeChange={setTheme} />;
 }
 ```
-
-`mode`, `onModeChange` and the `color-mode-script` item come with the release
-after `v0.1.8`. At `v0.1.8` the toggle installs `lib/color-mode.ts` itself.
 
 Without a theme provider, also add `color-mode-script`, which the toggle no
 longer installs. To avoid a flash of the light theme on load, set the class before the page

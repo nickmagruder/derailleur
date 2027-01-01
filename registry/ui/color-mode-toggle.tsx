@@ -39,33 +39,30 @@ type ColorModeToggleProps = { className?: string } & (
 function ColorModeToggle({
   storageKey = 'color-mode',
   className,
-  mode,
+  mode: given,
   onModeChange,
 }: ColorModeToggleProps) {
-  const controlled = mode !== undefined;
-  const [stored, setStored] = useState<Mode | null>(null);
+  const controlled = given !== undefined;
+  const [mode, setMode] = useState<Mode | null>(null);
 
-  // Storage only exists in the browser, so read it after mount. Reading it
-  // during render would not match the server's HTML.
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (!controlled) setStored(read(storageKey));
-  }, [controlled, storageKey]);
+  // Storage only exists in the browser, so reading it during render would break hydration.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => setMode(read(storageKey)), [storageKey]);
 
   useEffect(() => {
-    if (controlled || !stored) return;
+    if (controlled || !mode) return;
     const system = window.matchMedia('(prefers-color-scheme: dark)');
     const apply = () =>
       document.documentElement.classList.toggle(
         'dark',
-        stored === 'dark' || (stored === 'system' && system.matches),
+        mode === 'dark' || (mode === 'system' && system.matches),
       );
     apply();
     system.addEventListener('change', apply);
     return () => system.removeEventListener('change', apply);
-  }, [controlled, stored]);
+  }, [controlled, mode]);
 
-  const current = (controlled ? mode : stored) ?? 'system';
+  const current = (controlled ? given : mode) ?? 'system';
 
   return (
     <Button
@@ -75,7 +72,7 @@ function ColorModeToggle({
       onClick={() => {
         if (onModeChange) return onModeChange(next[current]);
         store(storageKey, next[current]);
-        setStored(next[current]);
+        setMode(next[current]);
       }}
     >
       {names[current]}
