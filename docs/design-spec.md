@@ -176,7 +176,7 @@ App header, filter bar and detail panel are blocks; the rest are components
 | Detail panel                                     | Right side on wide screens, sheet on narrow; keeps focus when the window crosses between them  |
 | Level mark                                       | Four ordered steps: ring, circle, square, diamond, growing in size, with a text name           |
 | Status message                                   | `role="status"`, or `alert` for errors; icon or mark plus words                                |
-| Color mode toggle                                | Light, dark and system                                                                         |
+| Color mode toggle                                | Light, dark and system; keeps the choice, or takes it from the app's theme provider            |
 
 Charts use shadcn's chart component with the tokens above.
 
