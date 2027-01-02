@@ -220,8 +220,8 @@ testing any other ref, which must pin itself.
 
 ### 2027-01-01
 
-- Docs: CrashMap uses the level colors on circles; the level marks are still
-  untested on its basemaps.
+- Docs: CrashMap uses the level colors on circles, on its `staging` branch; the
+  level marks are still untested on its basemaps.
 
 ### 0.3.0 - 2026-12-31
 

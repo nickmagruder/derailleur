@@ -210,7 +210,8 @@ Charts use shadcn's chart component with the tokens above.
 
 ## Not yet verified
 
-- Level and chart colors against real map basemaps.
+- Level marks and chart colors against real map basemaps. The level colors are
+  checked only as CrashMap's outlined circles, on the light and dark basemaps.
 - Mobile layouts beyond a no-sideways-scroll check of the mockups at 375px.
 - Any component with a real screen reader. `npm run check:browser` checks keyboard
   use, and the names and states the browser hands to one, but not what it says.

@@ -64,8 +64,9 @@ Repo: <https://github.com/nickmagruder/crashmap>.
   `ColorModeToggle` the `mode` and `onModeChange` from `next-themes`, as the
   [README](../README.md#color-mode) shows; this needs `v0.3.0`
   or later.
-- Its severity dots are circles in the level colors, not level marks, with a
-  thin outline because several of the fills are below 3:1 contrast on their own
+- Its severity dots are circles in the level colors (the "Accessible colors"
+  setting keeps its own palette), not level marks, with a thin outline because
+  several of the fills are below 3:1 contrast on their own
   ([crashmap#227](https://github.com/nickmagruder/crashmap/issues/227),
   [crashmap#383](https://github.com/nickmagruder/crashmap/issues/383)). This is
   on its `staging` branch until the restyle is released. Level marks and chart
