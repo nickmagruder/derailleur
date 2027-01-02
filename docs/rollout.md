@@ -25,8 +25,7 @@ can stay in the app.
 
 ESRI Exporter goes first, as the trial run: it has one screen, so it tests the
 install and the basic components cheaply. CrashMap exercises the data colors,
-level marks, filter bar and detail panel. The order after ESRI Exporter is not
-decided.
+filter bar and detail panel. The order after ESRI Exporter is not decided.
 
 Plan one app at a time, when its restyle starts, so the plan uses what the
 previous one taught.
@@ -65,9 +64,13 @@ Repo: <https://github.com/nickmagruder/crashmap>.
   `ColorModeToggle` the `mode` and `onModeChange` from `next-themes`, as the
   [README](../README.md#color-mode) shows; this needs `v0.3.0`
   or later.
-- Most severity dots on the map are below 3:1 contrast
-  ([crashmap#227](https://github.com/nickmagruder/crashmap/issues/227)). Test
-  level marks and chart colors against the real basemaps there.
+- Its severity dots are circles in the level colors (the "Accessible colors"
+  setting keeps its own palette), not level marks, with a thin outline because
+  several of the fills are below 3:1 contrast on their own
+  ([crashmap#227](https://github.com/nickmagruder/crashmap/issues/227),
+  [crashmap#383](https://github.com/nickmagruder/crashmap/issues/383)). This is
+  on its `staging` branch until the restyle is released. Level marks and chart
+  colors are still untested against its real basemaps.
 
 ## Portfolio ([#16](https://github.com/nickmagruder/derailleur/issues/16))
 
