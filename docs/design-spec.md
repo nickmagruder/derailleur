@@ -94,7 +94,8 @@ zoom on focus. There are no custom size names: `tailwind-merge` drops them.
 steps above. Long text, such as an article, is set in `text-lg`, about 65 to 75
 characters a line. Links in running text are underlined, because color alone
 does not set them apart. Numbers in columns use `tabular-nums` and align right.
-Mono labels are lowercase section markers; write the text in the case you mean rather than transforming it.
+Mono labels are lowercase section markers; write the text in the case you mean
+rather than transforming it.
 
 ## Space, shape and motion
 
@@ -225,7 +226,8 @@ App screens have no budgets yet.
 
 ## Not yet verified
 
-- Level and chart colors against real map basemaps.
+- Level marks and chart colors against real map basemaps. The level colors are
+  checked only as CrashMap's outlined circles, on the light and dark basemaps.
 - Mobile layouts beyond a no-sideways-scroll check of the mockups at 375px.
 - Any component with a real screen reader. `npm run check:browser` checks keyboard
   use, and the names and states the browser hands to one, but not what it says.

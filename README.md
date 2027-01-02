@@ -223,6 +223,11 @@ testing any other ref, which must pin itself.
 - Docs: the design spec is approved as version 1. It adds a line length for long
   text, speed budgets for portfolio pages, and that the portfolio stays plain.
 
+### 2027-01-01
+
+- Docs: CrashMap uses the level colors on circles, on its `staging` branch; the
+  level marks are still untested on its basemaps.
+
 ### 0.3.0 - 2026-12-31
 
 - Release everything since `v0.1.8` as `v0.3.0`: the install commands and the
