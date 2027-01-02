@@ -218,6 +218,11 @@ testing any other ref, which must pin itself.
 
 ## Changelog
 
+### 2027-01-02
+
+- Docs: the design spec is approved as version 1. It adds a line length for long
+  text, speed budgets for portfolio pages, and that the portfolio stays plain.
+
 ### 0.3.0 - 2026-12-31
 
 - Release everything since `v0.1.8` as `v0.3.0`: the install commands and the
