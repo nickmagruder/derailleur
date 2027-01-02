@@ -218,6 +218,11 @@ testing any other ref, which must pin itself.
 
 ## Changelog
 
+### 2027-01-01
+
+- Docs: CrashMap uses the level colors on circles; the level marks are still
+  untested on its basemaps.
+
 ### 0.3.0 - 2026-12-31
 
 - Release everything since `v0.1.8` as `v0.3.0`: the install commands and the
