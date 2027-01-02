@@ -1,6 +1,6 @@
 # derailleur design spec
 
-Date: 2026-12-29. Status: draft for review.
+Date: 2026-12-29. Status: version 1, approved 2027-01-01.
 
 derailleur is one design language for several apps: quiet, dense and led by
 type. Hairline rules and tables do the work that shadows and large cards often
@@ -83,7 +83,7 @@ Rules:
 | ----------- | ---------------- | ----------- | -------------------------------- |
 | `text-xs`   | 0.8125rem (13px) | 1.4         | Labels, table headers, metadata  |
 | `text-base` | 0.9375rem (15px) | 1.55        | Body, tables, controls           |
-| `text-lg`   | 1.125rem (18px)  | 1.5         | Lead paragraph                   |
+| `text-lg`   | 1.125rem (18px)  | 1.5         | Lead paragraph, long text        |
 | `text-xl`   | 1.375rem (22px)  | 1.2         | App screen title                 |
 | `text-2xl`  | 1.75rem (28px)   | 1.15        | Section title on portfolio pages |
 | `text-4xl`  | 2.75rem (44px)   | 1.15        | Portfolio hero, one per page     |
@@ -91,9 +91,11 @@ Rules:
 Text inputs use 1rem below 640px (`text-[1rem] sm:text-base`), so iOS does not
 zoom on focus. There are no custom size names: `tailwind-merge` drops them.
 `text-sm` is 0.875rem, kept for stock components; derailleur's own use the
-steps above. Links in running text are underlined, because color alone does
-not set them apart. Numbers in columns use `tabular-nums` and align right. Mono labels are lowercase section
-markers; write the text in the case you mean rather than transforming it.
+steps above. Long text, such as an article, is set in `text-lg`, about 65 to 75
+characters a line. Links in running text are underlined, because color alone
+does not set them apart. Numbers in columns use `tabular-nums` and align right.
+Mono labels are lowercase section markers; write the text in the case you mean
+rather than transforming it.
 
 ## Space, shape and motion
 
@@ -199,10 +201,24 @@ Charts use shadcn's chart component with the tokens above.
 | Density | 32 to 48px between sections          | 12 to 24px between regions               |
 | Layout  | Intro, project table, skills columns | Filter bar, main view, side panel        |
 
+## Speed budgets
+
+For portfolio pages:
+
+| Measure                   | Budget          |
+| ------------------------- | --------------- |
+| Largest Contentful Paint  | 2.5s or less    |
+| Interaction to Next Paint | 200ms or less   |
+| Cumulative Layout Shift   | 0.1 or less     |
+| Page weight               | Less than 500KB |
+
+App screens have no budgets yet.
+
 ## Apps
 
 - **Portfolio:** moves to Next.js with static pages. Projects are a table, one
-  row each, with the name as the link.
+  row each, with the name as the link. It stays plain: no display face and no
+  signature moment.
 - **CrashMap:** filter bar over the map, detail panel on the right with a
   nearby-crashes table. Replaces the current neutral theme and Geist fonts.
 - **ESRI Exporter:** form column on the left, results and log on the right.
@@ -217,4 +233,4 @@ Charts use shadcn's chart component with the tokens above.
   use, and the names and states the browser hands to one, but not what it says.
 - Windows contrast themes. `npm run check:browser` checks forced colors with the
   browser's own switch, in one light palette.
-- Page weight and speed budgets have no numbers yet.
+- No page has been measured against the speed budgets.
